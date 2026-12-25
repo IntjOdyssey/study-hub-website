@@ -218,7 +218,7 @@ function validateChartConfig(value: any): value is ChartConfig {
   });
 }
 
-/* Reusable chart component */
+/* Reusable dynamic chart component */
 function ChartRenderer({ children }: { children: any }) {
   const rawConfig = extractChartConfig(children)
     .replace(/^\s*```(?:json)?\s*/i, "")
@@ -237,8 +237,8 @@ function ChartRenderer({ children }: { children: any }) {
             <span>CHART ERROR</span>
           </div>
           <div className="chapter-callout-body">
-            Invalid chart configuration. Please check the chart type,
-            labels and numerical data.
+            Invalid chart configuration. Check chart type, labels and
+            numerical data. Every series must have one value for each label.
           </div>
         </div>
       );
@@ -258,39 +258,38 @@ function ChartRenderer({ children }: { children: any }) {
     );
   }
 
-  const plotData: any[] =
-    config.type === "pie"
-      ? [
-          {
-            type: "pie",
-            labels: config.labels,
-            values: config.series[0].data,
-            name: config.series[0].name,
-            hovertemplate: "%{label}: %{value}<extra></extra>",
-          },
-        ]
-      : config.series.map((series) => ({
-          type: config.type,
-          name: series.name,
-          x: config.labels,
-          y: series.data,
-          ...(config.type === "line"
-            ? { mode: "lines+markers" }
-            : {}),
-          hovertemplate: "%{x}: %{y}<extra></extra>",
-        }));
+  const data = config.type === "pie"
+    ? [
+        {
+          type: "pie",
+          labels: config.labels,
+          values: config.series[0].data,
+          name: config.series[0].name,
+          hovertemplate: "%{label}: %{value}<extra></extra>",
+        },
+      ]
+    : config.series.map((series) => ({
+        type: config.type,
+        name: series.name,
+        x: config.labels,
+        y: series.data,
+        ...(config.type === "line"
+          ? { mode: "lines+markers" }
+          : {}),
+        hovertemplate: "%{x}: %{y}<extra></extra>",
+      }));
 
-  const plotLayout: any = {
+  const layout: any = {
     title: {
       text: config.title || "Chart",
     },
     autosize: true,
-    height: 400,
+    height: 450,
     margin: {
-      l: 65,
+      l: 70,
       r: 25,
-      t: 65,
-      b: 65,
+      t: 75,
+      b: 90,
     },
     paper_bgcolor: "rgba(0,0,0,0)",
     plot_bgcolor: "rgba(0,0,0,0)",
@@ -300,34 +299,46 @@ function ChartRenderer({ children }: { children: any }) {
     showlegend: true,
     legend: {
       orientation: "h",
-      y: -0.2,
+      y: -0.25,
     },
   };
 
   if (config.type !== "pie") {
-    plotLayout.xaxis = {
-      title: { text: config.xAxis || "" },
+    layout.xaxis = {
+      title: {
+        text: config.xAxis || "",
+      },
+      type: "category",
+      categoryorder: "array",
+      categoryarray: config.labels,
+      tickmode: "auto",
+      nticks: Math.min(config.labels.length, 14),
       automargin: true,
+      tickangle: config.labels.length > 18 ? -45 : 0,
     };
 
-    plotLayout.yaxis = {
-      title: { text: config.yAxis || "" },
+    layout.yaxis = {
+      title: {
+        text: config.yAxis || "",
+      },
       automargin: true,
+      rangemode: "tozero",
     };
   }
 
   return (
     <section className="chapter-chart">
       <Plot
-        data={plotData}
-        layout={plotLayout}
+        data={data}
+        layout={layout}
         config={{
           responsive: true,
           displaylogo: false,
+          scrollZoom: true,
         }}
         style={{
           width: "100%",
-          height: "400px",
+          height: "450px",
         }}
         useResizeHandler
       />
@@ -499,12 +510,14 @@ function DirectiveRenderer({
     );
   }
 
+
+
   /* Timeline */
   if (directive === "timeline") {
     return (
       <section className="chapter-timeline">
         {(title || subtitle) && (
-          <header className="chapter-component-header">
+          <header className="chapter-timeline-header">
             {title && <h3>{title}</h3>}
             {subtitle && <p>{subtitle}</p>}
           </header>
@@ -521,18 +534,53 @@ function DirectiveRenderer({
   if (directive === "milestone") {
     return (
       <article className="chapter-timeline-milestone">
-        <div className="chapter-timeline-marker" />
-
-        <div className="chapter-timeline-card">
-          <span>{period ?? year ?? "Historical milestone"}</span>
-
-          {title && <h4>{title}</h4>}
-
-          {children}
+        <div className="chapter-timeline-marker">
+          <span>{year ?? "—"}</span>
         </div>
+
+        <details className="chapter-timeline-card">
+          <summary className="chapter-timeline-toggle">
+            <div className="chapter-timeline-toggle-text">
+              {period && (
+                <span className="chapter-timeline-period">
+                  {period}
+                </span>
+              )}
+
+              {title && (
+                <h4 className="chapter-timeline-card-title">
+                  {title}
+                </h4>
+              )}
+            </div>
+
+            <span
+              className="chapter-timeline-toggle-icon"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </summary>
+
+          <div className="chapter-timeline-card-content">
+            {children}
+          </div>
+        </details>
       </article>
     );
   }
+
 
   /* Pros and cons section */
   if (directive === "proscons") {
@@ -712,54 +760,83 @@ export default function CurriculumChapterPage() {
   }, [chapterContent, focusMode]);
 
   /* Active Table of Contents */
+  
+  /* Dynamic Active Table of Contents */
   useEffect(() => {
     if (!headings.length) {
       setActiveHeading("");
       return;
     }
 
-    setActiveHeading(headings[0].id);
+    const normalizeText = (value: string) =>
+      value
+        .replace(/[`*_~]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
 
-    const headingElements = headings
-      .map((heading) => document.getElementById(heading.id))
-      .filter((element): element is HTMLElement => element !== null);
-
-    if (!headingElements.length) {
-      return;
-    }
-
-    if (!("IntersectionObserver" in window)) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleHeadings = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              a.boundingClientRect.top - b.boundingClientRect.top
-          );
-
-        if (visibleHeadings.length > 0) {
-          setActiveHeading(visibleHeadings[0].target.id);
-        }
-      },
-      {
-        root: null,
-        rootMargin: "-12% 0px -75% 0px",
-        threshold: 0,
-      }
+    const renderedHeadings = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        ".chapter-reading-content h2, .chapter-reading-content h3"
+      )
     );
 
-    headingElements.forEach((element) => {
-      observer.observe(element);
+    const headingMap = renderedHeadings
+      .map((element) => {
+        const text = normalizeText(element.innerText);
+
+        const matchingHeading = headings.find(
+          (heading) => normalizeText(heading.text) === text
+        );
+
+        return matchingHeading
+          ? { element, id: matchingHeading.id }
+          : null;
+      })
+      .filter(
+        (
+          item
+        ): item is { element: HTMLElement; id: string } =>
+          item !== null
+      );
+
+    if (!headingMap.length) return;
+
+    const updateActiveHeading = () => {
+      const activationPoint = 180;
+      let currentHeading = headingMap[0];
+
+      for (const item of headingMap) {
+        const top = item.element.getBoundingClientRect().top;
+
+        if (top <= activationPoint) {
+          currentHeading = item;
+        } else {
+          break;
+        }
+      }
+
+      setActiveHeading((current) =>
+        current === currentHeading.id
+          ? current
+          : currentHeading.id
+      );
+    };
+
+    updateActiveHeading();
+
+    window.addEventListener("scroll", updateActiveHeading, {
+      passive: true,
     });
 
+    window.addEventListener("resize", updateActiveHeading);
+
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", updateActiveHeading);
+      window.removeEventListener("resize", updateActiveHeading);
     };
-  }, [headings]);
+  }, [headings, chapterContent, focusMode]);
+
 
   /* Font size controls */
   const decreaseFontSize = () => {
@@ -947,7 +1024,9 @@ export default function CurriculumChapterPage() {
 
       {/* Reading layout */}
       <div
-        className={`chapter-reading-layout chapter-width-${readingWidth}`}
+        className={`chapter-reading-layout chapter-width-${readingWidth} ${
+          focusMode ? "chapter-focus-mode" : ""
+        }`}
       >
         {/* Left sidebar: Table of Contents */}
         {!focusMode && (
@@ -956,10 +1035,11 @@ export default function CurriculumChapterPage() {
 
             {headings.length > 0 ? (
               <nav className="chapter-toc" aria-label="Chapter contents">
+                
                 {headings.map((heading, index) => (
-                  <a
+                  <button
                     key={`${heading.id}-${index}`}
-                    href={`#${heading.id}`}
+                    type="button"
                     className={[
                       "chapter-toc-link",
                       heading.level === 3 ? "nested" : "",
@@ -968,14 +1048,54 @@ export default function CurriculumChapterPage() {
                       .filter(Boolean)
                       .join(" ")}
                     aria-current={
-                      activeHeading === heading.id
-                        ? "location"
-                        : undefined
+                      activeHeading === heading.id ? "location" : undefined
                     }
+                    onClick={() => {
+                      const normalizeHeading = (value: string) =>
+                        value
+                          .replace(/[`*_~]/g, "")
+                          .replace(/\s+/g, " ")
+                          .trim()
+                          .toLowerCase();
+
+                      const targetText = normalizeHeading(heading.text);
+
+                      const renderedHeadings = Array.from(
+                        document.querySelectorAll<HTMLElement>(
+                          ".chapter-reading-content h2, .chapter-reading-content h3"
+                        )
+                      );
+
+                      const target = renderedHeadings.find(
+                        (element) =>
+                          normalizeHeading(element.innerText) === targetText
+                      );
+
+                      if (!target) {
+                        console.error("Matching TOC heading not found:", {
+                          requested: heading.text,
+                          available: renderedHeadings.map(
+                            (element) => element.innerText
+                          ),
+                        });
+                        return;
+                      }
+
+                      setActiveHeading(heading.id);
+
+                      target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                      });
+                    }}
+
+
                   >
                     {heading.text}
-                  </a>
+                  </button>
                 ))}
+
+
               </nav>
             ) : (
               <p className="chapter-sidebar-note">
