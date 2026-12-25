@@ -279,27 +279,78 @@ function ChartRenderer({ children }: { children: any }) {
         hovertemplate: "%{x}: %{y}<extra></extra>",
       }));
 
+    const isMobile =
+    typeof window !== "undefined" &&
+    window.matchMedia("(max-width: 700px)").matches;
+
+  const chartHeight = isMobile ? 340 : 450;
+
+    /* Wrap chart title on mobile */
+  const originalTitle = config.title || "Chart";
+
+  const wrapChartTitle = (title: string, maxLength = 28) => {
+    const words = title.split(/\s+/);
+    const lines: string[] = [];
+    let currentLine = "";
+
+    words.forEach((word) => {
+      const candidate = currentLine
+        ? `${currentLine} ${word}`
+        : word;
+
+      if (candidate.length > maxLength && currentLine) {
+        lines.push(currentLine);
+        currentLine = word;
+      } else {
+        currentLine = candidate;
+      }
+    });
+
+    if (currentLine) lines.push(currentLine);
+
+    return lines.join("<br>");
+  };
+
+  const chartTitle = isMobile
+    ? wrapChartTitle(originalTitle)
+    : originalTitle;
+
   const layout: any = {
     title: {
-      text: config.title || "Chart",
+      text: chartTitle,
+      x: 0.5,
+      xanchor: "center",
+      y: 0.96,
+      font: {
+        size: isMobile ? 13 : 18,
+      },
     },
+
     autosize: true,
-    height: 450,
-    margin: {
-      l: 70,
-      r: 25,
-      t: 75,
-      b: 90,
-    },
+    height: chartHeight,
+
+    margin: isMobile
+      ? { l: 48, r: 12, t: 90, b: 105 }
+      : { l: 70, r: 25, t: 75, b: 90 },
+
     paper_bgcolor: "rgba(0,0,0,0)",
     plot_bgcolor: "rgba(0,0,0,0)",
+
     font: {
       color: "var(--text-primary)",
+      size: isMobile ? 10 : 12,
     },
+
     showlegend: true,
+
     legend: {
       orientation: "h",
-      y: -0.25,
+      y: isMobile ? -0.32 : -0.25,
+      x: 0.5,
+      xanchor: "center",
+      font: {
+        size: isMobile ? 9 : 11,
+      },
     },
   };
 
@@ -307,22 +358,45 @@ function ChartRenderer({ children }: { children: any }) {
     layout.xaxis = {
       title: {
         text: config.xAxis || "",
+        font: { size: isMobile ? 10 : 12 },
       },
+
       type: "category",
       categoryorder: "array",
       categoryarray: config.labels,
       tickmode: "auto",
-      nticks: Math.min(config.labels.length, 14),
+      nticks: Math.min(config.labels.length, isMobile ? 9 : 14),
       automargin: true,
-      tickangle: config.labels.length > 18 ? -45 : 0,
+
+      tickangle: isMobile
+        ? (config.labels.length > 4 ? -35 : 0)
+        : (config.labels.length > 18 ? -45 : 0),
+
+      showgrid: true,
+      gridcolor: "rgba(148, 163, 184, 0.15)",
+      gridwidth: 1,
+      zeroline: false,
+      showline: true,
+      linecolor: "rgba(148, 163, 184, 0.25)",
     };
 
     layout.yaxis = {
       title: {
         text: config.yAxis || "",
+        font: { size: isMobile ? 10 : 12 },
       },
+
       automargin: true,
       rangemode: "tozero",
+
+      showgrid: true,
+      gridcolor: "rgba(148, 163, 184, 0.15)",
+      gridwidth: 1,
+
+      zeroline: true,
+      zerolinecolor: "rgba(148, 163, 184, 0.25)",
+      zerolinewidth: 1,
+      showline: false,
     };
   }
 
@@ -338,7 +412,7 @@ function ChartRenderer({ children }: { children: any }) {
         }}
         style={{
           width: "100%",
-          height: "450px",
+          height: `${chartHeight}px`,
         }}
         useResizeHandler
       />
@@ -714,11 +788,58 @@ export default function CurriculumChapterPage() {
   /* Focus reading mode */
   const [focusMode, setFocusMode] = useState(false);
 
+  /* Mobile reading controls */
+  const [showMobileFontControls, setShowMobileFontControls] = useState(false);
+  const [showMobileToc, setShowMobileToc] = useState(false);
+
+  /* Auto-hide mobile toolbar */
+  const [showMobileToolbar, setShowMobileToolbar] = useState(true);
+
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 700px)").matches) return;
+
+    let hideTimer: ReturnType<typeof setTimeout>;
+
+    const revealToolbar = () => {
+      setShowMobileToolbar(true);
+
+      clearTimeout(hideTimer);
+
+      // Keep toolbar visible while a popup is open
+      if (showMobileFontControls || showMobileToc) return;
+
+      hideTimer = setTimeout(() => {
+        setShowMobileToolbar(false);
+      }, 3500);
+    };
+
+    document.addEventListener("touchstart", revealToolbar, {
+      passive: true,
+    });
+
+    document.addEventListener("pointerdown", revealToolbar);
+
+    window.addEventListener("scroll", revealToolbar, {
+      passive: true,
+    });
+
+    revealToolbar();
+
+    return () => {
+      clearTimeout(hideTimer);
+      document.removeEventListener("touchstart", revealToolbar);
+      document.removeEventListener("pointerdown", revealToolbar);
+      window.removeEventListener("scroll", revealToolbar);
+    };
+  }, [showMobileFontControls, showMobileToc]);
+
   /* Reset reading controls when chapter changes */
   useEffect(() => {
     setFontSize(17);
     setReadingWidth("comfortable");
     setFocusMode(false);
+    setShowMobileFontControls(false);
+    setShowMobileToc(false);
     setReadingProgress(0);
     setActiveHeading(headings[0]?.id ?? "");
   }, [subjectId, currentNumber, headings]);
@@ -840,7 +961,7 @@ export default function CurriculumChapterPage() {
 
   /* Font size controls */
   const decreaseFontSize = () => {
-    setFontSize((current) => Math.max(14, current - 1));
+    setFontSize((current) => Math.max(8, current - 1));
   };
 
   const increaseFontSize = () => {
@@ -926,12 +1047,46 @@ export default function CurriculumChapterPage() {
 
       {/* Reading controls toolbar */}
       <div
-        className="chapter-reading-toolbar"
+        className={`chapter-reading-toolbar ${
+          showMobileToolbar ? "mobile-visible" : "mobile-hidden"
+        }`}
         role="toolbar"
         aria-label="Reading controls"
       >
+        {/* Mobile text-size icon */}
+        <button
+          type="button"
+          className="chapter-mobile-control chapter-mobile-font-toggle"
+          onClick={() => setShowMobileFontControls((current) => !current)}
+          aria-label="Text size settings"
+          aria-expanded={showMobileFontControls}
+          title="Text size"
+        >
+          <span aria-hidden="true">A↕</span>
+        </button>
+
+        {/* Mobile table-of-contents icon */}
+        <button
+          type="button"
+          className="chapter-mobile-control chapter-mobile-toc-toggle"
+          onClick={() => setShowMobileToc((current) => !current)}
+          aria-label="Show page headings"
+          aria-expanded={showMobileToc}
+          title="On this page"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11" />
+          </svg>
+        </button>
+
+        
         {/* Font size */}
-        <div className="chapter-toolbar-group">
+        <div
+          className={`chapter-toolbar-group chapter-font-controls ${
+            showMobileFontControls ? "mobile-open" : ""
+          }`}
+          onClick={(event) => event.stopPropagation()}
+        >
           <span className="chapter-toolbar-label">
             TEXT SIZE
           </span>
@@ -939,8 +1094,12 @@ export default function CurriculumChapterPage() {
           <button
             type="button"
             className="chapter-control-button"
-            onClick={decreaseFontSize}
-            disabled={fontSize <= 14}
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              decreaseFontSize();
+            }}
+            disabled={fontSize <= 8}
             aria-label="Decrease text size"
             title="Decrease text size"
           >
@@ -954,7 +1113,11 @@ export default function CurriculumChapterPage() {
           <button
             type="button"
             className="chapter-control-button"
-            onClick={increaseFontSize}
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              increaseFontSize();
+            }}
             disabled={fontSize >= 24}
             aria-label="Increase text size"
             title="Increase text size"
@@ -966,7 +1129,10 @@ export default function CurriculumChapterPage() {
         <span className="chapter-toolbar-divider" />
 
         {/* Reading width */}
-        <div className="chapter-toolbar-group">
+        <div
+          className="chapter-toolbar-group chapter-width-group"
+          onClick={(event) => event.stopPropagation()}
+        >
           <span className="chapter-toolbar-label">
             WIDTH
           </span>
@@ -974,10 +1140,12 @@ export default function CurriculumChapterPage() {
           <div className="chapter-width-controls">
             <button
               type="button"
-              className={
-                readingWidth === "narrow" ? "selected" : ""
-              }
-              onClick={() => setReadingWidth("narrow")}
+              className={readingWidth === "narrow" ? "selected" : ""}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                setReadingWidth("narrow");
+              }}
               aria-pressed={readingWidth === "narrow"}
             >
               Narrow
@@ -985,10 +1153,12 @@ export default function CurriculumChapterPage() {
 
             <button
               type="button"
-              className={
-                readingWidth === "comfortable" ? "selected" : ""
-              }
-              onClick={() => setReadingWidth("comfortable")}
+              className={readingWidth === "comfortable" ? "selected" : ""}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                setReadingWidth("comfortable");
+              }}
               aria-pressed={readingWidth === "comfortable"}
             >
               Normal
@@ -996,10 +1166,12 @@ export default function CurriculumChapterPage() {
 
             <button
               type="button"
-              className={
-                readingWidth === "wide" ? "selected" : ""
-              }
-              onClick={() => setReadingWidth("wide")}
+              className={readingWidth === "wide" ? "selected" : ""}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                setReadingWidth("wide");
+              }}
               aria-pressed={readingWidth === "wide"}
             >
               Wide
@@ -1030,7 +1202,7 @@ export default function CurriculumChapterPage() {
       >
         {/* Left sidebar: Table of Contents */}
         {!focusMode && (
-          <aside className="chapter-reading-sidebar">
+          <aside className={`chapter-reading-sidebar ${showMobileToc ? "mobile-toc-open" : ""}`}>
             <h3>ON THIS PAGE</h3>
 
             {headings.length > 0 ? (
@@ -1082,6 +1254,7 @@ export default function CurriculumChapterPage() {
                       }
 
                       setActiveHeading(heading.id);
+                      setShowMobileToc(false);
 
                       target.scrollIntoView({
                         behavior: "smooth",
