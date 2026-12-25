@@ -1,5 +1,6 @@
+
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
@@ -9,6 +10,8 @@ import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 import "katex/dist/katex.min.css";
 
+import Plot from "react-plotly.js";
+
 import SimulationRenderer from "../components/simulations/SimulationRenderer";
 import PdfViewer from "../components/simulations/PdfViewer";
 
@@ -17,7 +20,17 @@ import {
   monetaryEconomicsChapters,
 } from "../data/monetaryEconomicsCurriculum";
 
-import { getMonetaryChapterContent } from "../data/monetaryChapterContent";
+import {
+  getCourseChapterContent,
+} from "../data/chapterContentRegistry";
+
+import {
+  economicsSemesters,
+} from "../data/economicsCurriculum";
+
+import {
+  economicsCourseDetails,
+} from "../data/economicsCourseDetails";
 
 /* Clean Markdown heading text */
 function cleanHeadingText(text: string): string {
@@ -52,12 +65,38 @@ function getHeadingText(value: any): string {
   return "";
 }
 
-/* Extract H2 and H3 headings for Table of Contents */
+/* Extract H2 and H3 headings, excluding fenced code blocks */
 function extractChapterHeadings(content: string) {
   const usedIds = new Map<string, number>();
+  const lines = content.split("\n");
 
-  return content
-    .split("\n")
+  const filteredLines: string[] = [];
+  let insideCodeBlock = false;
+  let codeFence = "";
+
+  for (const line of lines) {
+    const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/);
+
+    if (fenceMatch) {
+      const currentFence = fenceMatch[1];
+
+      if (!insideCodeBlock) {
+        insideCodeBlock = true;
+        codeFence = currentFence[0];
+      } else if (currentFence[0] === codeFence) {
+        insideCodeBlock = false;
+        codeFence = "";
+      }
+
+      continue;
+    }
+
+    if (!insideCodeBlock) {
+      filteredLines.push(line);
+    }
+  }
+
+  return filteredLines
     .filter((line) => /^#{2,3}\s+/.test(line))
     .map((line) => {
       const level = line.startsWith("###") ? 3 : 2;
@@ -106,6 +145,196 @@ function remarkCallouts() {
   };
 }
 
+/* Extract plain text from Markdown-rendered children */
+function extractChartConfig(children: any): string {
+  if (typeof children === "string" || typeof children === "number") {
+    return String(children);
+  }
+
+  if (Array.isArray(children)) {
+    return children.map(extractChartConfig).join("");
+  }
+
+  if (children && typeof children === "object" && "props" in children) {
+    return extractChartConfig(children.props.children);
+  }
+
+  return "";
+}
+
+/* Chart data types */
+interface ChartSeries {
+  name: string;
+  data: number[];
+}
+
+interface ChartConfig {
+  type: "line" | "bar" | "pie";
+  title?: string;
+  xAxis?: string;
+  yAxis?: string;
+  labels: string[];
+  series: ChartSeries[];
+}
+
+/* Validate chart configuration */
+function validateChartConfig(value: any): value is ChartConfig {
+  const validTypes = ["line", "bar", "pie"];
+
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
+  if (!validTypes.includes(value.type)) {
+    return false;
+  }
+
+  if (
+    !Array.isArray(value.labels) ||
+    value.labels.length === 0 ||
+    !value.labels.every((label: any) => typeof label === "string")
+  ) {
+    return false;
+  }
+
+  if (!Array.isArray(value.series) || value.series.length === 0) {
+    return false;
+  }
+
+  if (value.type === "pie" && value.series.length !== 1) {
+    return false;
+  }
+
+  return value.series.every((series: any) => {
+    return (
+      typeof series.name === "string" &&
+      Array.isArray(series.data) &&
+      series.data.length === value.labels.length &&
+      series.data.every(
+        (number: any) =>
+          typeof number === "number" && Number.isFinite(number)
+      )
+    );
+  });
+}
+
+/* Reusable chart component */
+function ChartRenderer({ children }: { children: any }) {
+  const rawConfig = extractChartConfig(children)
+    .replace(/^\s*```(?:json)?\s*/i, "")
+    .replace(/\s*```\s*$/, "")
+    .trim();
+
+  let config: ChartConfig;
+
+  try {
+    const parsed = JSON.parse(rawConfig);
+
+    if (!validateChartConfig(parsed)) {
+      return (
+        <div className="chapter-callout chapter-callout--warning">
+          <div className="chapter-callout-heading">
+            <span>CHART ERROR</span>
+          </div>
+          <div className="chapter-callout-body">
+            Invalid chart configuration. Please check the chart type,
+            labels and numerical data.
+          </div>
+        </div>
+      );
+    }
+
+    config = parsed;
+  } catch {
+    return (
+      <div className="chapter-callout chapter-callout--warning">
+        <div className="chapter-callout-heading">
+          <span>CHART ERROR</span>
+        </div>
+        <div className="chapter-callout-body">
+          Invalid JSON. Please check the chart data format.
+        </div>
+      </div>
+    );
+  }
+
+  const plotData: any[] =
+    config.type === "pie"
+      ? [
+          {
+            type: "pie",
+            labels: config.labels,
+            values: config.series[0].data,
+            name: config.series[0].name,
+            hovertemplate: "%{label}: %{value}<extra></extra>",
+          },
+        ]
+      : config.series.map((series) => ({
+          type: config.type,
+          name: series.name,
+          x: config.labels,
+          y: series.data,
+          ...(config.type === "line"
+            ? { mode: "lines+markers" }
+            : {}),
+          hovertemplate: "%{x}: %{y}<extra></extra>",
+        }));
+
+  const plotLayout: any = {
+    title: {
+      text: config.title || "Chart",
+    },
+    autosize: true,
+    height: 400,
+    margin: {
+      l: 65,
+      r: 25,
+      t: 65,
+      b: 65,
+    },
+    paper_bgcolor: "rgba(0,0,0,0)",
+    plot_bgcolor: "rgba(0,0,0,0)",
+    font: {
+      color: "var(--text-primary)",
+    },
+    showlegend: true,
+    legend: {
+      orientation: "h",
+      y: -0.2,
+    },
+  };
+
+  if (config.type !== "pie") {
+    plotLayout.xaxis = {
+      title: { text: config.xAxis || "" },
+      automargin: true,
+    };
+
+    plotLayout.yaxis = {
+      title: { text: config.yAxis || "" },
+      automargin: true,
+    };
+  }
+
+  return (
+    <section className="chapter-chart">
+      <Plot
+        data={plotData}
+        layout={plotLayout}
+        config={{
+          responsive: true,
+          displaylogo: false,
+        }}
+        style={{
+          width: "100%",
+          height: "400px",
+        }}
+        useResizeHandler
+      />
+    </section>
+  );
+}
+
 /* Render custom Markdown components */
 function DirectiveRenderer({
   className = "",
@@ -134,6 +363,11 @@ function DirectiveRenderer({
         {children}
       </div>
     );
+  }
+
+  /* Reusable charts */
+  if (directive === "chart") {
+    return <ChartRenderer>{children}</ChartRenderer>;
   }
 
   if (directive === "simulation") {
@@ -344,15 +578,65 @@ function DirectiveRenderer({
   );
 }
 
+function createCourseSlug(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+function getCourseReaderData(subjectId: string, chapterNumber: number) {
+  if (subjectId === "monetary-economics") {
+    const chapter = getMonetaryChapter(chapterNumber);
+
+    return {
+      courseCode: "ECON 312",
+      courseTitle: "Monetary Economics",
+      chapters: monetaryEconomicsChapters,
+      chapter,
+      content: getCourseChapterContent(subjectId, chapterNumber),
+      routeType: "curriculum" as const,
+    };
+  }
+
+  const course = economicsSemesters
+    .flatMap((semester) => semester.courses)
+    .find(
+      (item) => createCourseSlug(item.title) === subjectId
+    );
+
+  const details = economicsCourseDetails.find(
+    (item) => createCourseSlug(item.title) === subjectId
+  );
+
+  const chapter = details?.chapters.find(
+    (item) => item.number === chapterNumber
+  );
+
+  return {
+    courseCode: details?.code ?? course?.code ?? "",
+    courseTitle: course?.title ?? details?.title ?? "",
+    chapters: details?.chapters ?? [],
+    chapter,
+    content: getCourseChapterContent(subjectId, chapterNumber),
+    routeType: "standard" as const,
+  };
+}
+
 /* Main chapter reading page */
 export default function CurriculumChapterPage() {
   const { subjectId, chapterNumber } = useParams();
+  const location = useLocation();
 
   const currentNumber = Number(chapterNumber);
 
-  const chapter = getMonetaryChapter(currentNumber);
+  const readerData = getCourseReaderData(
+    subjectId ?? "",
+    currentNumber
+  );
 
-  const chapterContent = getMonetaryChapterContent(currentNumber);
+  const chapter = readerData.chapter;
+  const chapterContent = readerData.content;
 
   /* Table of Contents headings */
   const headings = useMemo(
@@ -389,7 +673,7 @@ export default function CurriculumChapterPage() {
     setFocusMode(false);
     setReadingProgress(0);
     setActiveHeading(headings[0]?.id ?? "");
-  }, [currentNumber, headings]);
+  }, [subjectId, currentNumber, headings]);
 
   /* Reading progress bar */
   useEffect(() => {
@@ -487,7 +771,7 @@ export default function CurriculumChapterPage() {
   };
 
   /* Validate chapter */
-  if (subjectId !== "monetary-economics" || !chapter) {
+  if (!subjectId || !chapter) {
     return (
       <section className="course-detail-page">
         <h1>Chapter Not Found</h1>
@@ -500,14 +784,21 @@ export default function CurriculumChapterPage() {
   }
 
   /* Previous chapter */
-  const previous = monetaryEconomicsChapters.find(
+  const previous = readerData.chapters.find(
     (item) => item.number === currentNumber - 1
   );
 
   /* Next chapter */
-  const next = monetaryEconomicsChapters.find(
+  const next = readerData.chapters.find(
     (item) => item.number === currentNumber + 1
   );
+
+  const isCurriculumRoute =
+    location.pathname.includes("/curriculum/chapters/");
+
+  const chapterBasePath = isCurriculumRoute
+    ? `/subjects/${subjectId}/curriculum/chapters`
+    : `/subjects/${subjectId}/chapters`;
 
   /* Unique heading IDs */
   const headingIds = new Map<string, number>();
@@ -544,7 +835,7 @@ export default function CurriculumChapterPage() {
       {/* Chapter header */}
       <header className="chapter-reading-header">
         <span>
-          ECON 312 / MONETARY ECONOMICS / CHAPTER {chapter.number}
+          {readerData.courseCode} / {readerData.courseTitle.toUpperCase()} / CHAPTER {chapter.number}
         </span>
 
         <h1>{chapter.title}</h1>
@@ -552,7 +843,7 @@ export default function CurriculumChapterPage() {
         <p>
           {chapter.topics.length} syllabus topics
           <span> · </span>
-          Chapter {chapter.number} of {monetaryEconomicsChapters.length}
+          Chapter {chapter.number} of {readerData.chapters.length}
         </p>
       </header>
 
@@ -791,7 +1082,7 @@ export default function CurriculumChapterPage() {
           <nav className="chapter-navigation" aria-label="Chapter navigation">
             {previous ? (
               <Link
-                to={`/subjects/${subjectId}/curriculum/chapters/${previous.number}`}
+                to={`${chapterBasePath}/${previous.number}`}
                 className="chapter-nav-link"
               >
                 ← Previous Chapter
@@ -803,7 +1094,7 @@ export default function CurriculumChapterPage() {
 
             {next && (
               <Link
-                to={`/subjects/${subjectId}/curriculum/chapters/${next.number}`}
+                to={`${chapterBasePath}/${next.number}`}
                 className="chapter-nav-link next"
               >
                 Next Chapter →

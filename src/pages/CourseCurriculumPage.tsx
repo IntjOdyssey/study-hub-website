@@ -1,18 +1,47 @@
 
 import { Link, useParams } from "react-router-dom";
 
+import { economicsSemesters } from "../data/economicsCurriculum";
+import { economicsCourseDetails } from "../data/economicsCourseDetails";
+
 import {
+  monetaryEconomicsChapters,
   monetaryEconomicsStudyPlan,
 } from "../data/monetaryEconomicsCurriculum";
+
+function createCourseSlug(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
 
 export default function CourseCurriculumPage() {
   const { subjectId } = useParams();
 
-  if (subjectId !== "monetary-economics") {
+  const allCourses = economicsSemesters.flatMap(
+    (semester) => semester.courses
+  );
+
+  const course = allCourses.find(
+    (item) => createCourseSlug(item.title) === subjectId
+  );
+
+  const details = economicsCourseDetails.find(
+    (item) => createCourseSlug(item.title) === subjectId
+  );
+
+  const isMonetaryEconomics = subjectId === "monetary-economics";
+
+  const chapters = isMonetaryEconomics
+    ? monetaryEconomicsChapters
+    : details?.chapters ?? [];
+
+  if (!course) {
     return (
       <main className="premium-curriculum-page">
-        <h1>Curriculum Not Found</h1>
-        <Link to="/">Back to Home</Link>
+        <h1>Course Not Found</h1>
+        <Link to="/subjects">Back to Courses</Link>
       </main>
     );
   }
@@ -26,7 +55,7 @@ export default function CourseCurriculumPage() {
         to={`/subjects/${subjectId}`}
         className="premium-curriculum-back"
       >
-        ← Back to Monetary Economics
+        ← Back to {course.title}
       </Link>
 
       {/* CURRICULUM HERO */}
@@ -36,31 +65,31 @@ export default function CourseCurriculumPage() {
         <div className="premium-curriculum-hero-content">
 
           <span className="premium-curriculum-eyebrow">
-            ACADEMIC STUDY PLAN
+            ACADEMIC COURSE CURRICULUM
           </span>
 
-          <h1>16-Week Course Curriculum</h1>
+          <h1>{course.title}</h1>
 
           <p>
-            Complete weekly distribution of topics for
-            Monetary Economics.
+            {details?.description ??
+              `Explore the academic curriculum and available learning material for ${course.title}.`}
           </p>
 
           <div className="premium-curriculum-meta">
 
             <span>
-              <strong>08</strong>
+              <strong>{course.code ?? "COURSE"}</strong>
+              Course Code
+            </span>
+
+            <span>
+              <strong>{course.creditHours ?? "—"}</strong>
+              Credit Hours
+            </span>
+
+            <span>
+              <strong>{chapters.length.toString().padStart(2, "0")}</strong>
               Chapters
-            </span>
-
-            <span>
-              <strong>16</strong>
-              Study Weeks
-            </span>
-
-            <span>
-              <strong>01</strong>
-              Semester Plan
             </span>
 
           </div>
@@ -68,164 +97,232 @@ export default function CourseCurriculumPage() {
         </div>
 
         <div className="premium-curriculum-hero-decoration">
-          <span>16</span>
-          <small>WEEKS</small>
+          <span>{chapters.length.toString().padStart(2, "0")}</span>
+          <small>CHAPTERS</small>
         </div>
 
       </header>
 
-      {/* WEEKLY OUTLINE HEADING */}
+      {/* COURSE CHAPTERS */}
 
       <section className="premium-weekly-section">
 
         <div className="premium-weekly-heading">
 
           <div>
-            <span>WEEKLY LEARNING PLAN</span>
-            <h2>Course Schedule</h2>
+            <span>COURSE LEARNING CONTENT</span>
+            <h2>Course Chapters</h2>
             <p>
-              Explore the topics covered in each week.
-              Expand any week to see its complete topic list.
+              Select an available chapter to open its study material.
             </p>
           </div>
 
           <div className="premium-weekly-count">
-            16 Weeks
+            {chapters.length} Chapters
           </div>
 
         </div>
 
-        {/* WEEKLY TIMELINE */}
+        {chapters.length > 0 ? (
 
-        <div className="premium-weekly-grid">
+          <div className="premium-chapters-grid">
 
-          {monetaryEconomicsStudyPlan.map((week) => (
-
-            <article
-              key={week.week}
-              className="premium-week-card"
-            >
-
-              {/* WEEK HEADER */}
-
-              <div className="premium-week-card-header">
-
-                <div className="premium-week-number">
-                  {String(week.week).padStart(2, "0")}
-                </div>
-
-                <div className="premium-week-heading-text">
-
-                  <span>
-                    WEEK {week.week}
-                  </span>
-
-                  <h3>{week.focus}</h3>
-
-                </div>
-
-              </div>
-
-              {/* CHAPTER INFORMATION */}
+            {chapters.map((chapter) => (
 
               <Link
-                to={`/subjects/${subjectId}/curriculum/chapters/${week.chapterNumber}`}
-                className="premium-week-chapter"
+                key={chapter.number}
+                to={
+                  isMonetaryEconomics
+                    ? `/subjects/${subjectId}/curriculum/chapters/${chapter.number}`
+                    : `/subjects/${subjectId}/chapters/${chapter.number}`
+                }
+                className="premium-chapter-card"
               >
 
-                <span>
-                  CHAPTER {week.chapterNumber}
-                </span>
+                <div className="premium-chapter-top">
 
-                <strong>{week.chapterTitle}</strong>
+                  <span className="premium-chapter-number">
+                    {String(chapter.number).padStart(2, "0")}
+                  </span>
 
-                <span className="premium-week-chapter-arrow">
-                  ↗
-                </span>
+                  <span className="premium-chapter-arrow">
+                    ↗
+                  </span>
+
+                </div>
+
+                <div className="premium-chapter-content">
+
+                  <span className="premium-chapter-label">
+                    CHAPTER {chapter.number}
+                  </span>
+
+                  <h3>{chapter.title}</h3>
+
+                  <p>
+                    {chapter.topics.length} topics covered
+                  </p>
+
+                </div>
+
+                <div className="premium-chapter-footer">
+                  <span>Explore Chapter</span>
+                  <span>→</span>
+                </div>
 
               </Link>
 
-              {/* TOPIC SUMMARY */}
+            ))}
 
-              <div className="premium-week-topics">
+          </div>
 
-                <div className="premium-week-topics-heading">
-                  <span>WEEKLY TOPICS</span>
+        ) : (
 
-                  <span>
-                    {week.topics.length} Topics
-                  </span>
-                </div>
+          <div className="course-content-section">
 
-                <ul className="premium-week-topic-list">
+            <h3>Chapter Content Coming Soon</h3>
 
-                  {week.topics.slice(0, 2).map((topic, index) => (
-                    <li key={index}>
-                      <span className="premium-week-topic-dot" />
-                      {topic}
-                    </li>
-                  ))}
+            <p>
+              The verified chapter outline and study material for
+              this course have not been added yet.
+            </p>
 
-                </ul>
+          </div>
 
-                {/* EXPAND REMAINING TOPICS */}
-
-                {week.topics.length > 2 && (
-                  <details className="premium-week-details">
-
-                    <summary>
-                      <span className="premium-expand-label">
-                        <span className="premium-expand-show">
-                          View all {week.topics.length} topics
-                        </span>
-
-                        <span className="premium-expand-hide">
-                          Hide extra topics
-                        </span>
-                      </span>
-
-                      <span className="premium-week-details-arrow">
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="m6 9 6 6 6-6"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </span>
-                    </summary>
-
-                    <ul className="premium-week-topic-list premium-week-extra-topics">
-
-                      {week.topics.slice(2).map((topic, index) => (
-                        <li key={index}>
-                          <span className="premium-week-topic-dot" />
-                          {topic}
-                        </li>
-                      ))}
-
-                    </ul>
-
-                  </details>
-                )}
-
-              </div>
-
-            </article>
-
-          ))}
-
-        </div>
+        )}
 
       </section>
 
-      {/* END NOTE */}
+      {/* MONETARY ECONOMICS WEEKLY PLAN */}
+
+      {isMonetaryEconomics && (
+
+        <section className="premium-weekly-section">
+
+          <div className="premium-weekly-heading">
+
+            <div>
+              <span>WEEKLY LEARNING PLAN</span>
+              <h2>16-Week Course Schedule</h2>
+              <p>
+                Explore the existing weekly distribution of
+                Monetary Economics topics.
+              </p>
+            </div>
+
+            <div className="premium-weekly-count">
+              16 Weeks
+            </div>
+
+          </div>
+
+          <div className="premium-weekly-grid">
+
+            {monetaryEconomicsStudyPlan.map((week) => (
+
+              <article
+                key={week.week}
+                className="premium-week-card"
+              >
+
+                <div className="premium-week-card-header">
+
+                  <div className="premium-week-number">
+                    {String(week.week).padStart(2, "0")}
+                  </div>
+
+                  <div className="premium-week-heading-text">
+
+                    <span>WEEK {week.week}</span>
+
+                    <h3>{week.focus}</h3>
+
+                  </div>
+
+                </div>
+
+                <Link
+                  to={`/subjects/${subjectId}/curriculum/chapters/${week.chapterNumber}`}
+                  className="premium-week-chapter"
+                >
+
+                  <span>CHAPTER {week.chapterNumber}</span>
+
+                  <strong>{week.chapterTitle}</strong>
+
+                  <span className="premium-week-chapter-arrow">
+                    ↗
+                  </span>
+
+                </Link>
+
+                <div className="premium-week-topics">
+
+                  <div className="premium-week-topics-heading">
+                    <span>WEEKLY TOPICS</span>
+                    <span>{week.topics.length} Topics</span>
+                  </div>
+
+                  <ul className="premium-week-topic-list">
+
+                    {week.topics.map((topic, index) => (
+                      <li key={index}>
+                        <span className="premium-week-topic-dot" />
+                        {topic}
+                      </li>
+                    ))}
+
+                  </ul>
+
+                </div>
+
+              </article>
+
+            ))}
+
+          </div>
+
+        </section>
+
+      )}
+
+      {/* COURSE INFORMATION */}
+
+      {details && (
+
+        <section className="course-content-section">
+
+          <h2>Course Information</h2>
+
+          <div className="course-info-grid">
+
+            <div>
+              <strong>Course Code</strong>
+              <span>{details.code}</span>
+            </div>
+
+            <div>
+              <strong>Credit Hours</strong>
+              <span>{details.creditHours}</span>
+            </div>
+
+            <div>
+              <strong>Contact Hours</strong>
+              <span>{details.contactHours}</span>
+            </div>
+
+            <div>
+              <strong>Prerequisite</strong>
+              <span>{details.prerequisite}</span>
+            </div>
+
+          </div>
+
+        </section>
+
+      )}
+
+      {/* BACK TO COURSE */}
 
       <footer className="premium-curriculum-footer">
 
@@ -234,12 +331,16 @@ export default function CourseCurriculumPage() {
         </div>
 
         <div>
-          <h3>Complete Course Outline</h3>
+          <h3>{course.title}</h3>
           <p>
-            All 16 weeks of the Monetary Economics course
-            are distributed across 8 chapters.
+            Return to the course overview to explore its
+            available academic resources.
           </p>
         </div>
+
+        <Link to={`/subjects/${subjectId}`}>
+          Back to Course →
+        </Link>
 
       </footer>
 

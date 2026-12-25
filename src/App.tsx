@@ -1,15 +1,17 @@
+
 import { lazy, Suspense } from "react";
-import HomePage from "./pages/HomePage";
 import { Routes, Route } from "react-router-dom";
 
+import HomePage from "./pages/HomePage";
 import SiteHeader from "./components/layout/SiteHeader";
 import SiteFooter from "./components/layout/SiteFooter";
 
 const SubjectsPage = lazy(() => import("./pages/SubjectsPage"));
-const ChapterPage = lazy(() => import("./pages/ChapterPage"));
+
 const CourseCurriculumPage = lazy(
   () => import("./pages/CourseCurriculumPage")
 );
+
 const CurriculumChapterPage = lazy(
   () => import("./pages/CurriculumChapterPage")
 );
@@ -58,8 +60,8 @@ export default function App() {
             <Route path="/subjects" element={<SubjectsPage />} />
 
             <Route
-              path="/subjects/:subjectId/curriculum/chapters/:chapterNumber"
-              element={<CurriculumChapterPage />}
+              path="/subjects/:subjectId"
+              element={<SubjectsPage />}
             />
 
             <Route
@@ -68,13 +70,13 @@ export default function App() {
             />
 
             <Route
-              path="/subjects/:subjectId/chapters/:chapterNumber"
-              element={<ChapterPage />}
+              path="/subjects/:subjectId/curriculum/chapters/:chapterNumber"
+              element={<CurriculumChapterPage />}
             />
 
             <Route
-              path="/subjects/:subjectId"
-              element={<SubjectsPage />}
+              path="/subjects/:subjectId/chapters/:chapterNumber"
+              element={<CurriculumChapterPage />}
             />
 
             <Route path="/admin" element={<AdminPage />} />

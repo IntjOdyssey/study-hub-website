@@ -431,7 +431,11 @@ export default function HomePage() {
 
                 <div className="optional-course-list">
                   {group.courses.map((course) => (
-                    <div
+                    <Link
+                      to={`/subjects/${course.title
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, "-")
+                        .replace(/(^-|-$)/g, "")}`}
                       className="optional-course-tile"
                       key={course.title}
                     >
@@ -442,7 +446,8 @@ export default function HomePage() {
                           <small>{course.code}</small>
                         )}
                       </div>
-                    </div>
+                    </Link>
+
                   ))}
                 </div>
               </div>
