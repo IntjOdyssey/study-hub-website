@@ -16,6 +16,14 @@ const CurriculumChapterPage = lazy(
   () => import("./pages/CurriculumChapterPage")
 );
 
+const LibraryPage = lazy(() => import("./pages/LibraryPage"));
+
+const PracticePage = lazy(() => import("./pages/PracticePage"));
+
+const StudyToolsPage = lazy(() => import("./pages/StudyToolsPage"));
+
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+
 function NotFoundPage() {
   return (
     <section className="main-content">
@@ -46,10 +54,20 @@ export default function App() {
       <main className="main-content" id="main-content" tabIndex={-1}>
         <Suspense fallback={<PageLoader />}>
           <Routes>
+            {/* Main pages */}
             <Route path="/" element={<HomePage />} />
 
             <Route path="/subjects" element={<SubjectsPage />} />
 
+            <Route path="/library" element={<LibraryPage />} />
+
+            <Route path="/practice" element={<PracticePage />} />
+
+            <Route path="/study-tools" element={<StudyToolsPage />} />
+
+            <Route path="/about" element={<AboutPage />} />
+
+            {/* Subject and curriculum routes */}
             <Route
               path="/subjects/:subjectId"
               element={<SubjectsPage />}
@@ -70,6 +88,7 @@ export default function App() {
               element={<CurriculumChapterPage />}
             />
 
+            {/* 404 */}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

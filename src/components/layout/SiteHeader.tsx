@@ -3,6 +3,10 @@ import {
   BookOpen,
   GraduationCap,
   Home,
+  Library,
+  ClipboardCheck,
+  Wrench,
+  Info,
   Menu,
   X,
 } from "lucide-react";
@@ -65,6 +69,42 @@ export default function SiteHeader() {
           >
             <BookOpen size={17} />
             <span>Subjects</span>
+          </NavLink>
+
+          <NavLink
+            to="/library"
+            className="nav-link"
+            onClick={closeMenu}
+          >
+            <Library size={17} />
+            <span>Library</span>
+          </NavLink>
+
+          <NavLink
+            to="/practice"
+            className="nav-link"
+            onClick={closeMenu}
+          >
+            <ClipboardCheck size={17} />
+            <span>Practice</span>
+          </NavLink>
+
+          <NavLink
+            to="/study-tools"
+            className="nav-link"
+            onClick={closeMenu}
+          >
+            <Wrench size={17} />
+            <span>Study Tools</span>
+          </NavLink>
+
+          <NavLink
+            to="/about"
+            className="nav-link"
+            onClick={closeMenu}
+          >
+            <Info size={17} />
+            <span>About</span>
           </NavLink>
         </nav>
 

@@ -4,6 +4,11 @@ import {
   BookOpen,
   GraduationCap,
   Mail,
+  Library,
+  ClipboardCheck,
+  Wrench,
+  Info,
+  Home,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -33,9 +38,29 @@ export default function SiteFooter() {
 
         <div className="footer-column">
           <h2>Explore</h2>
-          <Link to="/">Home</Link>
+
+          <Link to="/">
+            <Home size={14} /> Home
+          </Link>
+
           <Link to="/subjects">
             <BookOpen size={14} /> Subjects
+          </Link>
+
+          <Link to="/library">
+            <Library size={14} /> Library
+          </Link>
+
+          <Link to="/practice">
+            <ClipboardCheck size={14} /> Practice
+          </Link>
+
+          <Link to="/study-tools">
+            <Wrench size={14} /> Study Tools
+          </Link>
+
+          <Link to="/about">
+            <Info size={14} /> About
           </Link>
         </div>
 
