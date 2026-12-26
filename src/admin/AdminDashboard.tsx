@@ -164,13 +164,6 @@ export default function AdminDashboard() {
     ? getCourseKey(selectedCourse)
     : selectedCourseKey;
 
-  const selectedCourseDetails = economicsCourseDetails.find(
-    (course) =>
-      (selectedCourse?.code &&
-        course.code === selectedCourse.code) ||
-      course.title === selectedCourse?.title
-  );
-
   const managedCourse = selectedCourse
     ? overrides[actualCourseKey] ??
       createCourseData(actualCourseKey)
