@@ -8,6 +8,8 @@ import { economicsCourseDetails } from "../data/economicsCourseDetails";
 import {
   monetaryEconomicsChapters,
 } from "../data/monetaryEconomicsCurriculum";
+import "../styles/subjects/course-detail.css";
+import "../styles/subjects/subjects-catalogue.css";
 
 function createSlug(title: string) {
   return title

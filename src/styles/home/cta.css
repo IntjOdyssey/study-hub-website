@@ -1,0 +1,124 @@
+
+/* =========================================
+   STUDY HUB — BOTTOM CTA
+========================================= */
+
+.home-cta {
+  position: relative;
+  overflow: hidden;
+  min-height: 175px;
+  margin-bottom: 45px;
+  padding: 36px;
+  background: radial-gradient(
+      ellipse at 82% 10%,
+      rgba(255, 255, 255, 0.16),
+      transparent 38%
+    ),
+    linear-gradient(118deg, #4e63d8 0%, #6678e7 52%, #7b86ec 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(67, 83, 190, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.18) inset;
+}
+
+.home-cta::after {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: 12%;
+  width: 290px;
+  height: 290px;
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.025),
+    0 0 0 58px rgba(255, 255, 255, 0.018);
+  pointer-events: none;
+}
+
+.home-cta > div,
+.home-cta > a {
+  position: relative;
+  z-index: 1;
+}
+
+.home-cta h2 {
+  font-size: clamp(21px, 3vw, 27px);
+}
+
+.home-cta-button {
+  flex-shrink: 0;
+}
+
+.home-cta a,
+.home-cta button {
+  box-shadow: 0 8px 22px rgba(31, 43, 110, 0.16);
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .home-cta {
+    padding: 25px 22px;
+  }
+
+  .home-cta-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* =========================================
+   CTA — BASE STRUCTURE
+========================================= */
+
+.home-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 40px;
+  padding: 30px;
+  color: #ffffff;
+  border-radius: 20px;
+}
+
+.home-cta > div > span {
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+  opacity: 0.8;
+}
+
+.home-cta h2 {
+  margin: 9px 0;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+
+.home-cta p {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.home-cta a,
+.home-cta button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 15px;
+  color: #5368df;
+  background: #ffffff;
+  border: 0;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.home-cta a:hover,
+.home-cta button:hover {
+  transform: translateY(-2px);
+}

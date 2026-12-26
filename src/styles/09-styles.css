@@ -1,0 +1,1048 @@
+
+
+/* ACCESSIBILITY — REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .chapter-comparison *,
+  .chapter-proscons *,
+  .chapter-flowchart *,
+  .chapter-timeline *,
+  .simulation-container * {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   STEP 7 — ACCESSIBILITY IMPROVEMENTS
+========================================= */
+
+/* Skip to main content */
+.skip-to-content {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 10000;
+
+  padding: 12px 18px;
+  border-radius: 9px;
+
+  background: #648cff;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+
+.skip-to-content:focus {
+  transform: translateY(0);
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Visible keyboard focus */
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 3px solid #648cff;
+  outline-offset: 3px;
+}
+
+/* Clear focus on navigation */
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline: 3px solid #36cfa2;
+  outline-offset: 4px;
+}
+
+/* Comfortable clickable targets */
+.chapter-toc-link,
+.chapter-nav-link,
+.nav-link {
+  min-height: 40px;
+}
+
+/* Make heading anchors visible below fixed elements */
+.chapter-reading-content h2,
+.chapter-reading-content h3,
+.chapter-reading-content h4 {
+  scroll-margin-top: 85px;
+}
+
+/* Ensure interactive controls are identifiable */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Do not remove native keyboard interaction indicators */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 3px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .skip-to-content {
+    transition: none;
+  }
+}
+
+/* Improve readability when text is enlarged */
+.chapter-reading-content,
+.chapter-reading-sidebar,
+.premium-course-page,
+.premium-curriculum-page {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   STEP 8 — PAGE LOADING INDICATOR
+========================================= */
+
+.page-loading {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 30px;
+  color: var(--text-primary, #e5e7eb);
+  text-align: center;
+}
+
+.page-loading p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary, #9299aa);
+}
+
+.page-loading-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(100, 140, 255, 0.18);
+  border-top-color: #648cff;
+  border-radius: 50%;
+  animation: studyhub-spin 0.8s linear infinite;
+}
+
+@keyframes studyhub-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loading-spinner {
+    animation: none;
+    border-top-color: #36cfa2;
+  }
+}
+
+/* =========================================
+   STEP 9 — IMAGE PERFORMANCE
+========================================= */
+
+.chapter-image {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 25px 0;
+  overflow: hidden;
+}
+
+.chapter-image img,
+.chapter-reading-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.chapter-image img {
+  width: auto;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 12px;
+}
+
+.chapter-image figcaption {
+  margin-top: 9px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+
+@media (max-width: 650px) {
+  .chapter-image {
+    margin: 19px 0;
+  }
+
+  .chapter-image img {
+    border-radius: 9px;
+  }
+}
+
+/* =========================================
+   STEP 9 — ACCESSIBILITY CONTRAST FIX
+   Supports light and dark themes
+========================================= */
+
+
+/* =========================================
+   TIMELINE THEME SUPPORT
+   Matches StudyHub data-theme attribute
+========================================= */
+
+/* Dark theme */
+
+:root[data-theme="dark"] .chapter-timeline {
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      rgba(129, 140, 248, 0.10),
+      transparent 42%
+    ),
+    #131f33;
+
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #e5eaf4;
+}
+
+:root[data-theme="dark"] .chapter-timeline-header h3 {
+  color: #f1f5ff;
+}
+
+:root[data-theme="dark"] .chapter-timeline-header p {
+  color: #aebbd0;
+}
+
+:root[data-theme="dark"] .chapter-timeline-card {
+  background: linear-gradient(
+    135deg,
+    #24334b,
+    #182539
+  );
+
+  border-color: rgba(148, 163, 184, 0.17);
+  border-left-color: var(--timeline-accent);
+  color: #edf2ff;
+}
+
+:root[data-theme="dark"] .chapter-timeline-card-content {
+  color: #bac5d6;
+}
+
+:root[data-theme="dark"] .chapter-timeline-marker span {
+  background: #17263d;
+}
+
+/* Light theme */
+
+:root:not([data-theme="dark"]) .chapter-timeline {
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      rgba(129, 140, 248, 0.07),
+      transparent 42%
+    ),
+    #f9faff;
+
+  border-color: rgba(100, 116, 139, 0.19);
+  color: #172033;
+}
+
+:root:not([data-theme="dark"]) .chapter-timeline-header h3 {
+  color: #172033;
+}
+
+:root:not([data-theme="dark"]) .chapter-timeline-header p {
+  color: #64748b;
+}
+
+:root:not([data-theme="dark"]) .chapter-timeline-card {
+  background: #ffffff;
+  border-color: rgba(100, 116, 139, 0.18);
+  border-left-color: var(--timeline-accent);
+  color: #172033;
+}
+
+:root:not([data-theme="dark"]) .chapter-timeline-card-content {
+  color: #64748b;
+}
+
+:root:not([data-theme="dark"]) .chapter-timeline-marker span {
+  background: #ffffff;
+}
+
+
+/* Brand and homepage labels */
+.brand-accent,
+.section-overline {
+  color: var(--primary);
+}
+
+/* Course count */
+.subject-count {
+  color: #293b9f;
+  background: rgba(67, 87, 208, 0.12);
+}
+
+:root[data-theme="dark"] .subject-count {
+  color: #c0caff;
+  background: rgba(167, 181, 255, 0.14);
+}
+
+/* Semester tabs */
+.semester-tab.active {
+  background: #3548b5;
+  color: #ffffff;
+  border-color: #3548b5;
+}
+
+:root[data-theme="dark"] .semester-tab.active {
+  background: #4357c8;
+  color: #ffffff;
+  border-color: #4357c8;
+}
+
+/* Course information */
+.economics-semester-heading > div > span,
+.economics-course-item small,
+.course-credit-hours {
+  color: #3548b5;
+}
+
+:root[data-theme="dark"] .economics-semester-heading > div > span,
+:root[data-theme="dark"] .economics-course-item small,
+:root[data-theme="dark"] .course-credit-hours {
+  color: #b5c1ff;
+}
+
+/* Course type and secondary information */
+.economics-course-type {
+  color: #596579;
+}
+
+:root[data-theme="dark"] .economics-course-type {
+  color: #b5c0d4;
+}
+
+
+/* Footer link */
+.site-footer a {
+  color: #3548b5;
+}
+
+:root[data-theme="dark"] .site-footer a {
+  color: #b5c1ff;
+}
+/* EXACT FIX — ECONOMICS TO OPTIONAL COURSES GAP */
+
+.home-page .subjects-section.economics-section {
+  padding-bottom: 12px !important;
+  margin-bottom: 0 !important;
+}
+
+.chapter-chart {
+  width: 100%;
+  min-width: 0;
+  margin: 28px 0;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card-background, transparent);
+}
+
+.chapter-chart .js-plotly-plot,
+.chapter-chart .plot-container {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+
+/* =========================================
+   TIMELINE — FINAL VISUAL POLISH
+========================================= */
+
+/* Refined year badge */
+
+.chapter-timeline-marker span {
+  border-width: 1.5px;
+  border-radius: 12px;
+
+  box-shadow:
+    0 0 0 3px color-mix(
+      in srgb,
+      var(--timeline-accent) 13%,
+      transparent
+    ),
+    0 5px 14px rgba(0, 0, 0, 0.12);
+}
+
+.chapter-timeline-milestone:hover
+.chapter-timeline-marker span {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 0 0 4px color-mix(
+      in srgb,
+      var(--timeline-accent) 17%,
+      transparent
+    ),
+    0 7px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Softer timeline spine */
+
+.chapter-timeline-list::before {
+  width: 2px;
+  opacity: 0.52;
+}
+
+/* Elegant milestone headings */
+
+.chapter-timeline-card-title {
+  font-size: clamp(1rem, 1.4vw, 1.13rem);
+  font-weight: 750;
+  line-height: 1.55;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+
+/* More comfortable card spacing */
+
+.chapter-timeline-card {
+  padding: 22px 24px;
+  border-radius: 15px;
+}
+
+.chapter-timeline-card-content {
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+
+/* Refined period labels */
+
+.chapter-timeline-period {
+  padding: 5px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.9px;
+}
+
+/* Subtle hover instead of excessive movement */
+
+.chapter-timeline-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Light theme badge refinement */
+
+:root:not([data-theme="dark"])
+.chapter-timeline-marker span {
+  box-shadow:
+    0 0 0 3px color-mix(
+      in srgb,
+      var(--timeline-accent) 12%,
+      transparent
+    ),
+    0 4px 12px rgba(15, 23, 42, 0.07);
+}
+
+/* Mobile refinement */
+
+@media (max-width: 600px) {
+  .chapter-timeline-card {
+    padding: 16px;
+  }
+
+  .chapter-timeline-card-title {
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+
+  .chapter-timeline-card-content {
+    font-size: 0.87rem;
+    line-height: 1.72;
+  }
+}
+
+/* Smooth TOC navigation with sticky header offset */
+
+.chapter-reading-content h2,
+.chapter-reading-content h3 {
+  scroll-margin-top: 105px;
+  scroll-margin-bottom: 30px;
+}
+
+/* TOC interaction */
+
+.chapter-toc-link {
+  cursor: pointer;
+  scroll-behavior: smooth;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+
+/* TOC buttons */
+
+.chapter-toc-link {
+  display: block;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.chapter-toc-link:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 3px;
+}
+
+
+.chapter-toc-link {
+  width: 100%;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chapter-reading-content h2,
+.chapter-reading-content h3 {
+  scroll-margin-top: 110px;
+}
+
+.chapter-reading-content h2 {
+  scroll-margin-top: 110px;
+}
+
+.chapter-reading-content h3 {
+  scroll-margin-top: 110px;
+}
+
+
+/* =========================================
+   COLLAPSIBLE PREMIUM TIMELINE
+========================================= */
+
+.chapter-timeline-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Remove default browser marker */
+
+.chapter-timeline-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 21px 23px;
+
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chapter-timeline-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.chapter-timeline-toggle::marker {
+  display: none;
+  content: "";
+}
+
+.chapter-timeline-toggle-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Heading spacing */
+
+.chapter-timeline-toggle .chapter-timeline-period {
+  margin-bottom: 9px;
+}
+
+.chapter-timeline-toggle .chapter-timeline-card-title {
+  margin: 0;
+}
+
+/* Expand icon */
+
+.chapter-timeline-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--timeline-accent) 28%,
+    transparent
+  );
+
+  border-radius: 10px;
+
+  background: color-mix(
+    in srgb,
+    var(--timeline-accent) 9%,
+    transparent
+  );
+
+  color: var(--timeline-accent);
+
+  transition:
+    transform 200ms ease,
+    background 200ms ease;
+}
+
+/* Rotate icon when expanded */
+
+.chapter-timeline-card[open]
+.chapter-timeline-toggle-icon {
+  transform: rotate(180deg);
+
+  background: color-mix(
+    in srgb,
+    var(--timeline-accent) 16%,
+    transparent
+  );
+}
+
+/* Description area */
+
+.chapter-timeline-card-content {
+  padding: 0 23px 22px;
+
+  border-top: 1px solid color-mix(
+    in srgb,
+    currentColor 10%,
+    transparent
+  );
+
+  padding-top: 17px;
+  animation: timelineReveal 180ms ease;
+}
+
+@keyframes timelineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover and keyboard interaction */
+
+.chapter-timeline-toggle:hover {
+  background: color-mix(
+    in srgb,
+    var(--timeline-accent) 5%,
+    transparent
+  );
+}
+
+.chapter-timeline-toggle:focus-visible {
+  outline: 2px solid var(--timeline-accent);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .chapter-timeline-toggle {
+    padding: 16px 15px;
+    gap: 10px;
+  }
+
+  .chapter-timeline-toggle-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .chapter-timeline-card-content {
+    padding: 14px 15px 17px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-timeline-toggle-icon,
+  .chapter-timeline-card-content {
+    transition: none;
+    animation: none;
+  }
+}
+
+
+/* =========================================
+   STICKY READING CONTROLS
+========================================= */
+
+.chapter-reading-toolbar {
+  position: sticky;
+  top: 82px;
+  z-index: 100;
+
+  background: #121e32;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+/* Mobile sticky position */
+
+@media (max-width: 700px) {
+  .chapter-reading-toolbar {
+    top: 72px;
+  }
+}
+
+/* =========================================
+   READING WIDTH — FUNCTIONAL MODES
+========================================= */
+
+/* Narrow reading */
+
+.chapter-reading-layout.chapter-width-narrow {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.chapter-width-narrow .chapter-reading-content {
+  width: 100%;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Normal reading */
+
+.chapter-reading-layout.chapter-width-comfortable {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.chapter-width-comfortable .chapter-reading-content {
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wide reading */
+
+.chapter-reading-layout.chapter-width-wide {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.chapter-width-wide .chapter-reading-content {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Focus mode: preserve selected reading width */
+
+.chapter-focus-mode .chapter-reading-layout {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+.chapter-focus-mode.chapter-width-narrow .chapter-reading-content,
+.chapter-focus-mode .chapter-width-narrow .chapter-reading-content {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.chapter-focus-mode.chapter-width-comfortable .chapter-reading-content,
+.chapter-focus-mode .chapter-width-comfortable .chapter-reading-content {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.chapter-focus-mode.chapter-width-wide .chapter-reading-content,
+.chapter-focus-mode .chapter-width-wide .chapter-reading-content {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Mobile: all modes use available screen width */
+
+@media (max-width: 700px) {
+  .chapter-reading-layout.chapter-width-narrow,
+  .chapter-reading-layout.chapter-width-comfortable,
+  .chapter-reading-layout.chapter-width-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter-width-narrow .chapter-reading-content,
+  .chapter-width-comfortable .chapter-reading-content,
+  .chapter-width-wide .chapter-reading-content {
+    max-width: 100%;
+  }
+}
+/* Keep On This Page below the sticky reading toolbar */
+
+.chapter-toc,
+.chapter-reading-sidebar {
+  position: sticky;
+  top: 170px;
+  align-self: start;
+  max-height: calc(100vh - 190px);
+  overflow-y: auto;
+}
+
+/* Keep toolbar above the sidebar */
+
+.chapter-reading-toolbar {
+  position: sticky;
+  top: 82px;
+  z-index: 100;
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+  .chapter-toc,
+  .chapter-reading-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* =========================================
+   FINAL FIX — ON THIS PAGE TOC
+========================================= */
+
+/* Only sidebar should scroll */
+.chapter-reading-sidebar {
+  position: sticky !important;
+  top: 170px !important;
+  align-self: start;
+
+  height: auto !important;
+  max-height: calc(100vh - 190px) !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  scrollbar-width: thin;
+  scrollbar-color: #526789 transparent;
+}
+
+/* Remove nested scrolling */
+.chapter-reading-sidebar .chapter-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+
+  overflow: visible !important;
+}
+
+/* Consistent TOC heading links */
+.chapter-reading-sidebar .chapter-toc-link {
+  display: block;
+  width: 100%;
+  min-height: 0;
+
+  padding: 9px 10px;
+
+  font-family: inherit;
+  font-size: 12px !important;
+  font-weight: 500;
+  line-height: 1.5 !important;
+
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0 7px 7px 0;
+
+  color: #a9b8d1;
+  background: transparent;
+}
+
+/* Nested headings */
+.chapter-reading-sidebar .chapter-toc-link.nested {
+  padding-left: 22px;
+  font-size: 11px !important;
+  color: #8194b3;
+}
+
+/* Active heading */
+.chapter-reading-sidebar .chapter-toc-link.active {
+  border-left-color: #648cff;
+  background: rgba(100, 140, 255, 0.14);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .chapter-reading-sidebar {
+    position: static !important;
+    width: 100%;
+    max-height: 260px !important;
+  }
+}
+
+/* =========================================
+   MOBILE CHAPTER READER — COMPACT CONTROLS
+========================================= */
+.chapter-mobile-control {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 40px;
+  flex: 0 0 42px;
+  border: 1px solid rgba(130, 165, 255, 0.22);
+  border-radius: 10px;
+  color: #dce7ff;
+  background: #1a2a43;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.chapter-mobile-control svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.chapter-mobile-control[aria-expanded="true"] {
+  border-color: #648cff;
+  background: rgba(100, 140, 255, 0.2);
+}
+
+@media (max-width: 700px) {
+  .chapter-reading-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .chapter-mobile-control { display: inline-flex; }
+
+  .chapter-reading-toolbar .chapter-font-controls {
+    display: none !important;
+    position: absolute !important;
+
+    left: 50% !important;
+    bottom: calc(100% + 12px) !important;
+    transform: translateX(-50%) !important;
+
+    width: max-content !important;
+    max-width: calc(100vw - 28px);
+    padding: 12px !important;
+
+    border: 1px solid rgba(150, 180, 255, 0.22);
+    border-radius: 15px;
+
+    background: rgba(19, 32, 53, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    z-index: 1201 !important;
+  }
+
+  .chapter-reading-toolbar .chapter-font-controls.mobile-open {
+    display: flex !important;
+  }
+
+  .chapter-reading-toolbar .chapter-font-controls .chapter-toolbar-label {
+    display: none;
+  }
+
+  .chapter-reading-toolbar .chapter-width-group,
+  .chapter-reading-toolbar > .chapter-toolbar-divider {
+    display: none;
+  }
+
+  .chapter-reading-toolbar .chapter-focus-button {
+    margin-left: auto;
+    min-height: 40px;
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .chapter-reading-sidebar {
+    display: none;
+    width: 100%;
+    max-height: min(55vh, 360px) !important;
+    margin-bottom: 14px;
+    padding: 15px;
+    overflow-y: auto !important;
+    border-radius: 13px;
+  }
+
+  .chapter-reading-sidebar.mobile-toc-open {
+    display: block;
+  }
+}

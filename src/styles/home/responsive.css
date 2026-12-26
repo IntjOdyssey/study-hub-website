@@ -1,0 +1,248 @@
+
+/* =========================================
+   STUDY HUB — HOMEPAGE RESPONSIVE
+   Tablet, mobile and accessibility rules
+========================================= */
+
+/* General layout protection */
+
+.home-page {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.home-page section,
+.home-page .economics-semester-card,
+.home-page .resource-card {
+  min-width: 0;
+}
+
+.home-page h1,
+.home-page h2,
+.home-page h3,
+.home-page p,
+.home-page strong {
+  overflow-wrap: anywhere;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+  .home-page {
+    width: calc(100% - 36px);
+  }
+
+  .economics-semesters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .economics-semester-card {
+    padding: 18px;
+  }
+
+  .economics-semester-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .economics-course-item {
+    align-items: flex-start;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .home-page {
+    width: calc(100% - 30px);
+  }
+
+  .home-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .home-section-heading h2 {
+    font-size: 22px;
+    line-height: 1.35;
+  }
+
+  .home-section-heading p {
+    font-size: 12px;
+  }
+
+  .subject-count {
+    align-self: flex-start;
+  }
+
+  .semester-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 21px 0;
+  }
+
+  .semester-tab {
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .subject-search {
+    width: 100%;
+    height: 46px;
+    gap: 9px;
+    padding: 0 11px;
+  }
+
+  .subject-search input {
+    font-size: 12px;
+  }
+
+  .economics-semesters-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .economics-semester-card {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .economics-semester-heading {
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .economics-semester-heading h3 {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .semester-course-count {
+    font-size: 10px;
+  }
+
+  .economics-course-item {
+    gap: 9px;
+    padding: 13px 0;
+  }
+
+  .economics-course-item > div {
+    min-width: 0;
+  }
+
+  .economics-course-item strong {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .economics-course-item small,
+  .economics-course-type {
+    font-size: 10px;
+  }
+
+  .course-credit-hours {
+    font-size: 10px;
+  }
+
+  .economics-section {
+    padding-top: 40px;
+    }
+}
+
+/* Small phones */
+
+@media (max-width: 390px) {
+  .home-page {
+    width: calc(100% - 24px);
+  }
+
+  .economics-semester-card {
+    padding: 15px;
+  }
+
+  .economics-semester-heading {
+    flex-direction: column;
+  }
+
+  .home-section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Very narrow screens */
+
+@media (max-width: 340px) {
+  .home-page {
+    width: calc(100% - 20px);
+  }
+
+  .semester-tab {
+    font-size: 11px;
+  }
+
+  .economics-course-item strong {
+    font-size: 12px;
+  }
+}
+
+/* Homepage spacing and section headings */
+
+.home-page section {
+  scroll-margin-top: 95px;
+}
+
+.home-section-heading {
+  margin-bottom: 28px;
+}
+
+.home-section-heading h2 {
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -1.1px;
+}
+
+.home-section-heading p {
+  max-width: 560px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Search refinement */
+
+.subject-search {
+  height: 51px;
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+
+.subject-search:focus-within {
+  box-shadow: 0 0 0 3px rgba(101, 120, 237, 0.11);
+}
+
+/* Focus accessibility */
+
+.home-page a:focus-visible,
+.home-page button:focus-visible,
+.home-page input:focus-visible {
+  outline: 3px solid rgba(101, 120, 237, 0.45);
+  outline-offset: 3px;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

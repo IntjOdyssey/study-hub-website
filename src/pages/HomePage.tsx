@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 
 import {
@@ -9,6 +8,10 @@ import {
   Laptop,
   Library,
   Search,
+  Sparkles,
+  Target,
+  BookMarked,
+  X,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -16,30 +19,42 @@ import { Link } from "react-router-dom";
 import { economicsSemesters } from "../data/economicsCurriculum";
 
 import "../styles/home.css";
+import "../styles/home/hero.css";
+import "../styles/home/quick-access.css";
+import "../styles/home/curriculum.css";
+import "../styles/home/resources.css";
+import "../styles/home/cta.css";
+import "../styles/home/responsive.css";
 
 const seasons = ["Fall", "Spring"] as const;
 
 const resources = [
   {
     title: "Study Notes",
-    description: "Organized notes for your Economics courses.",
-    icon: <FileText size={21} />,
+    description: "Organized notes and learning material for your Economics courses.",
+    icon: <FileText size={22} />,
     tag: "NOTES",
     color: "#6578ed",
+    link: "/library",
+    action: "Explore notes",
   },
   {
     title: "PDF Materials",
-    description: "Downloadable Economics learning materials.",
-    icon: <Library size={21} />,
+    description: "Browse books, textbooks, lecture notes and academic resources.",
+    icon: <Library size={22} />,
     tag: "DOCUMENTS",
     color: "#16a36a",
+    link: "/library",
+    action: "Open library",
   },
   {
-    title: "Reference Links",
-    description: "Useful Economics learning websites.",
-    icon: <Laptop size={21} />,
-    tag: "WEB RESOURCES",
+    title: "Study Tools",
+    description: "Useful tools to support your learning and study sessions.",
+    icon: <Laptop size={22} />,
+    tag: "STUDY TOOLS",
     color: "#d99a24",
+    link: "/study-tools",
+    action: "Explore tools",
   },
 ];
 
@@ -47,6 +62,17 @@ export default function HomePage() {
   const [search, setSearch] = useState("");
   const [activeSeason, setActiveSeason] =
     useState<"Fall" | "Spring">("Fall");
+
+  const allCourseCount = useMemo(
+    () =>
+      economicsSemesters.reduce(
+        (total, semester) => total + semester.courses.length,
+        0
+      ),
+    []
+  );
+
+  const semesterCount = economicsSemesters.length;
 
   const filteredSemesters = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -79,6 +105,7 @@ export default function HomePage() {
 
           <div className="hero-eyebrow">
             <span className="hero-eyebrow-dot" />
+            <Sparkles size={14} />
             ECONOMICS STUDY HUB
           </div>
 
@@ -90,8 +117,8 @@ export default function HomePage() {
 
           <p className="hero-description">
             Your personal Economics learning space.
-            Explore courses, access study materials
-            and build your knowledge.
+            Explore courses, access academic resources
+            and develop the knowledge to move forward.
             Your learning journey starts here.
           </p>
 
@@ -110,23 +137,41 @@ export default function HomePage() {
               <ArrowRight size={18} />
             </button>
 
-            <button
-              type="button"
+            <Link
+              to="/library"
               className="hero-secondary-button"
-              onClick={() =>
-                document.getElementById("resources")?.scrollIntoView({
-                  behavior: "smooth",
-                })
-              }
             >
-              Study resources
-            </button>
+              Explore library
+            </Link>
 
           </div>
 
           <div className="hero-note">
-            <GraduationCap size={17} />
+            <GraduationCap size={18} />
             <span>Learn at your own pace, anytime.</span>
+          </div>
+
+          <div className="home-hero-stats">
+
+            <div className="home-hero-stat">
+              <strong>{allCourseCount}+</strong>
+              <span>Courses</span>
+            </div>
+
+            <div className="home-hero-stat-divider" />
+
+            <div className="home-hero-stat">
+              <strong>{semesterCount}</strong>
+              <span>Semesters</span>
+            </div>
+
+            <div className="home-hero-stat-divider" />
+
+            <div className="home-hero-stat">
+              <strong>Free</strong>
+              <span>Learning access</span>
+            </div>
+
           </div>
 
         </div>
@@ -153,7 +198,7 @@ export default function HomePage() {
 
             <p>
               Explore Economics courses,
-              study important concepts
+              understand important concepts
               and build your knowledge.
             </p>
 
@@ -161,7 +206,7 @@ export default function HomePage() {
 
               <div>
                 <span>Learning journey</span>
-                <span>Keep going</span>
+                <span>Keep growing</span>
               </div>
 
               <div className="visual-progress-track">
@@ -179,7 +224,7 @@ export default function HomePage() {
             </span>
 
             <span>
-              <strong>Learn</strong>
+              <strong>Keep learning</strong>
               <small>One chapter at a time</small>
             </span>
 
@@ -188,15 +233,91 @@ export default function HomePage() {
           <div className="floating-note floating-note-two">
 
             <span className="floating-icon purple">
-              <GraduationCap size={17} />
+              <Target size={17} />
             </span>
 
             <span>
               <strong>Stay focused</strong>
-              <small>Reach your goals</small>
+              <small>Move towards your goals</small>
             </span>
 
           </div>
+
+        </div>
+
+      </section>
+
+      {/* QUICK ACCESS */}
+
+      <section className="home-quick-access">
+
+        <div className="home-section-heading">
+          <div>
+            <span className="section-overline">
+              YOUR LEARNING SPACE
+            </span>
+
+            <h2>Everything you need to study</h2>
+
+            <p>
+              Jump directly into your learning activities.
+            </p>
+          </div>
+        </div>
+
+        <div className="home-quick-grid">
+
+          <Link to="/subjects" className="home-quick-card">
+            <span className="home-quick-icon blue">
+              <GraduationCap size={22} />
+            </span>
+
+            <span>
+              <strong>Subjects</strong>
+              <small>Explore your curriculum</small>
+            </span>
+
+            <ArrowRight size={17} />
+          </Link>
+
+          <Link to="/library" className="home-quick-card">
+            <span className="home-quick-icon green">
+              <Library size={22} />
+            </span>
+
+            <span>
+              <strong>Library</strong>
+              <small>Books and study materials</small>
+            </span>
+
+            <ArrowRight size={17} />
+          </Link>
+
+          <Link to="/practice" className="home-quick-card">
+            <span className="home-quick-icon purple">
+              <BookMarked size={22} />
+            </span>
+
+            <span>
+              <strong>Practice</strong>
+              <small>Test your understanding</small>
+            </span>
+
+            <ArrowRight size={17} />
+          </Link>
+
+          <Link to="/study-tools" className="home-quick-card">
+            <span className="home-quick-icon amber">
+              <Laptop size={22} />
+            </span>
+
+            <span>
+              <strong>Study Tools</strong>
+              <small>Useful learning utilities</small>
+            </span>
+
+            <ArrowRight size={17} />
+          </Link>
 
         </div>
 
@@ -213,13 +334,13 @@ export default function HomePage() {
 
           <div>
             <span className="section-overline">
-              ECONOMICS STUDY HUB
+              YOUR ECONOMICS CURRICULUM
             </span>
 
             <h2>Explore Economics Courses</h2>
 
             <p>
-              Select your semester and explore your courses.
+              Select your semester and discover your courses.
             </p>
           </div>
 
@@ -258,7 +379,7 @@ export default function HomePage() {
 
           <input
             type="search"
-            placeholder="Search Economics courses..."
+            placeholder="Search course name, code or type..."
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             aria-label="Search Economics courses"
@@ -268,8 +389,9 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => setSearch("")}
+              aria-label="Clear course search"
             >
-              Clear
+              <X size={17} />
             </button>
           )}
 
@@ -354,8 +476,18 @@ export default function HomePage() {
             <h3>No courses found</h3>
 
             <p>
-              Try another search term.
+              Try another search term or select another semester.
             </p>
+
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+              >
+                Clear search
+              </button>
+            )}
+
           </div>
 
         )}
@@ -376,12 +508,17 @@ export default function HomePage() {
               LEARN BEYOND THE CLASSROOM
             </span>
 
-            <h2>Study resources</h2>
+            <h2>Explore study resources</h2>
 
             <p>
-              Useful materials to support your Economics learning.
+              Access useful materials and tools for your Economics learning.
             </p>
           </div>
+
+          <Link to="/library" className="home-section-link">
+            View library
+            <ArrowRight size={17} />
+          </Link>
 
         </div>
 
@@ -389,7 +526,8 @@ export default function HomePage() {
 
           {resources.map((resource) => (
 
-            <div
+            <Link
+              to={resource.link}
               className="resource-card"
               key={resource.title}
             >
@@ -412,7 +550,12 @@ export default function HomePage() {
 
               <p>{resource.description}</p>
 
-            </div>
+              <span className="resource-card-action">
+                {resource.action}
+                <ArrowRight size={16} />
+              </span>
+
+            </Link>
 
           ))}
 
@@ -434,17 +577,10 @@ export default function HomePage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() =>
-            document.getElementById("subjects")?.scrollIntoView({
-              behavior: "smooth",
-            })
-          }
-        >
+        <Link to="/subjects" className="home-cta-button">
           Start exploring
           <ArrowRight size={18} />
-        </button>
+        </Link>
 
       </section>
 
