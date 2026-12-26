@@ -1,8 +1,8 @@
+
 import {
   BookOpen,
   GraduationCap,
   Home,
-  LayoutDashboard,
   Menu,
   X,
 } from "lucide-react";
@@ -21,37 +21,69 @@ export default function SiteHeader() {
       </a>
 
       <div className="header-container">
-        <Link to="/" className="brand" onClick={closeMenu} aria-label="Study Hub home">
-          <span className="brand-icon"><GraduationCap size={24} strokeWidth={2.1} /></span>
+        <Link
+          to="/"
+          className="brand"
+          onClick={closeMenu}
+          aria-label="Study Hub home"
+        >
+          <span className="brand-icon">
+            <GraduationCap size={24} strokeWidth={2.1} />
+          </span>
+
           <span className="brand-copy">
-            <span className="brand-name">Study<span className="brand-accent">Hub</span></span>
-            <span className="brand-tagline">Learn. Understand. Excel.</span>
+            <span className="brand-name">
+              Study<span className="brand-accent">Hub</span>
+            </span>
+            <span className="brand-tagline">
+              Learn. Understand. Excel.
+            </span>
           </span>
         </Link>
 
         <nav
-          className={`main-navigation ${isMenuOpen ? "mobile-menu-open" : ""}`}
+          className={`main-navigation ${
+            isMenuOpen ? "mobile-menu-open" : ""
+          }`}
           id="primary-navigation"
           aria-label="Primary navigation"
         >
-          <NavLink to="/" end className="nav-link" onClick={closeMenu}>
-            <Home size={17} /><span>Home</span>
+          <NavLink
+            to="/"
+            end
+            className="nav-link"
+            onClick={closeMenu}
+          >
+            <Home size={17} />
+            <span>Home</span>
           </NavLink>
-          <NavLink to="/subjects" className="nav-link" onClick={closeMenu}>
-            <BookOpen size={17} /><span>Subjects</span>
-          </NavLink>
-          <NavLink to="/admin" className="nav-link" onClick={closeMenu}>
-            <LayoutDashboard size={17} /><span>Admin</span>
+
+          <NavLink
+            to="/subjects"
+            className="nav-link"
+            onClick={closeMenu}
+          >
+            <BookOpen size={17} />
+            <span>Subjects</span>
           </NavLink>
         </nav>
 
         <div className="header-actions">
-          <div className="header-theme-toggle"><ThemeToggle /></div>
+          <div className="header-theme-toggle">
+            <ThemeToggle />
+          </div>
+
           <button
             type="button"
             className="mobile-menu-toggle"
-            onClick={() => setIsMenuOpen((previous) => !previous)}
-            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() =>
+              setIsMenuOpen((previous) => !previous)
+            }
+            aria-label={
+              isMenuOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+            }
             aria-expanded={isMenuOpen}
             aria-controls="primary-navigation"
           >

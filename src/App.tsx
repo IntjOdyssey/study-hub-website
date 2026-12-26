@@ -16,11 +16,6 @@ const CurriculumChapterPage = lazy(
   () => import("./pages/CurriculumChapterPage")
 );
 
-// Admin Dashboard
-const AdminDashboard = lazy(
-  () => import("./admin/AdminDashboard")
-);
-
 function NotFoundPage() {
   return (
     <section className="main-content">
@@ -73,12 +68,6 @@ export default function App() {
             <Route
               path="/subjects/:subjectId/chapters/:chapterNumber"
               element={<CurriculumChapterPage />}
-            />
-
-            {/* Admin Dashboard */}
-            <Route
-              path="/admin"
-              element={<AdminDashboard />}
             />
 
             <Route path="*" element={<NotFoundPage />} />

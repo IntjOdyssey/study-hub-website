@@ -9,7 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.86.0",
     "katex": "^0.19.1",
     "lucide-react": "^0.468.0",
     "plotly.js": "^4.3.0",
