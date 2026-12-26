@@ -1,5 +1,7 @@
 
+import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { BookOpen, ChevronDown, GraduationCap, Search } from "lucide-react";
 
 import { economicsSemesters } from "../data/economicsCurriculum";
 import { economicsCourseDetails } from "../data/economicsCourseDetails";
@@ -13,6 +15,234 @@ function createSlug(title: string) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+}
+
+function SubjectsCatalogue() {
+  const [search, setSearch] = useState("");
+  const [activeSeason, setActiveSeason] = useState<"Fall" | "Spring">("Fall");
+  const [optionalCoursesOpen, setOptionalCoursesOpen] = useState(false);
+
+  const filteredSemesters = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    return economicsSemesters
+      .filter((semester) => semester.season === activeSeason)
+      .map((semester) => ({
+        ...semester,
+        courses: semester.courses.filter((item) =>
+          `${item.code ?? ""} ${item.title} ${item.type}`
+            .toLowerCase()
+            .includes(query)
+        ),
+      }))
+      .filter((semester) => semester.courses.length > 0);
+  }, [search, activeSeason]);
+
+  const visibleCourseCount = filteredSemesters.reduce(
+    (total, semester) => total + semester.courses.length,
+    0
+  );
+
+  const totalCourses = economicsSemesters.reduce(
+    (total, semester) => total + semester.courses.length,
+    0
+  );
+
+  return (
+    <div className="home-page">
+      <section className="hero-section subjects-catalogue-hero">
+        <div className="hero-content">
+          <div className="hero-eyebrow">
+            <span className="hero-eyebrow-dot" />
+            STUDY HUB COURSE CATALOGUE
+          </div>
+
+          <h1>
+            Explore your
+            <br />
+            <span>learning path.</span>
+          </h1>
+
+          <p className="hero-description">
+            Browse the Economics curriculum semester by semester.
+            Find course outlines, chapters and learning materials
+            in one organized place.
+          </p>
+
+          <div className="hero-note">
+            <GraduationCap size={17} />
+            <span>{totalCourses} curriculum courses across 8 semesters</span>
+          </div>
+        </div>
+
+        <div className="hero-visual">
+          <div className="visual-glow" />
+          <div className="visual-card main-visual-card">
+            <div className="visual-card-header">
+              <span className="visual-label">YOUR ACADEMIC LIBRARY</span>
+              <span className="visual-live-dot" />
+            </div>
+            <div className="visual-book-icon">
+              <BookOpen size={35} />
+            </div>
+            <h2>Every course, organized.</h2>
+            <p>
+              Choose a semester, find your subject and continue
+              directly to its learning resources.
+            </p>
+            <div className="visual-progress">
+              <div>
+                <span>Study smarter</span>
+                <span>Stay on track</span>
+              </div>
+              <div className="visual-progress-track"><div /></div>
+            </div>
+          </div>
+          <div className="floating-note floating-note-one">
+            <span className="floating-icon green"><BookOpen size={16} /></span>
+            <span><strong>Explore</strong><small>Semester by semester</small></span>
+          </div>
+          <div className="floating-note floating-note-two">
+            <span className="floating-icon purple"><GraduationCap size={17} /></span>
+            <span><strong>Learn</strong><small>One course at a time</small></span>
+          </div>
+        </div>
+      </section>
+
+      <section className="subjects-section economics-section" id="subjects">
+        <div className="home-section-heading">
+          <div>
+            <span className="section-overline">BACHELOR OF ECONOMICS</span>
+            <h2>Browse courses</h2>
+            <p>Select a semester or search by course title and code.</p>
+          </div>
+          <span className="subject-count">{visibleCourseCount} Courses</span>
+        </div>
+
+        <div className="semester-tabs">
+          {(["Fall", "Spring"] as const).map((season) => (
+            <button
+              key={season}
+              type="button"
+              className={activeSeason === season ? "semester-tab active" : "semester-tab"}
+              onClick={() => setActiveSeason(season)}
+              aria-pressed={activeSeason === season}
+            >
+              {season} Semester
+            </button>
+          ))}
+        </div>
+
+        <div className="subject-search">
+          <Search size={19} />
+          <input
+            type="search"
+            placeholder="Search courses by name, code or type..."
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            aria-label="Search courses"
+          />
+          {search && (
+            <button type="button" onClick={() => setSearch("")}>Clear</button>
+          )}
+        </div>
+
+        {filteredSemesters.length ? (
+          <div className="economics-semesters-grid">
+            {filteredSemesters.map((semester) => (
+              <article className="economics-semester-card" key={semester.number}>
+                <div className="economics-semester-heading">
+                  <div>
+                    <span>{semester.season} Semester</span>
+                    <h3>{semester.name}</h3>
+                  </div>
+                  <span className="semester-course-count">
+                    {semester.courses.length} Courses
+                  </span>
+                </div>
+
+                <div className="economics-course-list">
+                  {semester.courses.map((item, index) => (
+                    <Link
+                      key={`${semester.number}-${item.code ?? item.title}-${index}`}
+                      to={`/subjects/${createSlug(item.title)}`}
+                      className="economics-course-item"
+                    >
+                      <div>
+                        <strong>{item.title}</strong>
+                        {item.code && <small>{item.code}</small>}
+                        <span className="economics-course-type">{item.type}</span>
+                      </div>
+                      {item.creditHours !== undefined && (
+                        <span className="course-credit-hours">{item.creditHours} CH</span>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="no-subjects">
+            <Search size={27} />
+            <h3>No courses found</h3>
+            <p>Try a different course name or code.</p>
+          </div>
+        )}
+      </section>
+
+      <section className="section optional-courses-section" id="optional-courses">
+        <button
+          type="button"
+          className="optional-section-toggle"
+          onClick={() => setOptionalCoursesOpen((open) => !open)}
+          aria-expanded={optionalCoursesOpen}
+          aria-controls="optional-courses-content"
+        >
+          <div className="optional-toggle-content">
+            <div className="optional-toggle-icon"><BookOpen size={22} /></div>
+            <div className="section-heading">
+              <span className="section-eyebrow">SPECIALIZATION</span>
+              <h2>Optional Economics Courses</h2>
+              <p>Explore additional courses grouped by specialization.</p>
+            </div>
+          </div>
+          <div className="optional-toggle-action">
+            <span>{optionalCoursesOpen ? "Hide courses" : "Explore courses"}</span>
+            <ChevronDown
+              className={optionalCoursesOpen ? "optional-chevron open" : "optional-chevron"}
+              size={20}
+            />
+          </div>
+        </button>
+
+        {optionalCoursesOpen && (
+          <div className="optional-groups-grid" id="optional-courses-content">
+            {economicsOptionalGroups.map((group) => (
+              <article className="optional-group-card" key={group.name}>
+                <h3>{group.name}</h3>
+                <div className="optional-course-list">
+                  {group.courses.map((item) => (
+                    <Link
+                      className="optional-course-item"
+                      key={item.title}
+                      to={`/subjects/${createSlug(item.title)}`}
+                    >
+                      <div>
+                        <strong>{item.title}</strong>
+                        {item.code && <small>{item.code}</small>}
+                      </div>
+                      <span aria-hidden="true">↗</span>
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
 }
 
 export default function SubjectsPage() {
@@ -49,6 +279,11 @@ export default function SubjectsPage() {
 
 
   const isMonetaryEconomics = subjectId === "monetary-economics";
+
+  // /subjects is the course catalogue; /subjects/:subjectId is a course detail.
+  if (!subjectId) {
+    return <SubjectsCatalogue />;
+  }
 
   if (!course) {
     return (
