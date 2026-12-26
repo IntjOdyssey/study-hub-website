@@ -881,61 +881,6 @@
   }
 }
 
-.optional-courses-section {
-  padding-top: 12px;
-}
-
-.optional-groups-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 28px;
-}
-
-.optional-group-card {
-  padding: 22px;
-  border: 1px solid var(--border-color, #e5e7eb);
-  border-radius: 16px;
-  background: var(--card-bg, white);
-}
-
-.optional-group-card h3 {
-  margin: 0 0 16px;
-  font-size: 17px;
-}
-
-.optional-course-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.optional-course-item {
-  padding: 12px 0;
-  border-top: 1px solid var(--border-color, #e5e7eb);
-}
-
-.optional-course-item > div {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.optional-course-item strong {
-  font-size: 14px;
-}
-
-.optional-course-item small {
-  color: #6578ed;
-  font-size: 12px;
-}
-
-@media (max-width: 700px) {
-  .optional-groups-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-
 .course-detail-page {
   max-width: 1100px;
   margin: 0 auto;
@@ -1035,7 +980,6 @@
 /* ECONOMICS SEMESTER CARDS - THEME FIX */
 
 .economics-semester-card,
-.optional-group-card,
 .course-detail-header,
 .course-section-card,
 .course-content-section {
@@ -1067,11 +1011,6 @@
   color: var(--text-secondary);
 }
 
-.economics-semester-heading h3,
-.optional-group-card h3 {
-  color: var(--text);
-}
-
 .semester-course-count {
   color: var(--text-secondary);
 }
@@ -1082,13 +1021,6 @@
   color: var(--text-secondary);
 }
 
-.optional-course-item {
-  border-color: var(--border);
-}
-
-.optional-course-item strong {
-  color: var(--text);
-}
 
 /* COURSE CURRICULUM DETAILS */
 
@@ -9685,15 +9617,13 @@ textarea:focus-visible {
 /* Course information */
 .economics-semester-heading > div > span,
 .economics-course-item small,
-.course-credit-hours,
-.optional-course-item small {
+.course-credit-hours {
   color: #3548b5;
 }
 
 :root[data-theme="dark"] .economics-semester-heading > div > span,
 :root[data-theme="dark"] .economics-course-item small,
-:root[data-theme="dark"] .course-credit-hours,
-:root[data-theme="dark"] .optional-course-item small {
+:root[data-theme="dark"] .course-credit-hours {
   color: #b5c1ff;
 }
 
@@ -9724,272 +9654,6 @@ textarea:focus-visible {
 :root[data-theme="dark"] .site-footer a {
   color: #b5c1ff;
 }
-
-
-/* OPTIONAL COURSES — INDIVIDUAL MINI CARDS */
-
-.optional-groups-grid {
-  align-items: stretch;
-  gap: 22px;
-}
-
-.optional-group-card {
-  padding: 22px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-}
-
-.optional-group-card h3 {
-  margin-bottom: 18px;
-}
-
-.optional-course-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-.optional-course-item {
-  display: flex;
-  align-items: center;
-  min-height: 72px;
-  margin: 0;
-  padding: 14px 16px;
-  background: var(--surface-secondary);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: background 0.2s ease, border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.optional-course-item:hover {
-  background: var(--surface);
-  border-color: var(--primary);
-  transform: translateY(-2px);
-}
-
-.optional-course-item > div {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.optional-course-item strong {
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.optional-course-item small {
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 600;
-}
-/* FINAL OVERRIDE — OPTIONAL COURSE CARDS */
-
-.optional-group-card .optional-course-list .optional-course-item {
-  display: flex !important;
-  padding: 16px !important;
-  margin: 0 0 10px !important;
-  min-height: 72px;
-  border: 1px solid #35445d !important;
-  border-radius: 12px !important;
-  background: #1d2940 !important;
-  box-sizing: border-box;
-}
-
-.optional-group-card .optional-course-list .optional-course-item:hover {
-  border-color: #8b9cff !important;
-  background: #263653 !important;
-}
-
-.optional-group-card .optional-course-item strong {
-  color: #edf1fb !important;
-}
-
-.optional-group-card .optional-course-item small {
-  color: #b5c1ff !important;
-}
-
-
-/* OPTIONAL COURSE INDIVIDUAL TILES */
-
-.optional-groups-grid .optional-course-tile {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 76px;
-  padding: 15px 17px;
-  margin-bottom: 10px;
-  box-sizing: border-box;
-
-  background: var(--surface-secondary);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-
-  transition: transform 0.2s ease, border-color 0.2s ease,
-    background 0.2s ease;
-}
-
-.optional-groups-grid .optional-course-tile:hover {
-  background: var(--surface);
-  border-color: var(--primary);
-  transform: translateY(-2px);
-}
-
-.optional-course-tile > div {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.optional-course-tile strong {
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.optional-course-tile small {
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-
-/* PREMIUM OPTIONAL ECONOMICS ACCORDION */
-
-.optional-section-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  width: 100%;
-  padding: 22px 24px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: linear-gradient(
-    115deg,
-    var(--surface-secondary),
-    var(--surface)
-  );
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-  font: inherit;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.optional-section-toggle:hover {
-  border-color: var(--primary);
-  transform: translateY(-2px);
-}
-
-.optional-toggle-content {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  min-width: 0;
-}
-
-.optional-toggle-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
-  color: var(--primary);
-  background: rgba(88, 108, 229, 0.14);
-}
-
-.optional-section-toggle .section-heading {
-  flex: 1;
-  min-width: 0;
-}
-
-.optional-section-toggle .section-eyebrow {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--primary);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.optional-section-toggle .section-heading h2 {
-  margin: 0 0 6px;
-  color: var(--text);
-  font-size: 19px;
-}
-
-.optional-section-toggle .section-heading p {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.optional-toggle-action {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  flex-shrink: 0;
-  padding: 10px 13px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.optional-chevron {
-  transition: transform 0.25s ease;
-}
-
-.optional-chevron.open {
-  transform: rotate(180deg);
-}
-
-.optional-section-toggle:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 4px;
-}
-
-@media (max-width: 600px) {
-  .optional-section-toggle {
-    align-items: flex-start;
-    padding: 17px 14px;
-    gap: 10px;
-  }
-
-  .optional-toggle-content {
-    gap: 11px;
-  }
-
-  .optional-toggle-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .optional-section-toggle .section-heading h2 {
-    font-size: 16px;
-  }
-
-  .optional-section-toggle .section-heading p {
-    font-size: 11px;
-  }
-
-  .optional-toggle-action {
-    padding: 8px;
-  }
-
-  .optional-toggle-action span {
-    display: none;
-  }
-}
-
 /* EXACT FIX — ECONOMICS TO OPTIONAL COURSES GAP */
 
 .home-page .subjects-section.economics-section {

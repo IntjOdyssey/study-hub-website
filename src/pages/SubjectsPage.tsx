@@ -1,11 +1,10 @@
 
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { BookOpen, ChevronDown, GraduationCap, Search } from "lucide-react";
+import { BookOpen, GraduationCap, Search } from "lucide-react";
 
 import { economicsSemesters } from "../data/economicsCurriculum";
 import { economicsCourseDetails } from "../data/economicsCourseDetails";
-import { economicsOptionalGroups } from "../data/economicsOptionalCourses";
 import {
   monetaryEconomicsChapters,
 } from "../data/monetaryEconomicsCurriculum";
@@ -20,7 +19,6 @@ function createSlug(title: string) {
 function SubjectsCatalogue() {
   const [search, setSearch] = useState("");
   const [activeSeason, setActiveSeason] = useState<"Fall" | "Spring">("Fall");
-  const [optionalCoursesOpen, setOptionalCoursesOpen] = useState(false);
 
   const filteredSemesters = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -191,56 +189,7 @@ function SubjectsCatalogue() {
         )}
       </section>
 
-      <section className="section optional-courses-section" id="optional-courses">
-        <button
-          type="button"
-          className="optional-section-toggle"
-          onClick={() => setOptionalCoursesOpen((open) => !open)}
-          aria-expanded={optionalCoursesOpen}
-          aria-controls="optional-courses-content"
-        >
-          <div className="optional-toggle-content">
-            <div className="optional-toggle-icon"><BookOpen size={22} /></div>
-            <div className="section-heading">
-              <span className="section-eyebrow">SPECIALIZATION</span>
-              <h2>Optional Economics Courses</h2>
-              <p>Explore additional courses grouped by specialization.</p>
-            </div>
-          </div>
-          <div className="optional-toggle-action">
-            <span>{optionalCoursesOpen ? "Hide courses" : "Explore courses"}</span>
-            <ChevronDown
-              className={optionalCoursesOpen ? "optional-chevron open" : "optional-chevron"}
-              size={20}
-            />
-          </div>
-        </button>
 
-        {optionalCoursesOpen && (
-          <div className="optional-groups-grid" id="optional-courses-content">
-            {economicsOptionalGroups.map((group) => (
-              <article className="optional-group-card" key={group.name}>
-                <h3>{group.name}</h3>
-                <div className="optional-course-list">
-                  {group.courses.map((item) => (
-                    <Link
-                      className="optional-course-item"
-                      key={item.title}
-                      to={`/subjects/${createSlug(item.title)}`}
-                    >
-                      <div>
-                        <strong>{item.title}</strong>
-                        {item.code && <small>{item.code}</small>}
-                      </div>
-                      <span aria-hidden="true">↗</span>
-                    </Link>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
     </div>
   );
 }
@@ -253,21 +202,11 @@ export default function SubjectsPage() {
     .flatMap((semester) => semester.courses)
     .find((item) => createSlug(item.title) === subjectId);
 
-  const optionalCourse = economicsOptionalGroups
-    .flatMap((group) => group.courses)
-    .find((item) => createSlug(item.title) === subjectId);
-
   const course = semesterCourse
     ? {
         title: semesterCourse.title,
         code: semesterCourse.code,
         creditHours: semesterCourse.creditHours,
-      }
-    : optionalCourse
-    ? {
-        title: optionalCourse.title,
-        code: optionalCourse.code,
-        creditHours: undefined,
       }
     : undefined;
 

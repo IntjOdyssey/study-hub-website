@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
-  ChevronDown,
   FileText,
   GraduationCap,
   Laptop,
@@ -15,7 +14,6 @@ import {
 import { Link } from "react-router-dom";
 
 import { economicsSemesters } from "../data/economicsCurriculum";
-import { economicsOptionalGroups } from "../data/economicsOptionalCourses";
 
 import "../styles/home.css";
 
@@ -47,7 +45,6 @@ const resources = [
 
 export default function HomePage() {
   const [search, setSearch] = useState("");
-  const [optionalCoursesOpen, setOptionalCoursesOpen] = useState(false);
   const [activeSeason, setActiveSeason] =
     useState<"Fall" | "Spring">("Fall");
 
@@ -78,7 +75,6 @@ export default function HomePage() {
       {/* HERO SECTION */}
 
       <section className="hero-section">
-
         <div className="hero-content">
 
           <div className="hero-eyebrow">
@@ -206,7 +202,6 @@ export default function HomePage() {
 
       </section>
 
-
       {/* SUBJECT SECTION */}
 
       <section
@@ -234,7 +229,6 @@ export default function HomePage() {
 
         </div>
 
-
         {/* SEMESTER TABS */}
 
         <div className="semester-tabs">
@@ -255,7 +249,6 @@ export default function HomePage() {
           ))}
 
         </div>
-
 
         {/* COURSE SEARCH */}
 
@@ -281,7 +274,6 @@ export default function HomePage() {
           )}
 
         </div>
-
 
         {/* SEMESTER COURSES */}
 
@@ -370,95 +362,6 @@ export default function HomePage() {
 
       </section>
 
-      {/* OPTIONAL ECONOMICS COURSES SECTION */}
-
-      <section
-        className="section optional-courses-section"
-        id="optional-courses"
-      >
-        <button
-          type="button"
-          className="optional-section-toggle"
-          onClick={() => setOptionalCoursesOpen((prev) => !prev)}
-          aria-expanded={optionalCoursesOpen}
-          aria-controls="optional-courses-content"
-        >
-          <div className="optional-toggle-content">
-            <div className="optional-toggle-icon">
-              <BookOpen size={22} />
-            </div>
-
-            <div className="section-heading">
-              <span className="section-eyebrow">
-                EXPLORE MORE
-              </span>
-
-              <h2>Optional Economics Courses</h2>
-
-              <p>
-                Explore optional courses grouped by their areas of specialization.
-              </p>
-            </div>
-          </div>
-
-          <div className="optional-toggle-action">
-            <span>
-              {optionalCoursesOpen ? "Hide courses" : "Explore courses"}
-            </span>
-
-            <ChevronDown
-              className={
-                optionalCoursesOpen
-                  ? "optional-chevron open"
-                  : "optional-chevron"
-              }
-              size={20}
-            />
-          </div>
-        </button>
-
-        {optionalCoursesOpen && (
-          <div
-            className="optional-groups-grid"
-            id="optional-courses-content"
-          >
-            {economicsOptionalGroups.map((group) => (
-              <div
-                className="optional-group-card"
-                key={group.name}
-              >
-                <h3>{group.name}</h3>
-
-                <div className="optional-course-list">
-                  {group.courses.map((course) => (
-                    <Link
-                      to={`/subjects/${course.title
-                        .toLowerCase()
-                        .replace(/[^a-z0-9]+/g, "-")
-                        .replace(/(^-|-$)/g, "")}`}
-                      className="optional-course-tile"
-                      key={course.title}
-                    >
-                      <div>
-                        <strong>{course.title}</strong>
-
-                        {course.code && (
-                          <small>{course.code}</small>
-                        )}
-                      </div>
-                    </Link>
-
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-
-
-
       {/* RESOURCES SECTION */}
 
       <section
@@ -516,7 +419,6 @@ export default function HomePage() {
         </div>
 
       </section>
-
 
       {/* BOTTOM CTA */}
 

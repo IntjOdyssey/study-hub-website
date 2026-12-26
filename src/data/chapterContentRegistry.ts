@@ -1,7 +1,6 @@
 
 import { getMonetaryChapterContent } from "./monetaryChapterContent";
 import { economicsCourseDetails } from "./economicsCourseDetails";
-import { economicsOptionalGroups } from "./economicsOptionalCourses";
 
 const courseChapterFiles = import.meta.glob(
   "./courseChapterContent/**/*.md",
@@ -41,20 +40,12 @@ export function getCourseChapterContent(
     (course) => createCourseSlug(course.title) === subjectId
   );
 
-  // Check optional courses.
-  const optionalCourse = economicsOptionalGroups
-    .flatMap((group) => group.courses)
-    .find((course) => createCourseSlug(course.title) === subjectId);
-
-  const course = regularCourse ?? optionalCourse;
-
-  if (!course) {
+  if (!regularCourse) {
     return null;
   }
 
   // Chapter must exist in course details.
   if (
-    !regularCourse ||
     !regularCourse.chapters.some(
       (chapter) => chapter.number === chapterNumber
     )
