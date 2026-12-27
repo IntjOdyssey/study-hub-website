@@ -10,7 +10,7 @@ import {
   Search,
   Sparkles,
   Target,
-  BookMarked,
+  Newspaper,
   X,
 } from "lucide-react";
 
@@ -231,12 +231,12 @@ export default function HomePage() {
 
           <Link to="/practice" className="home-quick-card">
             <span className="home-quick-icon purple">
-              <BookMarked size={22} />
+              <Newspaper size={22} />
             </span>
 
             <span>
-              <strong>Practice</strong>
-              <small>Test your understanding</small>
+              <strong>Economics Updates</strong>
+              <small>Latest economic news and analysis</small>
             </span>
 
             <ArrowRight size={17} />

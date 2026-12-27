@@ -5,7 +5,7 @@ import {
   GraduationCap,
   Mail,
   Library,
-  ClipboardCheck,
+  Newspaper,
   Wrench,
   Info,
   Home,
@@ -52,7 +52,7 @@ export default function SiteFooter() {
           </Link>
 
           <Link to="/practice">
-            <ClipboardCheck size={14} /> Practice
+            <Newspaper size={14} /> Economics Updates
           </Link>
 
           <Link to="/study-tools">

@@ -1,14 +1,15 @@
-
-name: Deploy Study Hub to GitHub Pages
+name: Update Economics News and Deploy Study Hub
 
 on:
   push:
     branches:
       - main
+  schedule:
+    - cron: "15 */6 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -17,14 +18,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
-      - name: Setup Node.js
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch economics RSS updates
+        run: python scripts/fetch_economics_news.py
+
+      - name: Commit refreshed news data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/economics-news.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh economics news"
+            git push
+          else
+            echo "No news data changes to commit."
+          fi
+
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -41,15 +64,6 @@ jobs:
         with:
           path: ./dist
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
-    needs: build
-
-    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
