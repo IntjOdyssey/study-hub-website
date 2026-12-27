@@ -258,6 +258,115 @@ function estimateSimpleOLS(pairs: { x: number; y: number }[]): OLSResult | null 
   return { n, xbar, ybar, sxx, sxy, slope, intercept, fitted, residuals, sse, sst, ssr, r2, adjR2: 1 - (1-r2)*(n-1)/(n-2), mse, seSlope, seIntercept, tSlope, fStatistic };
 }
 
+type DiagnosticResult = {
+  dw: number;
+  jb: number;
+  jbP: number;
+  bpLm: number;
+  bpP: number;
+  residualMean: number;
+  residualSd: number;
+  residuals: number[];
+  fitted: number[];
+};
+
+function erfApprox(x: number): number {
+  const sign = x < 0 ? -1 : 1;
+  const z = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * z);
+  const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-z*z);
+  return sign * y;
+}
+function chiSquare1P(value: number): number {
+  return Math.max(0, Math.min(1, 1 - erfApprox(Math.sqrt(Math.max(0, value) / 2))));
+}
+function regressionR2(y: number[], x: number[]): number | null {
+  if (y.length !== x.length || y.length < 3) return null;
+  const mx = mean(x)!, my = mean(y)!;
+  const sxx = x.reduce((s,v)=>s+(v-mx)**2,0);
+  if (sxx === 0) return null;
+  const b = x.reduce((s,v,i)=>s+(v-mx)*(y[i]-my),0)/sxx;
+  const a = my-b*mx;
+  const sse = y.reduce((s,v,i)=>s+(v-a-b*x[i])**2,0);
+  const sst = y.reduce((s,v)=>s+(v-my)**2,0);
+  return sst > 0 ? 1-sse/sst : null;
+}
+function runDiagnostics(model: OLSResult | null): DiagnosticResult | null {
+  if (!model || model.n < 4) return null;
+  const e = model.residuals, n = e.length;
+  const eMean = mean(e)!;
+  const centered = e.map(v=>v-eMean);
+  const m2 = centered.reduce((s,v)=>s+v**2,0)/n;
+  if (m2 <= 0) return null;
+  const skew = centered.reduce((s,v)=>s+v**3,0)/n / Math.pow(m2,1.5);
+  const kurt = centered.reduce((s,v)=>s+v**4,0)/n / (m2*m2);
+  const jb = n/6*(skew*skew + ((kurt-3)**2)/4);
+  const dwDen = e.reduce((s,v)=>s+v*v,0);
+  const dw = dwDen > 0 ? e.slice(1).reduce((s,v,i)=>s+(v-e[i])**2,0)/dwDen : NaN;
+  const squared = e.map(v=>v*v);
+  const bpR2 = regressionR2(squared, model.fitted);
+  const bpLm = bpR2 === null ? NaN : n*bpR2;
+  return {dw,jb,jbP:Math.exp(-jb/2),bpLm,bpP:chiSquare1P(bpLm),residualMean:eMean,residualSd:Math.sqrt(m2),residuals:e,fitted:model.fitted};
+}
+
+
+
+function timeSeriesTransforms(values:number[], lag:number) {
+  const rows = values.map((value,i)=>({t:i+1,value,lag1:i>=1?values[i-1]:null,lagged:i>=lag?values[i-lag]:null,
+    difference:i>=1?value-values[i-1]:null,secondDifference:i>=2?value-2*values[i-1]+values[i-2]:null,
+    growth:i>=1&&values[i-1]!==0?(value/values[i-1]-1)*100:null,
+    logGrowth:i>=1&&value>0&&values[i-1]>0?Math.log(value/values[i-1])*100:null}));
+  return rows;
+}
+function calculateACF(values:number[], maxLag:number):number[] {
+  const m=mean(values)??0, denom=values.reduce((s,v)=>s+(v-m)**2,0);
+  if(denom===0)return Array(maxLag+1).fill(NaN);
+  return Array.from({length:maxLag+1},(_,lag)=>values.slice(lag).reduce((s,v,i)=>s+(v-m)*(values[i]-m),0)/denom);
+}
+function calculatePACF(values:number[], maxLag:number):number[] {
+  const acf=calculateACF(values,maxLag), out=[1];
+  for(let k=1;k<=maxLag;k++){
+    const r=Array.from({length:k},(_,i)=>Array.from({length:k},(_,j)=>acf[Math.abs(i-j)]));
+    const inv=invertMatrix(r);
+    if(!inv){out.push(NaN);continue;}
+    const rhs=Array.from({length:k},(_,i)=>acf[i+1]);
+    const beta=inv.map(row=>row.reduce((s,v,j)=>s+v*rhs[j],0));
+    out.push(beta[k-1]);
+  }
+  return out;
+}
+function runADF(values:number[], lags:number) {
+  const dy=values.slice(1).map((v,i)=>v-values[i]), rows:{y:number;xs:number[]}[]=[];
+  for(let t=lags+1;t<values.length;t++){
+    const xs=[values[t-1],...Array.from({length:lags},(_,j)=>dy[t-2-j])];
+    rows.push({y:dy[t-1],xs});
+  }
+  const fit=estimateMultipleOLS(rows,["Level lag",...Array.from({length:lags},(_,i)=>`Δ lag ${i+1}`)]);
+  if(!fit)return null;
+  const statistic=fit.t[1];
+  // MacKinnon-style approximate 5% critical value for a model with intercept and no trend.
+  const critical5=-2.86, critical1=-3.43, critical10=-2.57;
+  return {statistic,critical1,critical5,critical10,reject5:statistic<critical5,n:fit.n,lags};
+}
+function runKPSS(values:number[]) {
+  const n=values.length;
+  const fit=estimateMultipleOLS(values.map((y,i)=>({y,xs:[i+1]})),["Trend"]);
+  if(!fit||n<4)return null;
+  const residuals=fit.residuals, partial:number[]=[];
+  let cumulative=0;for(const e of residuals){cumulative+=e;partial.push(cumulative);}
+  const eta=partial.reduce((s,v)=>s+v*v,0)/(n*n);
+  const e2=residuals.reduce((s,v)=>s+v*v,0)/n;
+  const bandwidth=Math.max(1,Math.floor(4*Math.pow(n/100,2/9)));
+  let longRun=e2;
+  for(let lag=1;lag<=Math.min(bandwidth,n-1);lag++){
+    const gamma=residuals.slice(lag).reduce((s,v,i)=>s+v*residuals[i],0)/n;
+    const weight=1-lag/(bandwidth+1);
+    longRun+=2*weight*gamma;
+  }
+  const statistic=longRun>0?eta/longRun:NaN;
+  return {statistic,critical1:0.739,critical5:0.463,critical10:0.347,reject5:statistic>0.463,bandwidth,n};
+}
+
 export default function EconometricsLabPage() {
   const [dataset, setDataset] = useState<Dataset>(() => {
     try {
@@ -268,6 +377,8 @@ export default function EconometricsLabPage() {
   const [activeTab, setActiveTab] = useState<AnalysisTab>("overview");
   const [selectedVariable, setSelectedVariable] = useState(1);
   const [xVariable, setXVariable] = useState(1);
+  const [tsLag, setTsLag] = useState(1);
+  const [maxAcfLag, setMaxAcfLag] = useState(4);
   const [yVariable, setYVariable] = useState(2);
   const [xVariables, setXVariables] = useState<number[]>([1, 3]);
   const [showSteps, setShowSteps] = useState(true);
@@ -287,6 +398,7 @@ export default function EconometricsLabPage() {
   const paired = dataset.rows.filter((row) => (row[xVariable] ?? "").trim() !== "" && (row[yVariable] ?? "").trim() !== "").map((row) => ({ x: Number(row[xVariable]), y: Number(row[yVariable]) })).filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y));
   const corr = pearson(paired.map((p) => p.x), paired.map((p) => p.y));
   const ols = estimateSimpleOLS(paired);
+  const diagnostics = runDiagnostics(ols);
   const activeXVariables = xVariables.filter(i=>i!==yVariable);
   const multiRows = dataset.rows.filter(row => (row[yVariable] ?? "").trim() !== "" && activeXVariables.every(i => (row[i] ?? "").trim() !== ""))
     .map(row => ({ y:Number(row[yVariable]), xs:activeXVariables.map(i=>Number(row[i])) }))
@@ -294,6 +406,14 @@ export default function EconometricsLabPage() {
   const multiOls = estimateMultipleOLS(multiRows, activeXVariables.map(i=>dataset.columns[i]));
   const spearman = pearson(rank(paired.map((p) => p.x)), rank(paired.map((p) => p.y)));
   const timeSeriesPoints = dataset.rows.filter((row) => (row[selectedVariable] ?? "").trim() !== "").map((row, index) => ({ x: row[xVariable] || String(index + 1), y: Number(row[selectedVariable]) })).filter((point) => Number.isFinite(point.y));
+  const tsValues = timeSeriesPoints.map(point => point.y);
+  const tsTransforms = timeSeriesTransforms(tsValues, tsLag);
+  const acfValues = calculateACF(tsValues, Math.min(maxAcfLag, Math.max(1, tsValues.length-1)));
+  const pacfValues = calculatePACF(tsValues, Math.min(maxAcfLag, Math.max(1, tsValues.length-1)));
+  const acfRows = acfValues.map((value, lag) => ({lag, acf:value, pacf:pacfValues[lag]}));
+  const adfResult = runADF(tsValues, Math.min(tsLag-1, Math.max(0, tsValues.length-4)));
+  const kpssResult = runKPSS(tsValues);
+
 
   const updateCell = (rowIndex: number, colIndex: number, value: string) => {
     setDataset((current) => ({ ...current, rows: current.rows.map((row, ri) => ri === rowIndex ? row.map((cell, ci) => ci === colIndex ? value : cell) : row) }));
@@ -515,9 +635,74 @@ export default function EconometricsLabPage() {
                 </>}
               </article>
             </div>}
-            {activeTab === "diagnostics" && <div className="econ-coming-soon"><span><CircleHelp size={22} /></span><h3>Model diagnostics learning module</h3><p>We will add multicollinearity, heteroskedasticity, autocorrelation, residual normality and specification tests, including hypotheses, test statistics, decision rules and interpretation.</p><small>Diagnostics require an estimated model. They will be enabled after OLS estimation is implemented.</small></div>}
-            {activeTab === "timeseries" && <div className="econ-module-content"><div className="econ-control-row"><label>Time / observation variable<select value={xVariable} onChange={(e) => setXVariable(Number(e.target.value))}>{dataset.columns.map((name, i) => <option key={i} value={i}>{name}</option>)}</select></label><label>Series variable<select value={selectedVariable} onChange={(e) => setSelectedVariable(Number(e.target.value))}>{numericColumns.map((col) => <option key={col.index} value={col.index}>{col.name}</option>)}</select></label></div>{currentColumn && <article className="econ-chart-card"><h3>{currentColumn.name} over observations</h3><p>Rows are plotted in their current order. For meaningful time-series analysis, sort the dataset chronologically first.</p><Plot data={[{ x: timeSeriesPoints.map((point) => point.x), y: timeSeriesPoints.map((point) => point.y), type: "scatter", mode: "lines+markers", line: { color: "#8190f5", width: 2 }, marker: { size: 7 } }]} layout={{ autosize: true, height: 320, margin: { l: 48, r: 16, t: 12, b: 48 }, paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: { color: "#aebbd0", size: 11 }, xaxis: { title: { text: dataset.columns[xVariable] }, gridcolor: "rgba(148,163,184,.12)" }, yaxis: { title: { text: currentColumn.name }, gridcolor: "rgba(148,163,184,.12)" } }} config={{ responsive: true, displaylogo: false }} useResizeHandler style={{ width: "100%" }} /></article>}<div className="econ-coming-soon compact"><h3>Next: lags, differences, growth rates, ACF / PACF, ADF and KPSS</h3><p>These methods will include the transformation of each observation and a clear explanation of the assumptions behind each test.</p></div></div>}
-          </section>
+            {activeTab === "diagnostics" && <div className="econ-module-content">
+              <div className="econ-control-row">
+                <label>Dependent variable (Y)<select value={yVariable} onChange={(e) => setYVariable(Number(e.target.value))}>{numericColumns.map((col) => <option key={col.index} value={col.index}>{col.name}</option>)}</select></label>
+                <label>Explanatory variable (X)<select value={xVariable} onChange={(e) => setXVariable(Number(e.target.value))}>{numericColumns.map((col) => <option key={col.index} value={col.index}>{col.name}</option>)}</select></label>
+              </div>
+              {!diagnostics ? <div className="econ-coming-soon compact"><h3>Insufficient data for diagnostics</h3><p>Choose different X and Y variables and provide at least four complete observations with variation. Residual-based tests also require non-zero residual variation.</p></div> : <>
+                <div className="econ-stat-grid">
+                  <article className="econ-stat-card"><span>Durbin–Watson (DW)</span><strong>{fmt(diagnostics.dw)}</strong></article>
+                  <article className="econ-stat-card"><span>Breusch–Pagan LM</span><strong>{fmt(diagnostics.bpLm)}</strong></article>
+                  <article className="econ-stat-card"><span>BP p-value (approx.)</span><strong>{fmt(diagnostics.bpP)}</strong></article>
+                  <article className="econ-stat-card"><span>Jarque–Bera</span><strong>{fmt(diagnostics.jb)}</strong></article>
+                  <article className="econ-stat-card"><span>JB p-value</span><strong>{fmt(diagnostics.jbP)}</strong></article>
+                  <article className="econ-stat-card"><span>Residual SD</span><strong>{fmt(diagnostics.residualSd)}</strong></article>
+                </div>
+                <article className="econ-chart-card"><h3>Residuals versus fitted values</h3><p>A funnel or systematic curve can indicate non-constant variance or model misspecification. Look for an approximately patternless cloud around zero.</p><Plot data={[{x:diagnostics.fitted,y:diagnostics.residuals,type:"scatter",mode:"markers",name:"Residuals",marker:{color:"#8190f5",size:9}},{x:[Math.min(...diagnostics.fitted),Math.max(...diagnostics.fitted)],y:[0,0],type:"scatter",mode:"lines",name:"Zero line",line:{color:"#e6a84b",dash:"dash"}}]} layout={{autosize:true,height:300,margin:{l:48,r:16,t:12,b:48},paper_bgcolor:"transparent",plot_bgcolor:"transparent",font:{color:"#aebbd0",size:11},xaxis:{title:{text:"Fitted values"},gridcolor:"rgba(148,163,184,.12)"},yaxis:{title:{text:"Residuals"},gridcolor:"rgba(148,163,184,.12)"},legend:{orientation:"h",y:-.2}}} config={{responsive:true,displaylogo:false}} useResizeHandler style={{width:"100%"}} /></article>
+                <div className="econ-diagnostic-grid">
+                  <article className="econ-steps-card"><h3>01. Heteroskedasticity — Breusch–Pagan</h3><p>Tests whether the error variance changes with the explanatory variable. The auxiliary regression uses squared OLS residuals.</p><Formula tex={String.raw`H_0:\operatorname{Var}(u_i\mid X_i)=\sigma^2\quad;\quad H_1:\operatorname{Var}(u_i\mid X_i)\ne\sigma^2`} /><Formula tex={String.raw`LM=nR^2_{\mathrm{aux}}\sim\chi^2(1)`} /><p className="econ-body-copy">Decision at 5%: p-value below 0.05 is evidence against constant variance. Current approximate p-value: <b>{fmt(diagnostics.bpP)}</b>. This compact implementation uses fitted values as the auxiliary regressor and a one-degree-of-freedom reference.</p></article>
+                  <article className="econ-steps-card"><h3>02. Autocorrelation — Durbin–Watson</h3><p>Checks first-order serial dependence in residuals ordered as they appear in the dataset.</p><Formula tex={String.raw`DW=\frac{\sum_{t=2}^{n}(e_t-e_{t-1})^2}{\sum_{t=1}^{n}e_t^2}`} /><p className="econ-body-copy">DW is between 0 and 4. Values near 2 suggest little first-order autocorrelation; values materially below 2 suggest positive and above 2 suggest negative autocorrelation. Current DW: <b>{fmt(diagnostics.dw)}</b>. Formal critical bounds depend on sample size and regressors.</p></article>
+                  <article className="econ-steps-card"><h3>03. Residual normality — Jarque–Bera</h3><p>Uses residual skewness and kurtosis to assess departure from normality.</p><Formula tex={String.raw`JB=\frac{n}{6}\left(S^2+\frac{(K-3)^2}{4}\right)\sim\chi^2(2)`} /><p className="econ-body-copy">Null hypothesis: residuals are normally distributed. At 5%, a p-value below 0.05 indicates evidence against normality. Current JB p-value: <b>{fmt(diagnostics.jbP)}</b>. The p-value is an asymptotic approximation.</p></article>
+                  <article className="econ-steps-card"><h3>04. Multicollinearity — correlation and VIF</h3><p>Multicollinearity concerns relationships among two or more explanatory variables. This page currently estimates a simple one-X OLS model, so there is no pair of regressors to diagnose.</p><Formula tex={String.raw`VIF_j=\frac{1}{1-R_j^2}`} /><p className="econ-body-copy">With one explanatory variable, VIF is 1 by construction and is not an informative multicollinearity test. A meaningful VIF table requires the multiple-regression model with at least two explanatory variables. Check correlations among candidate X variables before extending the model.</p></article>
+                </div>
+                <article className="econ-steps-card"><h3>Residual observations</h3><div className="econ-table-wrap"><table className="econ-data-table"><thead><tr><th>Observation</th><th>Fitted value</th><th>Residual</th><th>Residual²</th></tr></thead><tbody>{diagnostics.residuals.map((e,i)=><tr key={i}><td>{i+1}</td><td>{fmt(diagnostics.fitted[i])}</td><td>{fmt(e)}</td><td>{fmt(e*e)}</td></tr>)}</tbody></table></div></article>
+                <div className="econ-interpretation"><strong>Important interpretation</strong><p>These diagnostics are screening tools, not automatic proof that a model is valid or invalid. DW assumes the observations are in meaningful time order. BP and JB p-values use asymptotic approximations and can be unreliable in very small samples. A test result does not establish causality.</p></div>
+              </>}
+            </div>}
+            {activeTab === "timeseries" && <div className="econ-module-content econ-ts-module">
+              <div className="econ-control-row">
+                <label>Time / observation variable<select value={xVariable} onChange={(e) => setXVariable(Number(e.target.value))}>{dataset.columns.map((name,i)=><option key={i} value={i}>{name}</option>)}</select></label>
+                <label>Series variable<select value={selectedVariable} onChange={(e)=>setSelectedVariable(Number(e.target.value))}>{numericColumns.map(col=><option key={col.index} value={col.index}>{col.name}</option>)}</select></label>
+                <label>Lag order<select value={tsLag} onChange={(e)=>setTsLag(Number(e.target.value))}>{[1,2,3,4,5].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
+                <label>Maximum ACF/PACF lag<select value={maxAcfLag} onChange={(e)=>setMaxAcfLag(Number(e.target.value))}>{[2,3,4,5,6,8,10,12].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
+              </div>
+              {!currentColumn || tsValues.length<4 ? <div className="econ-coming-soon compact"><h3>Insufficient time-series observations</h3><p>Select a numeric series with at least four valid observations. Keep observations in chronological order.</p></div> : <>
+                <article className="econ-chart-card">
+                  <h3>{currentColumn.name} over time</h3><p>Observations are used in their current row order. Sort the dataset chronologically before interpreting time-series results.</p>
+                  <Plot data={[{x:timeSeriesPoints.map(p=>p.x),y:tsValues,type:"scatter",mode:"lines+markers",name:"Observed series",line:{color:"#8190f5",width:2},marker:{size:7}}]} layout={{autosize:true,height:290,margin:{l:48,r:16,t:12,b:48},paper_bgcolor:"transparent",plot_bgcolor:"transparent",font:{color:"#aebbd0",size:11},xaxis:{title:{text:dataset.columns[xVariable]},gridcolor:"rgba(148,163,184,.12)"},yaxis:{title:{text:currentColumn.name},gridcolor:"rgba(148,163,184,.12)"}}} config={{responsive:true,displaylogo:false}} useResizeHandler style={{width:"100%"}}/>
+                </article>
+                <div className="econ-ts-section"><h3>1. Lagged values and transformations</h3>
+                  <p>A lag is a previous observation. First differences measure absolute change; second differences measure change in the first difference. Growth rates express change as a percentage.</p>
+                  <div className="econ-formula-grid">
+                    <div className="econ-steps-card"><b>Lag</b><Formula tex={String.raw`Y_{t-k}`} display/><small>Value k periods before t.</small></div>
+                    <div className="econ-steps-card"><b>First difference</b><Formula tex={String.raw`\Delta Y_t=Y_t-Y_{t-1}`} display/><small>Removes a linear level trend in many settings.</small></div>
+                    <div className="econ-steps-card"><b>Second difference</b><Formula tex={String.raw`\Delta^2Y_t=\Delta Y_t-\Delta Y_{t-1}`} display/><small>Difference the first-differenced series.</small></div>
+                    <div className="econ-steps-card"><b>Percentage growth</b><Formula tex={String.raw`g_t=100\left(\frac{Y_t}{Y_{t-1}}-1\right)`} display/><small>Undefined when the previous value is zero.</small></div>
+                    <div className="econ-steps-card"><b>Log growth</b><Formula tex={String.raw`\Delta\ln Y_t\times100`} display/><small>Available only when both values are positive.</small></div>
+                  </div>
+                  <div className="econ-table-wrap"><table className="econ-data-table"><thead><tr><th>t</th><th>{currentColumn.name}</th><th>Lag 1</th><th>Lag {tsLag}</th><th>First diff.</th><th>Second diff.</th><th>Growth %</th><th>Log growth %</th></tr></thead><tbody>{tsTransforms.map((r,i)=><tr key={i}><td>{timeSeriesPoints[i]?.x}</td><td>{fmt(r.value)}</td><td>{fmt(r.lag1)}</td><td>{fmt(r.lagged)}</td><td>{fmt(r.difference)}</td><td>{fmt(r.secondDifference)}</td><td>{fmt(r.growth)}</td><td>{fmt(r.logGrowth)}</td></tr>)}</tbody></table></div>
+                  <article className="econ-chart-card"><h3>First difference</h3><Plot data={[{x:timeSeriesPoints.slice(1).map(p=>p.x),y:tsTransforms.slice(1).map(r=>r.difference),type:"bar",marker:{color:"#8190f5"}}]} layout={{autosize:true,height:230,margin:{l:48,r:16,t:12,b:40},paper_bgcolor:"transparent",plot_bgcolor:"transparent",font:{color:"#aebbd0",size:11},xaxis:{gridcolor:"rgba(148,163,184,.12)"},yaxis:{title:{text:"ΔY"},gridcolor:"rgba(148,163,184,.12)"}}} config={{responsive:true,displaylogo:false}} useResizeHandler style={{width:"100%"}}/></article>
+                </div>
+                <div className="econ-ts-section"><h3>2. Autocorrelation (ACF) and Partial Autocorrelation (PACF)</h3>
+                  <p>ACF measures correlation between a series and its lagged values. PACF measures the relationship at a given lag after controlling for shorter lags. The dashed bounds are approximate 95% white-noise bounds.</p>
+                  <div className="econ-formula-grid"><div className="econ-steps-card"><b>ACF</b><Formula tex={String.raw`\rho_k=\frac{\sum_{t=k+1}^{T}(Y_t-\bar Y)(Y_{t-k}-\bar Y)}{\sum_{t=1}^{T}(Y_t-\bar Y)^2}`} display/></div><div className="econ-steps-card"><b>Approximate bounds</b><Formula tex={String.raw`\pm\frac{1.96}{\sqrt{T}}`} display/><small>Rule-of-thumb only; finite-sample interpretation matters.</small></div></div>
+                  <article className="econ-chart-card"><h3>ACF and PACF by lag</h3><Plot data={[{x:acfRows.slice(1).map(r=>`Lag ${r.lag}`),y:acfRows.slice(1).map(r=>r.acf),type:"bar",name:"ACF"},{x:acfRows.slice(1).map(r=>`Lag ${r.lag}`),y:acfRows.slice(1).map(r=>r.pacf),type:"bar",name:"PACF"}]} layout={{barmode:"group",autosize:true,height:280,margin:{l:48,r:16,t:18,b:42},paper_bgcolor:"transparent",plot_bgcolor:"transparent",font:{color:"#aebbd0",size:11},yaxis:{title:{text:"Correlation"},zeroline:true,gridcolor:"rgba(148,163,184,.12)"},legend:{orientation:"h",y:1.15}}} config={{responsive:true,displaylogo:false}} useResizeHandler style={{width:"100%"}}/></article>
+                  <div className="econ-table-wrap"><table className="econ-data-table"><thead><tr><th>Lag</th><th>ACF</th><th>PACF</th><th>Approx. 95% bound</th></tr></thead><tbody>{acfRows.slice(1).map(r=><tr key={r.lag}><td>{r.lag}</td><td>{fmt(r.acf)}</td><td>{fmt(r.pacf)}</td><td>±{fmt(1.96/Math.sqrt(tsValues.length))}</td></tr>)}</tbody></table></div>
+                </div>
+                <div className="econ-ts-section"><h3>3. Augmented Dickey-Fuller (ADF) unit-root test</h3>
+                  <div className="econ-steps-card"><b>Hypotheses</b><p><strong>H₀:</strong> The series has a unit root (non-stationary).<br/><strong>H₁:</strong> The series is stationary under the selected specification.</p><Formula tex={String.raw`\Delta Y_t=\alpha+\gamma Y_{t-1}+\sum_{i=1}^{p}\phi_i\Delta Y_{t-i}+\varepsilon_t`} display/><p>ADF tests whether γ is zero. Lagged differences are included to address serial correlation in the test regression.</p></div>
+                  {adfResult ? <div className="econ-stat-grid"><article className="econ-stat-card"><span>ADF t-statistic</span><strong>{fmt(adfResult.statistic)}</strong></article><article className="econ-stat-card"><span>5% critical value (approx.)</span><strong>{adfResult.critical5}</strong></article><article className="econ-stat-card"><span>Selected lag order</span><strong>{adfResult.lags}</strong></article><article className="econ-stat-card"><span>Test observations</span><strong>{adfResult.n}</strong></article></div> : <p>Not enough observations for this ADF specification. Reduce lag order or add data.</p>}
+                  {adfResult && <p className="econ-test-interpretation">{adfResult.reject5?"At the approximate 5% threshold, reject the unit-root null; evidence supports stationarity under this specification.":"At the approximate 5% threshold, do not reject the unit-root null. This is not proof of a unit root."} Critical values depend on whether the model includes an intercept or trend and on sample size.</p>}
+                </div>
+                <div className="econ-ts-section"><h3>4. KPSS stationarity test</h3>
+                  <div className="econ-steps-card"><b>Hypotheses</b><p><strong>H₀:</strong> The series is stationary around a deterministic linear trend.<br/><strong>H₁:</strong> The series is non-stationary.</p><Formula tex={String.raw`KPSS=\frac{1}{T^2\hat{\sigma}^2}\sum_{t=1}^{T}S_t^2`} display/><p>Sₜ is the cumulative sum of detrended residuals; the long-run variance uses a Bartlett-weighted estimate.</p></div>
+                  {kpssResult ? <div className="econ-stat-grid"><article className="econ-stat-card"><span>KPSS statistic</span><strong>{fmt(kpssResult.statistic)}</strong></article><article className="econ-stat-card"><span>5% critical value</span><strong>{kpssResult.critical5}</strong></article><article className="econ-stat-card"><span>Bandwidth</span><strong>{kpssResult.bandwidth}</strong></article><article className="econ-stat-card"><span>Observations</span><strong>{kpssResult.n}</strong></article></div> : <p>Not enough observations to calculate KPSS.</p>}
+                  {kpssResult && <p className="econ-test-interpretation">{kpssResult.reject5?"At the approximate 5% threshold, reject the stationarity null; evidence suggests non-stationarity.":"At the approximate 5% threshold, do not reject the stationarity null."} This implementation uses a trend-stationary specification and an estimated long-run variance; critical values are reference values.</p>}
+                </div>
+                <div className="econ-coming-soon compact"><h3>Interpretation guide</h3><p>ADF null = unit root; KPSS null = stationarity. Compare both tests rather than relying on one result. If ADF does not reject and KPSS rejects, that combination supports non-stationarity. Conflicting outcomes can indicate low power, structural breaks, unsuitable deterministic terms, or small samples.</p><small>Educational implementation: ADF critical values are approximate and KPSS uses reference critical values. For publication-grade inference, verify results with a validated econometrics package and select deterministic terms / lag length using a documented procedure.</small></div>
+              </>}
+            </div>}</section>
         </main>
       </div>
     </div>

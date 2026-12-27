@@ -39,3 +39,24 @@
 .econ-x-checks input{accent-color:var(--primary)}
 .econ-multi-regression .econ-data-table{min-width:760px}
 @media(max-width:700px){.econ-x-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.econ-x-checks label{min-width:0}}
+
+
+/* Phase 4 — model diagnostics */
+.econ-diagnostic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.econ-diagnostic-grid .econ-steps-card{margin-top:0;min-width:0}
+@media(max-width:700px){.econ-diagnostic-grid{grid-template-columns:1fr}}
+
+
+/* Phase 5 — Time Series Analysis */
+.econ-ts-module{display:flex;flex-direction:column;gap:16px;min-width:0}
+.econ-ts-section{display:flex;flex-direction:column;gap:12px;min-width:0}
+.econ-ts-section>h3{margin:4px 0 0;font-size:16px;color:#e7edf8}
+.econ-ts-section>p{margin:0;color:#aebbd0;line-height:1.65;font-size:13px}
+.econ-formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.econ-formula-grid .econ-steps-card{margin:0;min-width:0}
+.econ-formula-grid .econ-steps-card b{display:block;margin-bottom:8px;color:#e7edf8}
+.econ-formula-grid .econ-steps-card small{display:block;color:#aebbd0;line-height:1.5}
+.econ-ts-section .econ-table-wrap{max-width:100%;overflow-x:auto}
+.econ-ts-section .econ-data-table{min-width:760px}
+.econ-test-interpretation{padding:12px 14px;border:1px solid rgba(129,144,245,.25);border-radius:12px;background:rgba(129,144,245,.07);color:#d5def0;line-height:1.6;font-size:13px}
+@media(max-width:700px){.econ-formula-grid{grid-template-columns:1fr}.econ-ts-module .econ-control-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.econ-ts-module .econ-control-row label{min-width:0}.econ-ts-module .econ-control-row select{max-width:100%;width:100%}}
