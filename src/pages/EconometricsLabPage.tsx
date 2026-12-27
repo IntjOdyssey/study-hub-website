@@ -172,6 +172,68 @@ type OLSResult = {
   tSlope: number | null; fStatistic: number | null;
 };
 
+
+function logGamma(z: number): number {
+  const p = [676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-0.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
+  if (z < 0.5) return Math.log(Math.PI) - Math.log(Math.sin(Math.PI*z)) - logGamma(1-z);
+  z -= 1;
+  let x = 0.9999999999998099;
+  p.forEach((v,i) => { x += v/(z+i+1); });
+  const t = z + p.length - 0.5;
+  return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);
+}
+function betaFraction(a:number,b:number,x:number):number {
+  const qab=a+b,qap=a+1,qam=a-1; let c=1,d=1-qab*x/qap;
+  if(Math.abs(d)<1e-30)d=1e-30; d=1/d; let h=d;
+  for(let m=1;m<=200;m++){
+    const m2=2*m;
+    let aa=m*(b-m)*x/((qam+m2)*(a+m2));
+    d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));
+    d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;
+    const del=d*c;h*=del;if(Math.abs(del-1)<3e-14)break;
+  }
+  return h;
+}
+function regularizedBeta(x:number,a:number,b:number):number {
+  if(x<=0)return 0;if(x>=1)return 1;
+  const bt=Math.exp(logGamma(a+b)-logGamma(a)-logGamma(b)+a*Math.log(x)+b*Math.log1p(-x));
+  return x<(a+1)/(a+b+2)?bt*betaFraction(a,b,x)/a:1-bt*betaFraction(b,a,1-x)/b;
+}
+function twoSidedTP(t:number,df:number):number {
+  if(df<=0||!Number.isFinite(t))return NaN;
+  return regularizedBeta(df/(df+t*t),df/2,0.5);
+}
+function invertMatrix(matrix:number[][]):number[][]|null {
+  const n=matrix.length, a=matrix.map((r,i)=>[...r,...r.map((_,j)=>i===j?1:0)]);
+  for(let i=0;i<n;i++){
+    let pivot=i;for(let r=i+1;r<n;r++)if(Math.abs(a[r][i])>Math.abs(a[pivot][i]))pivot=r;
+    if(Math.abs(a[pivot][i])<1e-12)return null;
+    [a[i],a[pivot]]=[a[pivot],a[i]];
+    const d=a[i][i];for(let j=0;j<2*n;j++)a[i][j]/=d;
+    for(let r=0;r<n;r++){if(r===i)continue;const f=a[r][i];for(let j=0;j<2*n;j++)a[r][j]-=f*a[i][j];}
+  }
+  return a.map(r=>r.slice(n));
+}
+type MultiOLS = {n:number;k:number;names:string[];beta:number[];se:number[];t:number[];p:number[];lower:number[];upper:number[];fitted:number[];residuals:number[];r2:number;adjR2:number;sse:number;sst:number;mse:number;f:number;fP:number;df:number};
+function estimateMultipleOLS(rows:{y:number;xs:number[]}[],names:string[]):MultiOLS|null{
+  const n=rows.length,k=names.length+1,df=n-k;if(n<=k)return null;
+  const X=rows.map(r=>[1,...r.xs]), y=rows.map(r=>r.y);
+  const xtx=Array.from({length:k},(_,i)=>Array.from({length:k},(_,j)=>X.reduce((s,r)=>s+r[i]*r[j],0)));
+  const inv=invertMatrix(xtx);if(!inv)return null;
+  const xty=Array.from({length:k},(_,j)=>X.reduce((s,r,i)=>s+r[j]*y[i],0));
+  const beta=inv.map(r=>r.reduce((s,v,j)=>s+v*xty[j],0));
+  const fitted=X.map(r=>r.reduce((s,v,j)=>s+v*beta[j],0)),residuals=y.map((v,i)=>v-fitted[i]);
+  const ybar=mean(y)!;const sse=residuals.reduce((s,v)=>s+v*v,0),sst=y.reduce((s,v)=>s+(v-ybar)**2,0);
+  const r2=sst>0?1-sse/sst:0,mse=sse/df, se=inv.map((r,i)=>Math.sqrt(Math.max(0,mse*r[i])));
+  const t=beta.map((b,i)=>se[i]>0?b/se[i]:NaN),p=t.map(v=>twoSidedTP(v,df));
+  // 95% CI uses the accurate t critical value by numerical inversion.
+  let lo=0,hi=20;for(let i=0;i<70;i++){const mid=(lo+hi)/2;if(twoSidedTP(mid,df)>0.05)lo=mid;else hi=mid;}const critical=(lo+hi)/2;
+  const ssr=Math.max(0,sst-sse),f=(k>1&&mse>0)?(ssr/(k-1))/mse:NaN;
+  const fP=Number.isFinite(f)?regularizedBeta(df/(df+(k-1)*f),df/2,(k-1)/2):NaN;
+  return {n,k,names,beta,se,t,p,lower:beta.map((b,i)=>b-critical*se[i]),upper:beta.map((b,i)=>b+critical*se[i]),fitted,residuals,r2,adjR2:1-(1-r2)*(n-1)/df,sse,sst,mse,f,fP,df};
+}
+
 function estimateSimpleOLS(pairs: { x: number; y: number }[]): OLSResult | null {
   const n = pairs.length;
   if (n < 3) return null;
@@ -207,6 +269,7 @@ export default function EconometricsLabPage() {
   const [selectedVariable, setSelectedVariable] = useState(1);
   const [xVariable, setXVariable] = useState(1);
   const [yVariable, setYVariable] = useState(2);
+  const [xVariables, setXVariables] = useState<number[]>([1, 3]);
   const [showSteps, setShowSteps] = useState(true);
   const [notice, setNotice] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -224,6 +287,11 @@ export default function EconometricsLabPage() {
   const paired = dataset.rows.filter((row) => (row[xVariable] ?? "").trim() !== "" && (row[yVariable] ?? "").trim() !== "").map((row) => ({ x: Number(row[xVariable]), y: Number(row[yVariable]) })).filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y));
   const corr = pearson(paired.map((p) => p.x), paired.map((p) => p.y));
   const ols = estimateSimpleOLS(paired);
+  const activeXVariables = xVariables.filter(i=>i!==yVariable);
+  const multiRows = dataset.rows.filter(row => (row[yVariable] ?? "").trim() !== "" && activeXVariables.every(i => (row[i] ?? "").trim() !== ""))
+    .map(row => ({ y:Number(row[yVariable]), xs:activeXVariables.map(i=>Number(row[i])) }))
+    .filter(r=>Number.isFinite(r.y)&&r.xs.length>0&&r.xs.every(Number.isFinite));
+  const multiOls = estimateMultipleOLS(multiRows, activeXVariables.map(i=>dataset.columns[i]));
   const spearman = pearson(rank(paired.map((p) => p.x)), rank(paired.map((p) => p.y)));
   const timeSeriesPoints = dataset.rows.filter((row) => (row[selectedVariable] ?? "").trim() !== "").map((row, index) => ({ x: row[xVariable] || String(index + 1), y: Number(row[selectedVariable]) })).filter((point) => Number.isFinite(point.y));
 
@@ -369,6 +437,33 @@ export default function EconometricsLabPage() {
                 <article className="econ-steps-card"><h3>3. Fitted values and residuals</h3><Formula tex={`\\hat Y_i = \\hat\\beta_0 + \\hat\\beta_1 X_i, \\qquad e_i = Y_i - \\hat Y_i`} /><div className="econ-table-wrap"><table className="econ-data-table"><thead><tr><th>Obs.</th><th>X</th><th>Actual Y</th><th>Fitted Ŷ</th><th>Residual e</th></tr></thead><tbody>{paired.map((p,i)=><tr key={i}><td>{i+1}</td><td>{fmt(p.x,3)}</td><td>{fmt(p.y,3)}</td><td>{fmt(ols.fitted[i],4)}</td><td>{fmt(ols.residuals[i],4)}</td></tr>)}</tbody></table></div></article>
                 {showSteps && <article className="econ-steps-card"><h3>4. Goodness of fit</h3><Formula tex={`R^2 = 1 - \\frac{SSE}{SST} = 1 - \\frac{${ols.sse.toFixed(4)}}{${ols.sst.toFixed(4)}} = ${ols.r2.toFixed(5)}`} /><Formula tex={`Adj.\\ R^2 = 1 - (1-R^2)\\frac{n-1}{n-k-1} = ${ols.adjR2 !== null ? ols.adjR2.toFixed(4) : "N/A"}`} /><p className="econ-body-copy">SSE is the sum of squared residuals; SST is the total sum of squares. R² describes the share of sample variation in Y accounted for by the fitted linear relationship. It does not prove causality.</p><div className="econ-interpretation"><strong>Interpretation</strong><p>A one-unit increase in <b>{dataset.columns[xVariable]}</b> is associated with an estimated <b>{fmt(ols.slope)}</b> unit change in <b>{dataset.columns[yVariable]}</b>, on average. R² = <b>{fmt(ols.r2)}</b>. This is an association, not automatically a causal effect.</p></div></article>}
               </>}
+              <article className="econ-steps-card econ-multi-regression">
+                <h3>5. Multiple Linear Regression and statistical inference</h3>
+                <p>Select two or more explanatory variables. The model uses complete observations only; avoid selecting the dependent variable as an X variable.</p>
+                <div className="econ-control-row">
+                  <label>Dependent variable (Y)
+                    <select value={yVariable} onChange={e=>setYVariable(Number(e.target.value))}>{numericColumns.map(c=><option key={c.index} value={c.index}>{c.name}</option>)}</select>
+                  </label>
+                </div>
+                <div className="econ-x-checks">{numericColumns.filter(c=>c.index!==yVariable).map(c=><label key={c.index}><input type="checkbox" checked={xVariables.includes(c.index)} onChange={e=>setXVariables(old=>e.target.checked?[...old,c.index]:old.filter(i=>i!==c.index))}/>{c.name}</label>)}</div>
+                {!multiOls ? <p className="econ-empty">Select at least one explanatory variable and provide more complete observations than estimated coefficients. The design matrix must have full rank (no perfect multicollinearity).</p> : <>
+                  <Formula tex={`Y_i=\\beta_0+${multiOls.names.map((_,i)=>`\\beta_{${i+1}}X_{${i+1},i}`).join('+')}+\\varepsilon_i`}/>
+                  <div className="econ-stat-grid">
+                    <article className="econ-stat-card"><span>Complete observations</span><strong>{multiOls.n}</strong></article>
+                    <article className="econ-stat-card"><span>R-squared</span><strong>{fmt(multiOls.r2)}</strong></article>
+                    <article className="econ-stat-card"><span>Adjusted R²</span><strong>{fmt(multiOls.adjR2)}</strong></article>
+                    <article className="econ-stat-card"><span>Residual df</span><strong>{multiOls.df}</strong></article>
+                    <article className="econ-stat-card"><span>Overall F statistic</span><strong>{fmt(multiOls.f)}</strong></article>
+                    <article className="econ-stat-card"><span>F-test p-value</span><strong>{fmt(multiOls.fP,6)}</strong></article>
+                  </div>
+                  <h4>Coefficient estimates, standard errors and 95% confidence intervals</h4>
+                  <div className="econ-table-wrap"><table className="econ-data-table"><thead><tr><th>Term</th><th>Coefficient</th><th>Std. Error</th><th>t statistic</th><th>p-value</th><th>95% CI lower</th><th>95% CI upper</th></tr></thead><tbody>{["Intercept",...multiOls.names].map((name,i)=><tr key={name}><td>{name}</td><td>{fmt(multiOls.beta[i],5)}</td><td>{fmt(multiOls.se[i],5)}</td><td>{fmt(multiOls.t[i],5)}</td><td>{fmt(multiOls.p[i],6)}</td><td>{fmt(multiOls.lower[i],5)}</td><td>{fmt(multiOls.upper[i],5)}</td></tr>)}</tbody></table></div>
+                  <h4>Inference formulas</h4>
+                  <Formula tex={`t_j=\\frac{\\hat\\beta_j}{SE(\\hat\\beta_j)},\\qquad CI_{95\\%}=\\hat\\beta_j\\pm t_{0.975,\\,${multiOls.df}}SE(\\hat\\beta_j)`}/>
+                  <Formula tex={`F=\\frac{(SST-SSE)/${multiOls.k-1}}{SSE/${multiOls.df}},\\qquad H_0:\\beta_1=\\cdots=\\beta_k=0`}/>
+                  <div className="econ-interpretation"><strong>How to read the tests</strong><p>Each coefficient p-value tests H₀: βⱼ = 0 conditional on the other included regressors. The overall F-test tests whether all slope coefficients are jointly zero. At the 5% level, p below 0.05 is evidence against the relevant null hypothesis. Statistical significance does not establish causality or practical importance.</p></div>
+                </>}
+              </article>
             </div>}
             {activeTab === "diagnostics" && <div className="econ-coming-soon"><span><CircleHelp size={22} /></span><h3>Model diagnostics learning module</h3><p>We will add multicollinearity, heteroskedasticity, autocorrelation, residual normality and specification tests, including hypotheses, test statistics, decision rules and interpretation.</p><small>Diagnostics require an estimated model. They will be enabled after OLS estimation is implemented.</small></div>}
             {activeTab === "timeseries" && <div className="econ-module-content"><div className="econ-control-row"><label>Time / observation variable<select value={xVariable} onChange={(e) => setXVariable(Number(e.target.value))}>{dataset.columns.map((name, i) => <option key={i} value={i}>{name}</option>)}</select></label><label>Series variable<select value={selectedVariable} onChange={(e) => setSelectedVariable(Number(e.target.value))}>{numericColumns.map((col) => <option key={col.index} value={col.index}>{col.name}</option>)}</select></label></div>{currentColumn && <article className="econ-chart-card"><h3>{currentColumn.name} over observations</h3><p>Rows are plotted in their current order. For meaningful time-series analysis, sort the dataset chronologically first.</p><Plot data={[{ x: timeSeriesPoints.map((point) => point.x), y: timeSeriesPoints.map((point) => point.y), type: "scatter", mode: "lines+markers", line: { color: "#8190f5", width: 2 }, marker: { size: 7 } }]} layout={{ autosize: true, height: 320, margin: { l: 48, r: 16, t: 12, b: 48 }, paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: { color: "#aebbd0", size: 11 }, xaxis: { title: { text: dataset.columns[xVariable] }, gridcolor: "rgba(148,163,184,.12)" }, yaxis: { title: { text: currentColumn.name }, gridcolor: "rgba(148,163,184,.12)" } }} config={{ responsive: true, displaylogo: false }} useResizeHandler style={{ width: "100%" }} /></article>}<div className="econ-coming-soon compact"><h3>Next: lags, differences, growth rates, ACF / PACF, ADF and KPSS</h3><p>These methods will include the transformation of each observation and a clear explanation of the assumptions behind each test.</p></div></div>}

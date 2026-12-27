@@ -14,3 +14,11 @@
 .econ-steps-card h4{font-size:11px;margin:16px 0 4px;color:var(--text-secondary)}
 .econ-steps-card .econ-data-table{min-width:560px}
 @media(max-width:700px){.econ-math-display{font-size:.9rem;padding:10px 6px}.econ-math-display .katex{font-size:1em}}
+
+/* Phase 3: multiple regression and inference */
+.econ-multi-regression{margin-top:16px}
+.econ-x-checks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.econ-x-checks label{display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--border);border-radius:8px;background:var(--surface-secondary);font-size:11px;color:var(--text-primary);cursor:pointer}
+.econ-x-checks input{accent-color:var(--primary)}
+.econ-multi-regression .econ-data-table{min-width:760px}
+@media(max-width:700px){.econ-x-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.econ-x-checks label{min-width:0}}
