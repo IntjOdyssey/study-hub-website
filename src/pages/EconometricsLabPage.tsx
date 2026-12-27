@@ -397,12 +397,62 @@ export default function EconometricsLabPage() {
                 <div className="econ-stat-grid">{stats.map((stat) => <article className="econ-stat-card" key={stat.key}><span>{stat.label}</span><strong>{fmt(stat.value)}</strong></article>)}</div>
                 <div className="econ-visual-grid"><article className="econ-chart-card"><h3>Distribution of {currentColumn.name}</h3><p>Histogram groups observations into intervals (bins) to show the shape of the distribution.</p><Plot data={[{ x: values, type: "histogram", nbinsx: Math.min(12, Math.max(5, Math.ceil(Math.sqrt(values.length)))), marker: { color: "#6478ed" }, opacity: 0.88 }]} layout={{ autosize: true, height: 300, margin: { l: 42, r: 14, t: 12, b: 42 }, paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: { color: "#aebbd0", size: 11 }, xaxis: { title: { text: currentColumn.name }, gridcolor: "rgba(148,163,184,.12)" }, yaxis: { title: { text: "Frequency" }, gridcolor: "rgba(148,163,184,.12)" } }} config={{ responsive: true, displaylogo: false }} useResizeHandler style={{ width: "100%" }} /></article>
                   <article className="econ-chart-card"><h3>Box plot</h3><p>Shows the median, quartiles, spread and potential outlying observations.</p><Plot data={[{ y: values, type: "box", name: currentColumn.name, boxpoints: "outliers", marker: { color: "#8c9af7" }, line: { color: "#6478ed" }, fillcolor: "rgba(100,120,237,.18)" }]} layout={{ autosize: true, height: 300, margin: { l: 42, r: 14, t: 12, b: 42 }, paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: { color: "#aebbd0", size: 11 }, yaxis: { title: { text: currentColumn.name }, gridcolor: "rgba(148,163,184,.12)" } }} config={{ responsive: true, displaylogo: false }} useResizeHandler style={{ width: "100%" }} /></article></div>
-                {showSteps && <article className="econ-steps-card"><div className="econ-steps-heading"><span className="econ-step-number">01</span><div><h3>Mean: step-by-step calculation</h3><p>The mean is the sum of all valid observations divided by their count.</p></div></div><div className="econ-formula">x̄ = Σxᵢ / N</div><ol className="econ-step-list"><li><span>List the valid observations</span><strong>{values.map((v) => fmt(v, 3)).join(" + ")}</strong></li><li><span>Add all observations</span><strong>Σxᵢ = {fmt(sum)}</strong></li><li><span>Count observations</span><strong>N = {values.length}</strong></li><li><span>Divide sum by count</span><strong>{fmt(sum)} ÷ {values.length} = {fmt(avg)}</strong></li></ol><div className="econ-interpretation"><strong>Interpretation</strong><p>The average value of <b>{currentColumn.name}</b> in the selected dataset is <b>{fmt(avg)}</b>. It represents the arithmetic centre, but can be influenced by unusually large or small values.</p></div></article>}
+                {showSteps && (
+                  <article className="econ-steps-card">
+                    <div className="econ-steps-heading">
+                      <span className="econ-step-number">01</span>
+                      <div>
+                        <h3>Mean: step-by-step calculation</h3>
+                        <p>
+                          The mean is the sum of all valid observations divided by their count.
+                        </p>
+                      </div>
+                    </div>
+
+                    <Formula
+                      tex={String.raw`\bar{x}=\frac{\sum_{i=1}^{N}x_i}{N}`}
+                      display
+                    />
+
+                    <ol className="econ-step-list">
+                      <li>
+                        <span>List the valid observations</span>
+                        <strong>{values.map((v) => fmt(v, 3)).join(" + ")}</strong>
+                      </li>
+
+                      <li>
+                        <span>Add all observations</span>
+                        <strong>Σxᵢ = {fmt(sum)}</strong>
+                      </li>
+
+                      <li>
+                        <span>Count observations</span>
+                        <strong>N = {values.length}</strong>
+                      </li>
+
+                      <li>
+                        <span>Divide sum by count</span>
+                        <strong>
+                          {fmt(sum)} ÷ {values.length} = {fmt(avg)}
+                        </strong>
+                      </li>
+                    </ol>
+
+                    <div className="econ-interpretation">
+                      <strong>Interpretation</strong>
+                      <p>
+                        The average value of <b>{currentColumn.name}</b> in the selected
+                        dataset is <b>{fmt(avg)}</b>. It represents the arithmetic centre,
+                        but can be influenced by unusually large or small values.
+                      </p>
+                    </div>
+                  </article>
+                )}
                 <div className="econ-explain-grid">{stats.filter((s) => ["variance", "sd", "se", "iqr", "skew", "kurtosis"].includes(s.key)).map((stat) => <article key={stat.key} className="econ-explain-card"><h4>{stat.label}</h4><p>{stat.explanation}</p><strong>{fmt(stat.value)}</strong></article>)}</div>
               </>}
             </div>}
 
-            {activeTab === "correlation" && <div className="econ-module-content"><div className="econ-control-row"><label>X variable<select value={xVariable} onChange={(e) => setXVariable(Number(e.target.value))}>{numericColumns.map((col) => <option key={col.index} value={col.index}>{col.name}</option>)}</select></label><label>Y variable<select value={yVariable} onChange={(e) => setYVariable(Number(e.target.value))}>{numericColumns.map((col) => <option key={col.index} value={col.index}>{col.name}</option>)}</select></label></div><div className="econ-stat-grid two"><article className="econ-stat-card"><span>Pearson correlation (r)</span><strong>{fmt(corr)}</strong></article><article className="econ-stat-card"><span>Spearman rank correlation (ρ)</span><strong>{fmt(spearman)}</strong></article></div><article className="econ-chart-card"><h3>{dataset.columns[xVariable]} and {dataset.columns[yVariable]}</h3><p>Each point represents one row with valid values for both selected variables.</p><Plot data={[{ x: paired.map((p) => p.x), y: paired.map((p) => p.y), type: "scatter", mode: "markers", marker: { color: "#8190f5", size: 10, opacity: 0.85 } }]} layout={{ autosize: true, height: 340, margin: { l: 52, r: 18, t: 12, b: 52 }, paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: { color: "#aebbd0", size: 11 }, xaxis: { title: { text: dataset.columns[xVariable] }, gridcolor: "rgba(148,163,184,.12)" }, yaxis: { title: { text: dataset.columns[yVariable] }, gridcolor: "rgba(148,163,184,.12)" } }} config={{ responsive: true, displaylogo: false }} useResizeHandler style={{ width: "100%" }} /></article><article className="econ-steps-card"><h3>How Pearson's r is constructed</h3><div className="econ-formula">r = Σ[(xᵢ − x̄)(yᵢ − ȳ)] / √[Σ(xᵢ − x̄)² Σ(yᵢ − ȳ)²]</div><p className="econ-body-copy">Pearson correlation standardizes the covariance between X and Y. It ranges from −1 to +1. A positive value indicates that the variables tend to move in the same direction; a negative value indicates opposite movement. Correlation does not establish causation.</p><div className="econ-interpretation"><strong>Current result</strong><p>For {paired.length} paired observations, Pearson's r is <b>{fmt(corr)}</b>. Spearman's ρ is <b>{fmt(spearman)}</b>, based on ranked values.</p></div></article></div>}
+            {activeTab === "correlation" && <div className="econ-module-content"><div className="econ-control-row"><label>X variable<select value={xVariable} onChange={(e) => setXVariable(Number(e.target.value))}>{numericColumns.map((col) => <option key={col.index} value={col.index}>{col.name}</option>)}</select></label><label>Y variable<select value={yVariable} onChange={(e) => setYVariable(Number(e.target.value))}>{numericColumns.map((col) => <option key={col.index} value={col.index}>{col.name}</option>)}</select></label></div><div className="econ-stat-grid two"><article className="econ-stat-card"><span>Pearson correlation (r)</span><strong>{fmt(corr)}</strong></article><article className="econ-stat-card"><span>Spearman rank correlation (ρ)</span><strong>{fmt(spearman)}</strong></article></div><article className="econ-chart-card"><h3>{dataset.columns[xVariable]} and {dataset.columns[yVariable]}</h3><p>Each point represents one row with valid values for both selected variables.</p><Plot data={[{ x: paired.map((p) => p.x), y: paired.map((p) => p.y), type: "scatter", mode: "markers", marker: { color: "#8190f5", size: 10, opacity: 0.85 } }]} layout={{ autosize: true, height: 340, margin: { l: 52, r: 18, t: 12, b: 52 }, paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: { color: "#aebbd0", size: 11 }, xaxis: { title: { text: dataset.columns[xVariable] }, gridcolor: "rgba(148,163,184,.12)" }, yaxis: { title: { text: dataset.columns[yVariable] }, gridcolor: "rgba(148,163,184,.12)" } }} config={{ responsive: true, displaylogo: false }} useResizeHandler style={{ width: "100%" }} /></article><article className="econ-steps-card"><h3>How Pearson's r is constructed</h3><Formula tex={String.raw`r=\frac{\sum_{i=1}^{N}(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\left[\sum_{i=1}^{N}(x_i-\bar{x})^2\right]\left[\sum_{i=1}^{N}(y_i-\bar{y})^2\right]}}`} display /><p className="econ-body-copy">Pearson correlation standardizes the covariance between X and Y. It ranges from −1 to +1. A positive value indicates that the variables tend to move in the same direction; a negative value indicates opposite movement. Correlation does not establish causation.</p><div className="econ-interpretation"><strong>Current result</strong><p>For {paired.length} paired observations, Pearson's r is <b>{fmt(corr)}</b>. Spearman's ρ is <b>{fmt(spearman)}</b>, based on ranked values.</p></div></article></div>}
 
             {activeTab === "regression" && <div className="econ-module-content">
               <div className="econ-control-row">
