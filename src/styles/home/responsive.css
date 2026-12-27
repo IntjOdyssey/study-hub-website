@@ -246,3 +246,52 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* MOBILE HERO FIX */
+@media (max-width: 650px) {
+  .hero-section {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    gap: 24px;
+    overflow: hidden;
+  }
+
+  .hero-content,
+  .hero-visual {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    max-width: 100%;
+    font-size: clamp(34px, 9vw, 44px) !important;
+    line-height: 1.18;
+    letter-spacing: -1.5px !important;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .hero-content > a,
+  .hero-primary-button {
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .hero-visual {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-content h1 {
+    font-size: 36px !important;
+  }
+}

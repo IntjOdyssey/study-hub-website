@@ -153,3 +153,26 @@
     border-color: rgba(151, 169, 214, 0.17);
   }
 }
+
+/* MOBILE QUICK ACCESS CONTRAST */
+@media (max-width: 650px) {
+  .home-quick-card {
+    color: #f8fafc !important;
+    background: #18243a !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+
+  .home-quick-card strong {
+    color: #ffffff !important;
+    font-size: 12px;
+  }
+
+  .home-quick-card small {
+    color: #cbd5e1 !important;
+    font-size: 10px;
+  }
+
+  .home-quick-card > svg {
+    color: #cbd5e1 !important;
+  }
+}
