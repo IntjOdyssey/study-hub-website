@@ -1,9 +1,9 @@
+
 import { useMemo, useState } from "react";
 
 import {
   ArrowRight,
   BookOpen,
-  FileText,
   GraduationCap,
   Laptop,
   Library,
@@ -28,51 +28,10 @@ import "../styles/home/responsive.css";
 
 const seasons = ["Fall", "Spring"] as const;
 
-const resources = [
-  {
-    title: "Study Notes",
-    description: "Organized notes and learning material for your Economics courses.",
-    icon: <FileText size={22} />,
-    tag: "NOTES",
-    color: "#6578ed",
-    link: "/library",
-    action: "Explore notes",
-  },
-  {
-    title: "PDF Materials",
-    description: "Browse books, textbooks, lecture notes and academic resources.",
-    icon: <Library size={22} />,
-    tag: "DOCUMENTS",
-    color: "#16a36a",
-    link: "/library",
-    action: "Open library",
-  },
-  {
-    title: "Study Tools",
-    description: "Useful tools to support your learning and study sessions.",
-    icon: <Laptop size={22} />,
-    tag: "STUDY TOOLS",
-    color: "#d99a24",
-    link: "/study-tools",
-    action: "Explore tools",
-  },
-];
-
 export default function HomePage() {
   const [search, setSearch] = useState("");
   const [activeSeason, setActiveSeason] =
     useState<"Fall" | "Spring">("Fall");
-
-  const allCourseCount = useMemo(
-    () =>
-      economicsSemesters.reduce(
-        (total, semester) => total + semester.courses.length,
-        0
-      ),
-    []
-  );
-
-  const semesterCount = economicsSemesters.length;
 
   const filteredSemesters = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -149,29 +108,6 @@ export default function HomePage() {
           <div className="hero-note">
             <GraduationCap size={18} />
             <span>Learn at your own pace, anytime.</span>
-          </div>
-
-          <div className="home-hero-stats">
-
-            <div className="home-hero-stat">
-              <strong>{allCourseCount}+</strong>
-              <span>Courses</span>
-            </div>
-
-            <div className="home-hero-stat-divider" />
-
-            <div className="home-hero-stat">
-              <strong>{semesterCount}</strong>
-              <span>Semesters</span>
-            </div>
-
-            <div className="home-hero-stat-divider" />
-
-            <div className="home-hero-stat">
-              <strong>Free</strong>
-              <span>Learning access</span>
-            </div>
-
           </div>
 
         </div>
@@ -491,75 +427,6 @@ export default function HomePage() {
           </div>
 
         )}
-
-      </section>
-
-      {/* RESOURCES SECTION */}
-
-      <section
-        className="resources-section"
-        id="resources"
-      >
-
-        <div className="home-section-heading">
-
-          <div>
-            <span className="section-overline">
-              LEARN BEYOND THE CLASSROOM
-            </span>
-
-            <h2>Explore study resources</h2>
-
-            <p>
-              Access useful materials and tools for your Economics learning.
-            </p>
-          </div>
-
-          <Link to="/library" className="home-section-link">
-            View library
-            <ArrowRight size={17} />
-          </Link>
-
-        </div>
-
-        <div className="resources-grid">
-
-          {resources.map((resource) => (
-
-            <Link
-              to={resource.link}
-              className="resource-card"
-              key={resource.title}
-            >
-
-              <div
-                className="resource-icon"
-                style={{
-                  color: resource.color,
-                  backgroundColor: `${resource.color}18`,
-                }}
-              >
-                {resource.icon}
-              </div>
-
-              <span className="resource-tag">
-                {resource.tag}
-              </span>
-
-              <h3>{resource.title}</h3>
-
-              <p>{resource.description}</p>
-
-              <span className="resource-card-action">
-                {resource.action}
-                <ArrowRight size={16} />
-              </span>
-
-            </Link>
-
-          ))}
-
-        </div>
 
       </section>
 

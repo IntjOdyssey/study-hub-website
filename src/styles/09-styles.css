@@ -58,17 +58,9 @@
   outline-offset: 3px;
 }
 
-/* Clear focus on navigation */
-.site-header a:focus-visible,
-.site-header button:focus-visible {
-  outline: 3px solid #36cfa2;
-  outline-offset: 4px;
-}
-
 /* Comfortable clickable targets */
 .chapter-toc-link,
-.chapter-nav-link,
-.nav-link {
+.chapter-nav-link {
   min-height: 40px;
 }
 
@@ -356,13 +348,6 @@ textarea:focus-visible {
 
 
 /* Footer link */
-.site-footer a {
-  color: #3548b5;
-}
-
-:root[data-theme="dark"] .site-footer a {
-  color: #b5c1ff;
-}
 /* EXACT FIX — ECONOMICS TO OPTIONAL COURSES GAP */
 
 .home-page .subjects-section.economics-section {

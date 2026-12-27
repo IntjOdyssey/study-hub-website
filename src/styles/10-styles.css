@@ -1,7 +1,4 @@
 
-
-
-
 /* =========================================
    MOBILE CHAPTER READER — PREMIUM CONTROLS
 ========================================= */
@@ -37,19 +34,15 @@
     left: 50% !important;
     bottom: max(18px, env(safe-area-inset-bottom)) !important;
     transform: translateX(-50%) !important;
-
     display: block !important;
     width: 116px !important;
     height: 58px !important;
-
     margin: 0 !important;
     padding: 0 !important;
-
     border: 0 !important;
     border-radius: 20px !important;
     background: transparent !important;
     box-shadow: none !important;
-
     z-index: 1200 !important;
     pointer-events: none !important;
   }
@@ -59,18 +52,14 @@
     content: "";
     position: absolute;
     inset: 0;
-
     border: 1px solid rgba(150, 180, 255, 0.25);
     border-radius: 20px;
-
     background: rgba(19, 32, 53, 0.92);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-
     box-shadow:
       0 8px 30px rgba(0, 0, 0, 0.35),
       inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
     pointer-events: none;
   }
 
@@ -78,27 +67,20 @@
   .chapter-reading-toolbar .chapter-mobile-control {
     position: absolute !important;
     top: 8px !important;
-
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-
     width: 42px !important;
     height: 42px !important;
-
     margin: 0 !important;
     padding: 0 !important;
-
     border: 1px solid rgba(150, 180, 255, 0.18);
     border-radius: 13px;
-
     background: rgba(100, 140, 255, 0.10);
     color: #e2ebff;
-
     font-size: 19px;
     cursor: pointer;
     pointer-events: auto !important;
-
     transition:
       background 0.2s ease,
       border-color 0.2s ease,
@@ -135,28 +117,22 @@
   /* Text size popup */
   .chapter-reading-toolbar .chapter-font-controls {
     display: none !important;
-
     position: absolute !important;
     left: 50% !important;
     bottom: calc(100% + 12px) !important;
     transform: translateX(-50%) !important;
-
     align-items: center !important;
     justify-content: center !important;
     gap: 10px !important;
-
     width: max-content !important;
     max-width: calc(100vw - 28px) !important;
     margin: 0 !important;
     padding: 12px !important;
-
     border: 1px solid rgba(150, 180, 255, 0.22);
     border-radius: 15px;
-
     background: rgba(19, 32, 53, 0.97);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     z-index: 1201 !important;
     pointer-events: auto !important;
@@ -178,29 +154,23 @@
   /* On This Page floating panel */
   .chapter-reading-layout .chapter-reading-sidebar.mobile-toc-open {
     display: block !important;
-
     position: fixed !important;
     top: 50% !important;
     bottom: auto !important;
     left: 14px !important;
     right: 14px !important;
     transform: translateY(-50%) !important;
-
     width: auto !important;
     max-height: min(55vh, 380px) !important;
-
     margin: 0 !important;
     padding: 16px !important;
     overflow-y: auto !important;
     overscroll-behavior: contain;
-
     border: 1px solid rgba(150, 180, 255, 0.25);
     border-radius: 17px;
-
     background: rgba(19, 32, 53, 0.97);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
     z-index: 1199 !important;
     box-sizing: border-box !important;
@@ -209,7 +179,6 @@
 
 /* =========================================
    READER FONT SIZE — ALL COMPONENTS
-   Comparison cards and nested content
 ========================================= */
 
 .chapter-reading-content .chapter-comparison,
@@ -234,7 +203,7 @@
   line-height: 1.4;
 }
 
-/* Other component boxes should inherit reader size */
+/* Other component boxes inherit reader size */
 .chapter-reading-content .chapter-callout-body,
 .chapter-reading-content .chapter-flowchart-step-content,
 .chapter-reading-content .chapter-timeline-card-content,
@@ -300,14 +269,12 @@
       transform 0.3s ease !important;
   }
 
-  /* Visible state */
   .chapter-reading-toolbar.mobile-visible {
     opacity: 1 !important;
     transform: translateX(-50%) translateY(0) !important;
     visibility: visible !important;
   }
 
-  /* Hidden after inactivity */
   .chapter-reading-toolbar.mobile-hidden {
     opacity: 0 !important;
     transform: translateX(-50%) translateY(14px) !important;
@@ -315,343 +282,16 @@
     pointer-events: none !important;
   }
 
-  /* Keep controls accessible when visible */
   .chapter-reading-toolbar.mobile-visible
   .chapter-mobile-control {
     pointer-events: auto !important;
   }
 
-  /* Keep toolbar visible while text-size popup is open */
   .chapter-reading-toolbar.mobile-visible
   .chapter-font-controls.mobile-open {
     display: flex !important;
   }
 }
-/* =========================================
-   STUDY HUB — PREMIUM SHARED HEADER & FOOTER
-   Theme-aware refinements; preserves existing routes/menu behavior.
-========================================= */
-.site-header {
-  position: sticky !important;
-  top: 0;
-  z-index: 1100;
-  background: color-mix(in srgb, var(--surface) 92%, transparent) !important;
-  border-bottom: 1px solid var(--border) !important;
-  box-shadow: 0 8px 28px rgba(20, 35, 65, 0.045);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-.site-header .header-container {
-  width: min(1200px, calc(100% - 48px));
-  min-height: 78px;
-  gap: clamp(18px, 3vw, 42px);
-}
-.site-header .brand {
-  flex: 0 0 auto;
-  gap: 11px;
-  letter-spacing: normal;
-}
-.site-header .brand-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  box-shadow: 0 7px 16px rgba(67, 87, 208, 0.22);
-}
-.brand-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.brand-name {
-  font-size: 20px;
-  line-height: 1.05;
-  font-weight: 820;
-  letter-spacing: -0.75px;
-}
-.brand-tagline {
-  color: var(--text-secondary);
-  font-size: 9px;
-  line-height: 1.2;
-  font-weight: 650;
-  letter-spacing: 1.05px;
-  text-transform: uppercase;
-}
-.site-header .main-navigation {
-  gap: 7px;
-  padding: 5px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: var(--surface-secondary);
-}
-.site-header .nav-link {
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: 10px;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 700;
-  transition: color .2s ease, background .2s ease, transform .2s ease;
-}
-.site-header .nav-link:hover {
-  color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
-}
-.site-header .nav-link.active {
-  color: var(--primary);
-  background: var(--surface);
-  box-shadow: 0 2px 8px rgba(25, 40, 75, .07);
-}
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 0 0 auto;
-}
-.site-header .theme-toggle {
-  border-radius: 12px;
-}
-.site-header .mobile-menu-toggle {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface-secondary);
-  color: var(--text);
-}
-.site-header .mobile-menu-toggle:hover {
-  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
-  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
-}
-
-.site-footer {
-  margin-top: 48px;
-  background: var(--surface) !important;
-  border-top: 1px solid var(--border) !important;
-}
-.site-footer .footer-container {
-  width: min(1200px, calc(100% - 48px));
-  display: grid;
-  grid-template-columns: minmax(230px, 1.6fr) minmax(120px, .7fr) minmax(240px, 1fr);
-  align-items: start;
-  gap: clamp(28px, 5vw, 76px);
-  padding: 42px 0 38px;
-}
-.footer-main { max-width: 350px; }
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text) !important;
-  font-size: 19px !important;
-  font-weight: 820;
-  letter-spacing: -.6px;
-}
-.footer-brand-icon {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: linear-gradient(135deg, #7284f4, #465bd1);
-  border-radius: 12px;
-}
-.footer-description {
-  margin: 14px 0 0;
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.8;
-}
-.footer-column {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 11px;
-}
-.footer-column h2 {
-  margin: 2px 0 5px;
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.site-footer .footer-column a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color .2s ease, transform .2s ease;
-}
-.site-footer .footer-column a:hover {
-  color: var(--primary);
-  transform: translateX(2px);
-}
-.footer-contact p {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.6;
-}
-.site-footer .footer-column .footer-email {
-  max-width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  background: var(--surface-secondary);
-  color: var(--primary);
-  overflow-wrap: anywhere;
-}
-.footer-bottom {
-  border-top: 1px solid var(--border);
-  background: var(--surface-secondary);
-}
-.footer-bottom-inner {
-  width: min(1200px, calc(100% - 48px));
-  min-height: 54px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-.footer-bottom-inner p,
-.footer-bottom-inner span {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-@media (max-width: 760px) {
-  .site-header .header-container {
-    width: calc(100% - 30px);
-    min-height: 68px;
-    padding: 9px 0;
-  }
-  .site-header .main-navigation {
-    border: 1px solid var(--border);
-    background: var(--surface) !important;
-    box-shadow: var(--shadow);
-  }
-  .site-header .main-navigation .nav-link {
-    color: var(--text-secondary);
-  }
-  .site-header .main-navigation .nav-link:hover,
-  .site-header .main-navigation .nav-link.active {
-    color: var(--primary);
-    background: var(--surface-secondary);
-  }
-  .site-footer { margin-top: 32px; }
-  .site-footer .footer-container {
-    width: calc(100% - 36px);
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 22px;
-    padding: 32px 0;
-  }
-  .footer-main { grid-column: 1 / -1; max-width: 480px; }
-  .footer-bottom-inner { width: calc(100% - 36px); }
-}
-@media (max-width: 420px) {
-  .site-header .header-container { width: calc(100% - 24px); }
-  .brand-name { font-size: 18px; }
-  .brand-tagline { font-size: 8px; letter-spacing: .8px; }
-  .site-header .brand-icon { width: 39px; height: 39px; }
-  .site-header .header-theme-toggle { margin-right: 0; }
-  .site-footer .footer-container { grid-template-columns: 1fr; gap: 24px; }
-  .footer-main { grid-column: auto; }
-  .footer-bottom-inner {
-    min-height: 62px;
-    align-items: flex-start;
-    justify-content: center;
-    flex-direction: column;
-    gap: 3px;
-  }
-}
-
-
-/* =========================================
-   STUDY HUB — 7-LINK RESPONSIVE NAVIGATION
-   Desktop navigation switches to dropdown
-   before the header becomes overcrowded.
-========================================= */
-
-@media (max-width: 1100px) {
-  .site-header .header-container {
-    position: relative;
-    flex-wrap: nowrap;
-    gap: 0;
-  }
-
-  .site-header .brand {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .site-header .header-actions {
-    flex: 0 0 auto;
-    margin-left: auto;
-  }
-
-  .site-header .mobile-menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .site-header .main-navigation {
-    display: none;
-    position: absolute;
-    top: calc(100% + 1px);
-    left: 0;
-    right: 0;
-    z-index: 1101;
-
-    flex-direction: column;
-    align-items: stretch;
-    gap: 5px;
-
-    max-height: min(75vh, 520px);
-    overflow-y: auto;
-
-    padding: 10px;
-
-    border: 1px solid var(--border);
-    border-radius: 14px;
-
-    background: var(--surface);
-    box-shadow: var(--shadow);
-  }
-
-  .site-header .main-navigation.mobile-menu-open {
-    display: flex;
-  }
-
-  .site-header .main-navigation .nav-link {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 13px;
-
-    border-radius: 9px;
-
-    color: var(--text-secondary);
-    font-size: 14px;
-    text-decoration: none;
-  }
-
-  .site-header .main-navigation .nav-link:hover,
-  .site-header .main-navigation .nav-link.active {
-    color: var(--primary);
-    background: var(--surface-secondary);
-  }
-}
-
 
 /* =========================================
    STUDY HUB — MODERN HOMEPAGE UPDATE
@@ -697,7 +337,6 @@
   outline-offset: 3px;
 }
 
-
 /* Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
@@ -713,7 +352,6 @@
 
 /* =========================================
    STUDY HUB — FINAL VISUAL POLISH
-   Visual-only overrides; no layout or content changes.
 ========================================= */
 
 .home-page {
@@ -728,5 +366,3 @@
     border-color: rgba(151, 169, 214, 0.17);
   }
 }
-
-

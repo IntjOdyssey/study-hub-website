@@ -1,7 +1,7 @@
 
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { BookOpen, GraduationCap, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 import { economicsSemesters } from "../data/economicsCurriculum";
 import { economicsCourseDetails } from "../data/economicsCourseDetails";
@@ -43,71 +43,9 @@ function SubjectsCatalogue() {
     0
   );
 
-  const totalCourses = economicsSemesters.reduce(
-    (total, semester) => total + semester.courses.length,
-    0
-  );
 
   return (
     <div className="home-page">
-      <section className="hero-section subjects-catalogue-hero">
-        <div className="hero-content">
-          <div className="hero-eyebrow">
-            <span className="hero-eyebrow-dot" />
-            STUDY HUB COURSE CATALOGUE
-          </div>
-
-          <h1>
-            Explore your
-            <br />
-            <span>learning path.</span>
-          </h1>
-
-          <p className="hero-description">
-            Browse the Economics curriculum semester by semester.
-            Find course outlines, chapters and learning materials
-            in one organized place.
-          </p>
-
-          <div className="hero-note">
-            <GraduationCap size={17} />
-            <span>{totalCourses} curriculum courses across 8 semesters</span>
-          </div>
-        </div>
-
-        <div className="hero-visual">
-          <div className="visual-glow" />
-          <div className="visual-card main-visual-card">
-            <div className="visual-card-header">
-              <span className="visual-label">YOUR ACADEMIC LIBRARY</span>
-              <span className="visual-live-dot" />
-            </div>
-            <div className="visual-book-icon">
-              <BookOpen size={35} />
-            </div>
-            <h2>Every course, organized.</h2>
-            <p>
-              Choose a semester, find your subject and continue
-              directly to its learning resources.
-            </p>
-            <div className="visual-progress">
-              <div>
-                <span>Study smarter</span>
-                <span>Stay on track</span>
-              </div>
-              <div className="visual-progress-track"><div /></div>
-            </div>
-          </div>
-          <div className="floating-note floating-note-one">
-            <span className="floating-icon green"><BookOpen size={16} /></span>
-            <span><strong>Explore</strong><small>Semester by semester</small></span>
-          </div>
-          <div className="floating-note floating-note-two">
-            <span className="floating-icon purple"><GraduationCap size={17} /></span>
-            <span><strong>Learn</strong><small>One course at a time</small></span>
-          </div>
-        </div>
-      </section>
 
       <section className="subjects-section economics-section" id="subjects">
         <div className="home-section-heading">

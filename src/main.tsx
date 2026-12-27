@@ -10,6 +10,8 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 
 import "./styles/globals.css";
 
+import './styles/header-footer.css';
+
 ReactDOM.createRoot(
   document.getElementById("root")!
 ).render(

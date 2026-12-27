@@ -7,6 +7,7 @@
   padding-top: 55px;
 }
 
+/* Semester tabs */
 .semester-tabs {
   gap: 10px;
 }
@@ -14,96 +15,211 @@
 .semester-tab {
   min-height: 43px;
   padding: 10px 20px;
-  color: var(--text-secondary);
-  background: var(--surface);
-  border-color: var(--border);
+  color: #cbd5e1;
+  background: #19263c;
+  border: 1px solid rgba(151, 169, 214, 0.22);
   border-radius: 10px;
   font-size: 12px;
-  transition: all 0.2s ease;
+  font-weight: 700;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .semester-tab:hover {
-  color: var(--primary);
-  border-color: var(--primary);
+  color: #ffffff;
+  background: #253653;
+  border-color: #8190f5;
 }
 
 .semester-tab.active {
-  color: #fff;
+  color: #ffffff;
   background: linear-gradient(115deg, #5268e2, #7180ee);
-  border-color: var(--primary);
+  border-color: #8290ff;
   box-shadow:
     0 8px 20px rgba(83, 104, 223, 0.24),
     0 1px 0 rgba(255, 255, 255, 0.16) inset;
 }
 
+/* Semester cards */
 .economics-semester-card {
-  border-radius: 18px;
+  min-width: 0;
+  color: #f1f5f9;
   background: linear-gradient(
     150deg,
-    rgba(24, 36, 57, 0.96),
-    rgba(18, 29, 47, 0.98)
+    #1b2a43,
+    #142137
   );
-  border-color: rgba(151, 169, 214, 0.16);
+  border: 1px solid rgba(151, 169, 214, 0.24);
+  border-radius: 18px;
   box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.035) inset;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+    0 14px 34px rgba(0, 0, 0, 0.18),
+    0 1px 0 rgba(255, 255, 255, 0.055) inset;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .economics-semester-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(111, 130, 244, 0.45);
+  border-color: rgba(145, 158, 255, 0.55);
   box-shadow:
-    0 18px 38px rgba(0, 0, 0, 0.17),
-    0 0 25px rgba(88, 108, 229, 0.06);
+    0 18px 38px rgba(0, 0, 0, 0.22),
+    0 0 22px rgba(88, 108, 229, 0.08);
 }
 
+/* Semester heading */
 .economics-semester-heading {
   padding-bottom: 13px;
-  border-bottom: 1px solid rgba(151, 169, 214, 0.12);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.17);
 }
 
+.economics-semester-heading > div > span {
+  color: #a5b4fc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.economics-semester-heading h3 {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* Course count */
+.semester-course-count {
+  color: #dbe4f0;
+  background: rgba(101, 120, 237, 0.17);
+  border: 1px solid rgba(151, 169, 214, 0.2);
+  border-radius: 8px;
+}
+
+/* Course rows */
 .economics-course-item {
+  min-width: 0;
   padding: 15px 10px;
+  color: #e2e8f0;
   border-radius: 9px;
-  border-top-color: rgba(151, 169, 214, 0.12);
+  border-top: 1px solid rgba(203, 213, 225, 0.13);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 .economics-course-item:hover {
-  color: var(--primary);
-  background: rgba(101, 120, 237, 0.075);
+  color: #ffffff;
+  background: rgba(101, 120, 237, 0.12);
 }
 
 .economics-course-item strong {
+  color: #f8fafc;
   font-size: 13px;
+  font-weight: 700;
   line-height: 1.5;
 }
 
+.economics-course-item small {
+  color: #cbd5e1;
+}
+
 .economics-course-type {
-  color: var(--text-secondary);
+  color: #cbd5e1;
 }
 
+/* Credit hours badge */
 .course-credit-hours {
+  flex-shrink: 0;
   padding: 5px 8px;
-  color: var(--primary);
-  background: var(--surface-secondary);
-  border: 1px solid rgba(101, 120, 237, 0.12);
+  color: #c7d2fe;
+  background: rgba(101, 120, 237, 0.16);
+  border: 1px solid rgba(165, 180, 252, 0.24);
   border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
 }
 
+/* Course search */
 .subject-search {
+  color: #e2e8f0;
   background: linear-gradient(
     145deg,
-    rgba(24, 36, 57, 0.96),
-    rgba(19, 30, 49, 0.96)
+    #1b2a43,
+    #142137
   );
-  border-color: rgba(151, 169, 214, 0.17);
+  border: 1px solid rgba(151, 169, 214, 0.24);
 }
 
-/* Mobile card borders */
+.subject-search input {
+  color: #f8fafc;
+}
 
+.subject-search input::placeholder {
+  color: #aebbd0;
+  opacity: 1;
+}
+
+.subject-search > svg {
+  color: #a5b4fc;
+}
+
+.subject-search button {
+  color: #cbd5e1;
+}
+
+/* Mobile */
 @media (max-width: 650px) {
+  .economics-section {
+    padding-top: 40px;
+  }
+
   .economics-semester-card {
-    border-color: rgba(151, 169, 214, 0.17);
+    border-color: rgba(151, 169, 214, 0.25);
+    border-radius: 16px;
+  }
+
+  .economics-semester-heading {
+    gap: 9px;
+  }
+
+  .economics-semester-heading h3 {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .semester-course-count {
+    font-size: 10px;
+  }
+
+  .economics-course-item {
+    gap: 9px;
+    padding: 13px 0;
+  }
+
+  .economics-course-item strong {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .economics-course-item small,
+  .economics-course-type {
+    font-size: 10px;
+  }
+
+  .course-credit-hours {
+    font-size: 10px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .economics-semester-card,
+  .economics-course-item,
+  .semester-tab {
+    transition: none;
+  }
+
+  .economics-semester-card:hover {
+    transform: none;
   }
 }

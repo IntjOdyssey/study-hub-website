@@ -833,28 +833,7 @@
 .premium-chapter-top {
   display: flex;
   align-items: center;
-
-
-@media (max-width: 360px) {
-  .site-header .header-container {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .site-header .brand {
-    font-size: 16px;
-  }
-
-  .header-theme-toggle {
-    margin-right: 7px;
-  }
-
-  .mobile-menu-toggle {
-    width: 36px;
-    height: 36px;
-  }
 }
-
 
 /* =========================================
    WEBSITE RESPONSIVENESS — SUBJECTS PAGE
@@ -1032,5 +1011,4 @@
 .premium-course-page,
 .premium-curriculum-page {
   overflow-wrap: anywhere;
-}
 }

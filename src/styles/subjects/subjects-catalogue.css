@@ -1,44 +1,79 @@
-/* SUBJECTS CATALOGUE — extracted from home.css */
+
+/* =========================================
+   STUDY HUB — SUBJECTS CATALOGUE
+   Smooth Sci-Fi Interaction & Motion
+========================================= */
+
+/* =========================================
+   SUBJECTS SECTION
+========================================= */
 
 .subjects-section {
+  position: relative;
   padding: 45px 0 65px;
   border-top: 1px solid var(--border);
+  isolation: isolate;
+  animation: subjectsSectionReveal 0.7s ease both;
 }
 
+/* Subtle ambient glow */
+
+.subjects-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: -8%;
+  width: 65%;
+  height: 100%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 65% 20%, rgba(101, 120, 237, 0.10), transparent 65%),
+    radial-gradient(ellipse at 80% 65%, rgba(85, 214, 255, 0.055), transparent 60%);
+  filter: blur(22px);
+  animation: subjectsAmbient 10s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
 .subject-search {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-
   width: min(100%, 440px);
   height: 48px;
-
   margin-bottom: 25px;
   padding: 0 15px;
-
   color: var(--text-secondary);
   background: var(--surface);
-
   border: 1px solid var(--border);
   border-radius: 12px;
-
-  transition: border-color 0.2s ease;
+  box-shadow: 0 5px 18px rgba(50, 70, 130, 0.035);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 }
 
 .subject-search:focus-within {
   border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 3px rgba(101, 120, 237, 0.10),
+    0 0 22px rgba(101, 120, 237, 0.14);
 }
 
 .subject-search input {
   flex: 1;
   width: 100%;
   min-width: 0;
-
   color: var(--text);
   background: transparent;
   border: 0;
   outline: 0;
-
   font-size: 12px;
 }
 
@@ -53,9 +88,20 @@
   border: 0;
   font-size: 11px;
   font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
 }
 
-/* SUBJECT GRID */
+.subject-search button:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 5px var(--primary));
+}
+
+/* =========================================
+   SUBJECT GRID
+========================================= */
 
 .subjects-grid {
   display: grid;
@@ -64,28 +110,53 @@
 }
 
 .subject-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-
   min-width: 0;
   padding: 23px;
-
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
-
   box-shadow: var(--shadow);
-
+  overflow: hidden;
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: subjectCardReveal 0.65s ease both;
+}
+
+/* Card light reflection */
+
+.subject-card::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -60%;
+  width: 45%;
+  height: 300%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(125, 155, 255, 0.08),
+    transparent
+  );
+  transform: rotate(25deg);
+  transition: left 0.7s ease;
+}
+
+.subject-card:hover::before {
+  left: 130%;
 }
 
 .subject-card:hover {
   transform: translateY(-5px);
   border-color: var(--primary);
-  box-shadow: 0 15px 35px rgba(50, 70, 130, 0.10);
+  box-shadow:
+    0 15px 35px rgba(50, 70, 130, 0.10),
+    0 0 20px rgba(101, 120, 237, 0.08);
 }
 
 .subject-card-top {
@@ -101,17 +172,26 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
+
+.subject-card:hover .subject-icon {
+  transform: translateY(-3px) rotate(-4deg);
+  box-shadow: 0 7px 20px rgba(101, 120, 237, 0.15);
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
 
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-
   padding: 7px 9px;
-
   border-radius: 20px;
-
   font-size: 9px;
   font-weight: 750;
   white-space: nowrap;
@@ -129,6 +209,10 @@
   background: rgba(217, 154, 36, 0.13);
 }
 
+.status-badge.in-progress .status-dot {
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
 .status-badge.complete {
   color: #128354;
   background: rgba(22, 163, 106, 0.12);
@@ -139,6 +223,10 @@
   background: var(--surface-secondary);
 }
 
+/* =========================================
+   SUBJECT CARD CONTENT
+========================================= */
+
 .subject-card-content {
   margin-top: 21px;
 }
@@ -147,12 +235,16 @@
   margin: 0 0 7px;
   font-size: 17px;
   letter-spacing: -0.4px;
+  transition: color 0.25s ease;
+}
+
+.subject-card:hover .subject-card-content h3 {
+  color: var(--primary);
 }
 
 .subject-card-content > p {
   min-height: 39px;
   margin: 0;
-
   color: var(--text-secondary);
   font-size: 11px;
   line-height: 1.7;
@@ -162,9 +254,7 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-
   margin: 20px 0 10px;
-
   color: var(--text-secondary);
   font-size: 10px;
   font-weight: 650;
@@ -173,35 +263,41 @@
 .progress-fill {
   height: 100%;
   border-radius: inherit;
-  transition: width 0.3s ease;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .subject-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   margin-top: 18px;
   padding-top: 14px;
-
   color: var(--primary);
   border-top: 1px solid var(--border);
-
   font-size: 11px;
   font-weight: 750;
+  transition: letter-spacing 0.25s ease;
 }
+
+.subject-card:hover .subject-card-footer {
+  letter-spacing: 0.2px;
+}
+
+/* =========================================
+   EMPTY SEARCH STATE
+========================================= */
 
 .no-subjects {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 45px 15px;
-
   color: var(--text-secondary);
   background: var(--surface);
   border: 1px dashed var(--border);
   border-radius: 17px;
   text-align: center;
+  animation: subjectCardReveal 0.45s ease both;
 }
 
 .no-subjects h3 {
@@ -214,19 +310,30 @@
   font-size: 12px;
 }
 
+/* =========================================
+   SECTION SPACING
+========================================= */
 
-  .subjects-section {
-    padding: 38px 0 12px;
-  }
+.subjects-section {
+  padding: 38px 0 12px;
+}
+
+/* =========================================
+   SEMESTER TABS
+========================================= */
 
 .semester-tabs {
   display: flex;
   gap: 12px;
   margin: 28px 0 22px;
   flex-wrap: wrap;
+  animation: subjectsSectionReveal 0.7s ease both;
 }
 
 .semester-tab {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 12px 24px;
   border: 1px solid var(--border-color, #e2e5ed);
   border-radius: 10px;
@@ -235,13 +342,54 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.semester-tab::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, #6578ed, #8b70ef, #55bce9);
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.semester-tab:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(101, 120, 237, 0.13);
 }
 
 .semester-tab.active {
   background: #6578ed;
   color: white;
   border-color: #6578ed;
+  box-shadow:
+    0 7px 20px rgba(101, 120, 237, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
+
+.semester-tab.active::before {
+  opacity: 1;
+  animation: tabGradient 5s ease-in-out infinite;
+}
+
+.semester-tab.active:hover {
+  box-shadow:
+    0 10px 25px rgba(101, 120, 237, 0.32),
+    0 0 18px rgba(101, 120, 237, 0.15);
+}
+
+/* =========================================
+   ECONOMICS SEMESTER GRID
+========================================= */
 
 .economics-semesters-grid {
   display: grid;
@@ -250,11 +398,77 @@
   margin-top: 25px;
 }
 
+/* =========================================
+   SEMESTER CARDS
+========================================= */
+
 .economics-semester-card {
+  position: relative;
+  min-width: 0;
   padding: 22px;
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  background: var(--card-bg, white);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  isolation: isolate;
+  animation: semesterCardReveal 0.65s ease both;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Ambient card glow */
+
+.economics-semester-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -100px;
+  right: -100px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(101, 120, 237, 0.12),
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: semesterGlow 7s ease-in-out infinite alternate;
+}
+
+/* Subtle card edge highlight */
+
+.economics-semester-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(85, 214, 255, 0.75),
+    transparent
+  );
+  pointer-events: none;
+  transition: left 0.7s ease;
+}
+
+.economics-semester-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(101, 120, 237, 0.48);
+  box-shadow:
+    0 16px 38px rgba(50, 70, 130, 0.12),
+    0 0 24px rgba(101, 120, 237, 0.07);
+}
+
+.economics-semester-card:hover::after {
+  left: 130%;
 }
 
 .economics-semester-heading {
@@ -267,6 +481,11 @@
 
 .economics-semester-heading h3 {
   margin: 5px 0 0;
+  transition: color 0.25s ease;
+}
+
+.economics-semester-card:hover .economics-semester-heading h3 {
+  color: var(--primary);
 }
 
 .economics-semester-heading > div > span {
@@ -282,78 +501,203 @@
   white-space: nowrap;
 }
 
+/* =========================================
+   COURSE LIST
+========================================= */
+
 .economics-course-list {
   display: flex;
   flex-direction: column;
 }
 
 .economics-course-item {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 14px 0;
-  border-top: 1px solid var(--border-color, #e5e7eb);
+  padding: 14px 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    background 0.25s ease,
+    padding-left 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Animated course indicator */
+
+.economics-course-item::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  left: 0;
+  width: 3px;
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    #55d6ff,
+    #6578ed,
+    #a78bfa
+  );
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.economics-course-item:hover {
+  background: var(--surface-secondary);
+  padding-left: 17px;
+}
+
+.economics-course-item:hover::before {
+  transform: scaleY(1);
 }
 
 .economics-course-item > div {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 }
 
 .economics-course-item strong {
+  color: var(--text);
   font-size: 14px;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.economics-course-item:hover strong {
+  color: var(--primary);
+  transform: translateX(2px);
 }
 
 .economics-course-item small {
-  color: #6578ed;
+  color: var(--primary);
+  transition: opacity 0.25s ease;
+}
+
+.economics-course-item:hover small {
+  opacity: 0.85;
 }
 
 .economics-course-type {
   font-size: 11px;
-  color: #777;
-}
-
-.course-credit-hours {
-  color: #6578ed;
-}
-
-/* DARK/LIGHT THEME SUPPORT */
-.economics-semester-card {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--border);
-}
-
-.economics-course-item {
-  color: var(--text);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.economics-course-item:hover {
-  background: var(--surface-secondary);
-}
-
-.economics-course-item strong {
-  color: var(--text);
-}
-
-.economics-course-item small,
-.course-credit-hours,
-.economics-semester-heading > div > span {
-  color: var(--primary);
-}
-
-.economics-course-type,
-.semester-course-count {
   color: var(--text-secondary);
 }
 
-/* RESPONSIVE */
+.course-credit-hours {
+  flex-shrink: 0;
+  color: var(--primary);
+  transition:
+    transform 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+.economics-course-item:hover .course-credit-hours {
+  transform: translateX(-2px);
+  text-shadow: 0 0 10px rgba(101, 120, 237, 0.28);
+}
+
+/* =========================================
+   ANIMATION KEYFRAMES
+========================================= */
+
+@keyframes subjectsSectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subjectCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes semesterCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes subjectsAmbient {
+  from {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(-12px, 8px, 0) scale(1.08);
+  }
+}
+
+@keyframes semesterGlow {
+  from {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes tabGradient {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(217, 154, 36, 0.25);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(217, 154, 36, 0.04);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
 @media (max-width: 700px) {
+  .subjects-section {
+    padding: 38px 0 12px;
+  }
+
   .economics-semesters-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -370,4 +714,103 @@
   .semester-tab {
     padding: 10px 16px;
   }
+
+  .economics-course-item {
+    padding: 14px 8px;
+  }
+
+  .economics-course-item:hover {
+    padding-left: 14px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .subjects-section,
+  .subjects-section::before,
+  .subject-card,
+  .subject-card::before,
+  .subject-card-footer,
+  .subject-icon,
+  .status-dot,
+  .semester-tabs,
+  .semester-tab,
+  .semester-tab.active::before,
+  .economics-semester-card,
+  .economics-semester-card::before,
+  .economics-semester-card::after,
+  .economics-course-item,
+  .economics-course-item::before,
+  .economics-course-item strong,
+  .course-credit-hours {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .subject-card:hover,
+  .economics-semester-card:hover,
+  .semester-tab:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   FIX — SUBJECTS TEXT VISIBILITY
+========================================= */
+
+/* Semester course count */
+.semester-course-count {
+  color: var(--text-secondary) !important;
+  opacity: 1 !important;
+}
+
+/* Course type and secondary labels */
+.economics-course-type {
+  color: var(--text-secondary) !important;
+  opacity: 1 !important;
+}
+
+/* Semester heading */
+.economics-semester-heading h3 {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+/* Course names */
+.economics-course-item strong {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+/* Course codes */
+.economics-course-item small {
+  color: var(--primary) !important;
+  opacity: 1 !important;
+}
+
+/* Credit hours */
+.course-credit-hours {
+  color: var(--primary) !important;
+  opacity: 1 !important;
+}
+
+/* Semester title */
+.economics-semester-heading > div > span {
+  color: var(--primary) !important;
+  opacity: 1 !important;
+}
+
+/* Preserve text visibility inside cards */
+.economics-semester-card,
+.economics-semester-card * {
+  text-shadow: none;
+}
+
+/* Search placeholder */
+.subject-search input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
 }
