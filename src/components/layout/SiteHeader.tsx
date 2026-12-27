@@ -4,8 +4,9 @@ import {
   GraduationCap,
   Home,
   Library,
-  Newspaper,
+  ClipboardCheck,
   Wrench,
+  ChartNoAxesCombined,
   Info,
   Menu,
   X,
@@ -85,8 +86,8 @@ export default function SiteHeader() {
             className="nav-link"
             onClick={closeMenu}
           >
-            <Newspaper size={17} />
-            <span>Economics Updates</span>
+            <ClipboardCheck size={17} />
+            <span>Practice</span>
           </NavLink>
 
           <NavLink
@@ -96,6 +97,15 @@ export default function SiteHeader() {
           >
             <Wrench size={17} />
             <span>Study Tools</span>
+          </NavLink>
+
+          <NavLink
+            to="/econometrics-lab"
+            className="nav-link"
+            onClick={closeMenu}
+          >
+            <ChartNoAxesCombined size={17} />
+            <span>Econometrics Lab</span>
           </NavLink>
 
           <NavLink
