@@ -1,14 +1,22 @@
 import "./charts.css";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import type { ComponentProps } from "react";
-import { Download, BarChart3 } from "lucide-react";
+import { Download, RotateCcw, BarChart3 } from "lucide-react";
 
 const LazyPlot = lazy(() => import("react-plotly.js"));
 type PlotProps = ComponentProps<typeof LazyPlot>;
+type ChartType = "line" | "bar" | "scatter" | "area" | "pie" | "histogram" | "box";
 
 type InteractiveChartProps = PlotProps & {
   chartTitle?: string;
   showControls?: boolean;
+};
+
+const getInitialType = (data: PlotProps["data"]): ChartType => {
+  const type = (data as any[])?.[0]?.type;
+  return (["line", "bar", "scatter", "area", "pie", "histogram", "box"].includes(type)
+    ? type
+    : type === "scatter" ? "scatter" : "line") as ChartType;
 };
 
 export default function InteractiveChart({
@@ -19,15 +27,32 @@ export default function InteractiveChart({
   config,
   ...plotProps
 }: InteractiveChartProps) {
-  const [chartType, setChartType] = useState<"line" | "bar" | "scatter">(() => {
-    const type = (data as any[])?.[0]?.type;
-    return type === "bar" || type === "scatter" ? type : "line";
-  });
+  const originalType = useMemo(() => getInitialType(data), [data]);
+  const [chartType, setChartType] = useState<ChartType>(originalType);
   const [xField, setXField] = useState("x");
   const [yField, setYField] = useState("y");
   const [graphDiv, setGraphDiv] = useState<HTMLElement | null>(null);
+  const [theme, setTheme] = useState({ text: "#475569", muted: "#64748b", grid: "rgba(100,116,139,.18)" });
 
-  const firstTrace = (data as any[])?.[0] ?? {};
+  useEffect(() => {
+    const readTheme = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const bodyStyles = getComputedStyle(document.body);
+      const read = (name: string, fallback: string) =>
+        styles.getPropertyValue(name).trim() || bodyStyles.getPropertyValue(name).trim() || fallback;
+      setTheme({
+        text: read("--text-primary", "#475569"),
+        muted: read("--text-secondary", "#64748b"),
+        grid: read("--border", "rgba(100,116,139,.18)"),
+      });
+    };
+    readTheme();
+    const observer = new MutationObserver(readTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    return () => observer.disconnect();
+  }, []);
+
   const fields = useMemo(() => {
     const keys = new Set<string>();
     (data as any[] ?? []).forEach((trace) => {
@@ -37,20 +62,58 @@ export default function InteractiveChart({
     });
     return [...keys];
   }, [data]);
-  const hasXY = fields.includes("x") && fields.includes("y") &&
-    Array.isArray(firstTrace.x) && Array.isArray(firstTrace.y);
-  const supportedType = ["pie", "box", "histogram", "heatmap"].includes(firstTrace.type);
+
+  const xOptions = fields.filter((field) => field !== yField);
+  const yOptions = fields.filter((field) => field !== xField);
+  const canChooseAxes = fields.length > 2;
+  const hasXY = fields.includes(xField) && fields.includes(yField);
+
   const renderedData = useMemo(() => (data as any[] ?? []).map((trace) => {
-    if (supportedType) return trace;
-    const next = { ...trace, type: chartType };
-    if (hasXY) {
-      if (xField !== "x" && Array.isArray(trace[xField])) next.x = trace[xField];
-      if (yField !== "y" && Array.isArray(trace[yField])) next.y = trace[yField];
+    const next: any = { ...trace };
+    const sourceX = Array.isArray(trace[xField]) ? trace[xField] : trace.x;
+    const sourceY = Array.isArray(trace[yField]) ? trace[yField] : trace.y;
+
+    if (chartType === "pie") {
+      next.type = "pie";
+      next.labels = sourceX ?? sourceY;
+      next.values = sourceY ?? sourceX;
+      delete next.x;
+      delete next.y;
+      delete next.mode;
+      return next;
     }
+    if (chartType === "histogram") {
+      next.type = "histogram";
+      next.x = sourceX ?? sourceY;
+      delete next.y;
+      delete next.mode;
+      return next;
+    }
+    if (chartType === "box") {
+      next.type = "box";
+      next.y = sourceY ?? sourceX;
+      delete next.x;
+      delete next.mode;
+      return next;
+    }
+
+    next.type = chartType === "area" ? "scatter" : chartType;
+    if (Array.isArray(sourceX)) next.x = sourceX;
+    if (Array.isArray(sourceY)) next.y = sourceY;
     if (chartType === "line") next.mode = "lines+markers";
     if (chartType === "scatter") next.mode = "markers";
+    if (chartType === "area") {
+      next.mode = "lines";
+      next.fill = "tozeroy";
+    }
     return next;
-  }), [data, chartType, xField, yField, hasXY, supportedType]);
+  }), [data, chartType, xField, yField]);
+
+  const resetControls = useCallback(() => {
+    setChartType(originalType);
+    setXField("x");
+    setYField("y");
+  }, [originalType]);
 
   const downloadPng = async () => {
     if (!graphDiv) return;
@@ -58,8 +121,8 @@ export default function InteractiveChart({
     await plotly.downloadImage(graphDiv as any, {
       format: "png",
       filename: chartTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-      width: 1400,
-      height: 900,
+      width: 1800,
+      height: 1100,
       scale: 2,
     });
   };
@@ -68,34 +131,39 @@ export default function InteractiveChart({
     <section className="sh-chart">
       {showControls && (
         <div className="sh-chart-toolbar" aria-label="Chart controls">
-          {!supportedType && (
-            <label className="sh-chart-control">
-              <span><BarChart3 size={13} /> Chart type</span>
-              <select value={chartType} onChange={(e) => setChartType(e.target.value as typeof chartType)}>
-                <option value="line">Line</option>
-                <option value="bar">Bar</option>
-                <option value="scatter">Scatter</option>
-              </select>
-            </label>
-          )}
-          {hasXY && fields.length > 2 && (
+          <label className="sh-chart-control">
+            <span><BarChart3 size={13} /> Chart type</span>
+            <select value={chartType} onChange={(e) => setChartType(e.target.value as ChartType)}>
+              <option value="line">Line</option>
+              <option value="bar">Bar</option>
+              <option value="scatter">Scatter</option>
+              <option value="area">Area</option>
+              <option value="pie">Pie</option>
+              <option value="histogram">Histogram</option>
+              <option value="box">Box plot</option>
+            </select>
+          </label>
+          {canChooseAxes && chartType !== "pie" && chartType !== "histogram" && chartType !== "box" && (
             <>
               <label className="sh-chart-control">
                 <span>X axis</span>
                 <select value={xField} onChange={(e) => setXField(e.target.value)}>
-                  {fields.filter((field) => field !== yField).map((field) => <option key={field} value={field}>{field}</option>)}
+                  {xOptions.map((field) => <option key={field} value={field}>{field}</option>)}
                 </select>
               </label>
               <label className="sh-chart-control">
                 <span>Y axis</span>
                 <select value={yField} onChange={(e) => setYField(e.target.value)}>
-                  {fields.filter((field) => field !== xField).map((field) => <option key={field} value={field}>{field}</option>)}
+                  {yOptions.map((field) => <option key={field} value={field}>{field}</option>)}
                 </select>
               </label>
             </>
           )}
+          <button type="button" className="sh-chart-reset" onClick={resetControls} title="Reset chart controls">
+            <RotateCcw size={14} /> Reset
+          </button>
           <button type="button" className="sh-chart-download" onClick={downloadPng} disabled={!graphDiv}>
-            <Download size={14} /> PNG
+            <Download size={14} /> Download PNG
           </button>
         </div>
       )}
@@ -103,7 +171,15 @@ export default function InteractiveChart({
         <LazyPlot
           {...plotProps}
           data={renderedData as any}
-          layout={{ autosize: true, ...(layout as any) }}
+          layout={{
+            autosize: true,
+            font: { ...(layout as any)?.font, color: theme.text },
+            paper_bgcolor: "transparent",
+            plot_bgcolor: "transparent",
+            ...(layout as any),
+            xaxis: { ...(layout as any)?.xaxis, tickfont: { ...(layout as any)?.xaxis?.tickfont, color: theme.muted }, gridcolor: theme.grid },
+            yaxis: { ...(layout as any)?.yaxis, tickfont: { ...(layout as any)?.yaxis?.tickfont, color: theme.muted }, gridcolor: theme.grid },
+          }}
           config={{ responsive: true, displaylogo: false, ...(config as any) }}
           onInitialized={(_figure, div) => setGraphDiv(div as unknown as HTMLElement)}
           onUpdate={(_figure, div) => setGraphDiv(div as unknown as HTMLElement)}
