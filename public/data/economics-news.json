@@ -1,5 +1,14 @@
 {
-  "fetchedAt": "2026-12-28T20:03:56.130646+00:00",
+  "fetchedAt": "2026-12-28T21:09:20.687279+00:00",
+  "feedStatus": {
+    "configured": 5,
+    "successful": 2,
+    "failed": [
+      "International Monetary Fund",
+      "Bank for International Settlements",
+      "World Bank Blogs"
+    ]
+  },
   "articles": [
     {
       "id": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
@@ -8,7 +17,7 @@
       "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-24T07:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
@@ -17,7 +26,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-21T21:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
@@ -26,7 +35,7 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-21T11:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
@@ -35,7 +44,7 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-21T11:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
@@ -62,7 +71,7 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-18T09:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
@@ -71,7 +80,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-17T20:30:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
@@ -80,7 +89,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-17T16:00:00+00:00",
-      "category": "Pakistan Economy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
@@ -89,7 +98,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-17T16:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
@@ -116,7 +125,7 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-14T16:40:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
@@ -125,7 +134,7 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-14T15:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
@@ -134,7 +143,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-11T16:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
@@ -143,7 +152,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-10T16:45:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
@@ -152,7 +161,7 @@
       "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-10T07:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
@@ -179,7 +188,7 @@
       "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-09T17:30:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
@@ -188,7 +197,7 @@
       "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-08T07:30:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
@@ -197,7 +206,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-04T21:30:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
@@ -206,7 +215,7 @@
       "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
       "source": "European Central Bank",
       "publishedAt": "2026-12-04T13:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
@@ -215,7 +224,7 @@
       "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-04T08:15:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
@@ -224,7 +233,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-01T21:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
@@ -233,7 +242,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-11-25T20:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
@@ -242,7 +251,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-11-25T20:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
@@ -251,7 +260,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-11-24T19:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
@@ -260,7 +269,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-11-20T21:15:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
@@ -269,7 +278,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-11-20T15:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm",
@@ -278,7 +287,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-11-19T16:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
@@ -287,7 +296,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-11-18T19:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm",
@@ -296,25 +305,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-11-13T21:15:00+00:00",
-      "category": "Monetary Policy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm",
-      "title": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
-      "summary": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-12T18:30:00+00:00",
-      "category": "Monetary Policy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
-      "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-      "summary": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-12T17:45:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Global Economy"
     }
   ]
 }
