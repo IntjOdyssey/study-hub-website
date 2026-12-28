@@ -66,7 +66,6 @@ export default function InteractiveChart({
   const xOptions = fields.filter((field) => field !== yField);
   const yOptions = fields.filter((field) => field !== xField);
   const canChooseAxes = fields.length > 2;
-  const hasXY = fields.includes(xField) && fields.includes(yField);
 
   const renderedData = useMemo(() => (data as any[] ?? []).map((trace) => {
     const next: any = { ...trace };
