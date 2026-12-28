@@ -20,7 +20,19 @@ type NewsArticle = {
   id: string; title: string; summary?: string; link: string;
   source: string; publishedAt?: string; category: string;
 };
-type NewsFile = { articles?: NewsArticle[] };
+type NewsFile = { articles?: NewsArticle[]; fetchedAt?: string; latestArticleAt?: string };
+
+function formatNewsDate(value?: string) {
+  if (!value) return "Date unavailable";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Date unavailable";
+  return new Intl.DateTimeFormat("en", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
 const seasons = ["Fall", "Spring"] as const;
 
 export default function HomePage() {
@@ -35,21 +47,48 @@ export default function HomePage() {
   useEffect(() => {
     let active = true;
     const base = import.meta.env.BASE_URL;
-    Promise.all([
-      fetch(`${base}data/economics-news.json`, { cache: "no-store" }),
-      fetch(`${base}data/manual-updates.json`, { cache: "no-store" }),
-    ]).then(async ([automaticResponse, manualResponse]) => {
-      if (!automaticResponse.ok || !manualResponse.ok) throw new Error("News unavailable");
-      const automatic = await automaticResponse.json() as NewsFile;
-      const manual = await manualResponse.json() as NewsArticle[];
-      const items = [
-        ...manual,
-        ...(automatic.articles ?? []),
-      ].filter((item) => item?.title && item?.link).slice(0, 4);
-      if (active) setNews(items);
-    }).catch(() => { if (active) setNewsUnavailable(true); })
-      .finally(() => { if (active) setNewsLoading(false); });
-    return () => { active = false; };
+
+    const loadHomeNews = async () => {
+      try {
+        const [automaticResponse, manualResponse] = await Promise.all([
+          fetch(`${base}data/economics-news.json`, { cache: "no-store" }),
+          fetch(`${base}data/manual-updates.json`, { cache: "no-store" }),
+        ]);
+        if (!automaticResponse.ok || !manualResponse.ok) {
+          throw new Error("News unavailable");
+        }
+
+        const automatic = await automaticResponse.json() as NewsFile;
+        const manual = await manualResponse.json() as NewsArticle[];
+        const items = [
+          ...manual,
+          ...(automatic.articles ?? []),
+        ]
+          .filter((item) => item?.title && item?.link)
+          .sort((a, b) =>
+            new Date(b.publishedAt ?? 0).getTime() -
+            new Date(a.publishedAt ?? 0).getTime()
+          );
+
+        if (active) {
+          setNews(items);
+          setNewsUnavailable(false);
+        }
+      } catch {
+        if (active) setNewsUnavailable(true);
+      } finally {
+        if (active) setNewsLoading(false);
+      }
+    };
+
+    void loadHomeNews();
+    // Keep the homepage preview in sync with the published news JSON.
+    const interval = window.setInterval(() => void loadHomeNews(), 5 * 60 * 1000);
+
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
   }, []);
 
   const filteredSemesters = useMemo(() => {
@@ -409,7 +448,7 @@ export default function HomePage() {
           <article className="live-preview-card updates-preview">
             <div className="live-preview-topline"><span className="live-preview-icon"><Newspaper size={20} /></span><span className="live-preview-kicker">ECONOMICS UPDATES</span></div>
             <h3>Latest economics updates</h3>
-            {newsLoading ? <p className="preview-state"><RefreshCw size={15} /> Loading published updates…</p> : news.length ? <div className="preview-news-list">{news.slice(0, 3).map((item, index) => <a href={item.link} target="_blank" rel="noreferrer" key={item.id || `${item.title}-${index}`}><span>{item.category || "Economics"}</span><strong>{item.title}</strong><small>{item.source || "Source not specified"}</small></a>)}</div> : <p className="preview-state">{newsUnavailable ? "Updates are currently unavailable. Visit the updates page to retry." : "No published updates are available right now."}</p>}
+            {newsLoading ? <p className="preview-state"><RefreshCw size={15} /> Loading published updates…</p> : news.length ? <div className="preview-news-list">{news.slice(0, 3).map((item, index) => <a href={item.link} target="_blank" rel="noreferrer" key={item.id || `${item.title}-${index}`}><span>{item.category || "Economics"}</span><strong>{item.title}</strong><small>{item.source || "Source not specified"} · {formatNewsDate(item.publishedAt)}</small></a>)}</div> : <p className="preview-state">{newsUnavailable ? "Updates are currently unavailable. Visit the updates page to retry." : "No published updates are available right now."}</p>}
             <Link to="/practice" className="live-preview-link">View Economics Updates <ArrowRight size={16} /></Link>
           </article>
 
