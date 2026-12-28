@@ -1,62 +1,78 @@
-
-import { useMemo, useState } from "react";
-
+import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowRight,
-  BookOpen,
-  GraduationCap,
-  Laptop,
-  Library,
-  Search,
-  Sparkles,
-  Target,
-  Newspaper,
-  X,
+  ArrowRight, BookOpen, GraduationCap, Laptop, Search,
+  Sparkles, Target, Newspaper, X, Calculator, BarChart3,
+  FileText, RefreshCw, BookMarked,
 } from "lucide-react";
-
 import { Link } from "react-router-dom";
-
 import { economicsSemesters } from "../data/economicsCurriculum";
-
+import { libraryResources } from "../data/libraryResources";
 import "../styles/home.css";
 import "../styles/home/hero.css";
-import "../styles/home/quick-access.css";
 import "../styles/home/curriculum.css";
 import "../styles/home/resources.css";
 import "../styles/home/cta.css";
 import "../styles/home/responsive.css";
+import "../styles/home/live-dashboard.css";
 
+type NewsArticle = {
+  id: string; title: string; summary?: string; link: string;
+  source: string; publishedAt?: string; category: string;
+};
+type NewsFile = { articles?: NewsArticle[] };
 const seasons = ["Fall", "Spring"] as const;
 
 export default function HomePage() {
   const [search, setSearch] = useState("");
-  const [activeSeason, setActiveSeason] =
-    useState<"Fall" | "Spring">("Fall");
+  const [activeSeason, setActiveSeason] = useState<"Fall" | "Spring">("Fall");
+  const [news, setNews] = useState<NewsArticle[]>([]);
+  const [newsLoading, setNewsLoading] = useState(true);
+  const [newsUnavailable, setNewsUnavailable] = useState(false);
+  const [obtained, setObtained] = useState("85");
+  const [total, setTotal] = useState("100");
+
+  useEffect(() => {
+    let active = true;
+    const base = import.meta.env.BASE_URL;
+    Promise.all([
+      fetch(`${base}data/economics-news.json`, { cache: "no-store" }),
+      fetch(`${base}data/manual-updates.json`, { cache: "no-store" }),
+    ]).then(async ([automaticResponse, manualResponse]) => {
+      if (!automaticResponse.ok || !manualResponse.ok) throw new Error("News unavailable");
+      const automatic = await automaticResponse.json() as NewsFile;
+      const manual = await manualResponse.json() as NewsArticle[];
+      const items = [
+        ...manual,
+        ...(automatic.articles ?? []),
+      ].filter((item) => item?.title && item?.link).slice(0, 4);
+      if (active) setNews(items);
+    }).catch(() => { if (active) setNewsUnavailable(true); })
+      .finally(() => { if (active) setNewsLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   const filteredSemesters = useMemo(() => {
     const query = search.trim().toLowerCase();
-
     return economicsSemesters
       .filter((semester) => semester.season === activeSeason)
       .map((semester) => ({
         ...semester,
         courses: semester.courses.filter((course) =>
-          `${course.code ?? ""} ${course.title} ${course.type}`
-            .toLowerCase()
-            .includes(query)
+          `${course.code ?? ""} ${course.title} ${course.type}`.toLowerCase().includes(query)
         ),
       }))
       .filter((semester) => semester.courses.length > 0);
   }, [search, activeSeason]);
-
-  const visibleCourseCount = filteredSemesters.reduce(
-    (total, semester) => total + semester.courses.length,
-    0
-  );
+  const visibleCourseCount = filteredSemesters.reduce((totalCount, semester) => totalCount + semester.courses.length, 0);
+  const libraryPreview = libraryResources.slice(0, 4);
+  const marks = Number(obtained);
+  const maximum = Number(total);
+  const validMarks = obtained.trim() !== "" && total.trim() !== "" && Number.isFinite(marks) && Number.isFinite(maximum) && maximum > 0 && marks >= 0 && marks <= maximum;
+  const percentage = validMarks ? (marks / maximum) * 100 : null;
+  const previewGpa = percentage === null ? null : percentage < 50 ? 0 : Math.min(4, 1 + (percentage - 50) * 0.1);
 
   return (
     <div className="home-page">
-
       {/* HERO SECTION */}
 
       <section className="hero-section">
@@ -178,82 +194,6 @@ export default function HomePage() {
             </span>
 
           </div>
-
-        </div>
-
-      </section>
-
-      {/* QUICK ACCESS */}
-
-      <section className="home-quick-access">
-
-        <div className="home-section-heading">
-          <div>
-            <span className="section-overline">
-              YOUR LEARNING SPACE
-            </span>
-
-            <h2>Everything you need to study</h2>
-
-            <p>
-              Jump directly into your learning activities.
-            </p>
-          </div>
-        </div>
-
-        <div className="home-quick-grid">
-
-          <Link to="/subjects" className="home-quick-card">
-            <span className="home-quick-icon blue">
-              <GraduationCap size={22} />
-            </span>
-
-            <span>
-              <strong>Subjects</strong>
-              <small>Explore your curriculum</small>
-            </span>
-
-            <ArrowRight size={17} />
-          </Link>
-
-          <Link to="/library" className="home-quick-card">
-            <span className="home-quick-icon green">
-              <Library size={22} />
-            </span>
-
-            <span>
-              <strong>Library</strong>
-              <small>Books and study materials</small>
-            </span>
-
-            <ArrowRight size={17} />
-          </Link>
-
-          <Link to="/practice" className="home-quick-card">
-            <span className="home-quick-icon purple">
-              <Newspaper size={22} />
-            </span>
-
-            <span>
-              <strong>Economics Updates</strong>
-              <small>Latest economic news and analysis</small>
-            </span>
-
-            <ArrowRight size={17} />
-          </Link>
-
-          <Link to="/study-tools" className="home-quick-card">
-            <span className="home-quick-icon amber">
-              <Laptop size={22} />
-            </span>
-
-            <span>
-              <strong>Study Tools</strong>
-              <small>Useful learning utilities</small>
-            </span>
-
-            <ArrowRight size={17} />
-          </Link>
 
         </div>
 
@@ -428,6 +368,66 @@ export default function HomePage() {
 
         )}
 
+      </section>
+
+      {/* LIVE STUDY HUB PREVIEWS */}
+      <section className="home-live-dashboard">
+        <div className="home-section-heading live-dashboard-heading">
+          <div>
+            <span className="section-overline">EXPLORE STUDY HUB</span>
+            <h2>Live previews from your learning space</h2>
+            <p>Open a tool or continue exploring using content already available across Study Hub.</p>
+          </div>
+        </div>
+
+        <div className="live-preview-grid">
+          <article className="live-preview-card econometrics-preview">
+            <div className="live-preview-topline"><span className="live-preview-icon"><BarChart3 size={20} /></span><span className="live-preview-kicker">ECONOMETRICS LAB</span></div>
+            <h3>Explore economic data</h3>
+            <p>Work with the Lab's sample dataset and move from descriptive statistics to regression and diagnostics.</p>
+            <div className="econ-mini-chart" aria-label="Sample GDP growth values from 2019 to 2024">
+              {[56, 8, 93, 100, 47, 50].map((height, index) => <span key={index} style={{ height: `${Math.max(8, height)}%` }}><i>{2019 + index}</i></span>)}
+            </div>
+            <div className="preview-tags"><span>Descriptive</span><span>OLS Regression</span><span>Time Series</span></div>
+            <Link to="/econometrics-lab" className="live-preview-link">Open Econometrics Lab <ArrowRight size={16} /></Link>
+          </article>
+
+          <article className="live-preview-card gpa-preview">
+            <div className="live-preview-topline"><span className="live-preview-icon"><Calculator size={20} /></span><span className="live-preview-kicker">GPA CALCULATOR</span></div>
+            <h3>Try a quick grade estimate</h3>
+            <p>Same 4.00-scale marks conversion used by the Study Tools GPA calculator.</p>
+            <div className="gpa-preview-fields">
+              <label>Obtained marks<input type="number" min="0" value={obtained} onChange={(event) => setObtained(event.target.value)} /></label>
+              <label>Total marks<input type="number" min="1" value={total} onChange={(event) => setTotal(event.target.value)} /></label>
+            </div>
+            <div className="gpa-preview-result"><span>{percentage === null ? "Enter valid marks" : `${percentage.toFixed(1)}%`}</span><strong>{previewGpa === null ? "—" : `${previewGpa.toFixed(2)} / 4.00`}</strong></div>
+            <small className="preview-note">Estimate only; full calculator supports courses, credit hours and 8 semesters.</small>
+            <Link to="/study-tools" className="live-preview-link">Open GPA Calculator <ArrowRight size={16} /></Link>
+          </article>
+
+          <article className="live-preview-card updates-preview">
+            <div className="live-preview-topline"><span className="live-preview-icon"><Newspaper size={20} /></span><span className="live-preview-kicker">ECONOMICS UPDATES</span></div>
+            <h3>Latest economics updates</h3>
+            {newsLoading ? <p className="preview-state"><RefreshCw size={15} /> Loading published updates…</p> : news.length ? <div className="preview-news-list">{news.slice(0, 3).map((item, index) => <a href={item.link} target="_blank" rel="noreferrer" key={item.id || `${item.title}-${index}`}><span>{item.category || "Economics"}</span><strong>{item.title}</strong><small>{item.source || "Source not specified"}</small></a>)}</div> : <p className="preview-state">{newsUnavailable ? "Updates are currently unavailable. Visit the updates page to retry." : "No published updates are available right now."}</p>}
+            <Link to="/practice" className="live-preview-link">View Economics Updates <ArrowRight size={16} /></Link>
+          </article>
+
+          <article className="live-preview-card library-preview">
+            <div className="live-preview-topline"><span className="live-preview-icon"><BookMarked size={20} /></span><span className="live-preview-kicker">ACADEMIC LIBRARY</span></div>
+            <h3>Browse library resources</h3>
+            <p>Preview items from the existing Study Hub catalogue.</p>
+            <div className="preview-library-list">{libraryPreview.map((resource) => <div key={resource.id}><FileText size={16} /><span><strong>{resource.title}</strong><small>{resource.subject} · {resource.category}</small></span></div>)}</div>
+            <Link to="/library" className="live-preview-link">Explore Academic Library <ArrowRight size={16} /></Link>
+          </article>
+
+          <article className="live-preview-card tools-preview">
+            <div className="live-preview-topline"><span className="live-preview-icon"><Laptop size={20} /></span><span className="live-preview-kicker">STUDY TOOLS</span></div>
+            <h3>Utilities for academic work</h3>
+            <p>Use the tools already included in Study Hub to support calculations, research and writing.</p>
+            <div className="preview-tool-pills"><span>GPA / CGPA</span><span>Research notes</span><span>Text tools</span><span>Economics tools</span></div>
+            <Link to="/study-tools" className="live-preview-link">Explore Study Tools <ArrowRight size={16} /></Link>
+          </article>
+        </div>
       </section>
 
       {/* BOTTOM CTA */}
