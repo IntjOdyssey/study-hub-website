@@ -4,7 +4,7 @@ import {
   GraduationCap,
   Home,
   Library,
-  ClipboardCheck,
+  Newspaper,
   Wrench,
   ChartNoAxesCombined,
   Info,
@@ -86,8 +86,8 @@ export default function SiteHeader() {
             className="nav-link"
             onClick={closeMenu}
           >
-            <ClipboardCheck size={17} />
-            <span>Practice</span>
+            <Newspaper size={17} />
+            <span>Economics Updates</span>
           </NavLink>
 
           <NavLink

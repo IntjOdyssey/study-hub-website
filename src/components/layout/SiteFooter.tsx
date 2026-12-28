@@ -9,6 +9,7 @@ import {
   Wrench,
   Info,
   Home,
+  ChartNoAxesCombined,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -57,6 +58,10 @@ export default function SiteFooter() {
 
           <Link to="/study-tools">
             <Wrench size={14} /> Study Tools
+          </Link>
+
+          <Link to="/econometrics-lab">
+            <ChartNoAxesCombined size={14} /> Econometrics Lab
           </Link>
 
           <Link to="/about">
