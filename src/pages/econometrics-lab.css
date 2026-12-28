@@ -60,3 +60,7 @@
 .econ-ts-section .econ-data-table{min-width:760px}
 .econ-test-interpretation{padding:12px 14px;border:1px solid rgba(129,144,245,.25);border-radius:12px;background:rgba(129,144,245,.07);color:#d5def0;line-height:1.6;font-size:13px}
 @media(max-width:700px){.econ-formula-grid{grid-template-columns:1fr}.econ-ts-module .econ-control-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.econ-ts-module .econ-control-row label{min-width:0}.econ-ts-module .econ-control-row select{max-width:100%;width:100%}}
+
+
+/* Lazy chart placeholder — keeps chart panels stable while Plotly downloads. */
+.econ-chart-loading{display:flex;align-items:center;justify-content:center;min-height:180px;width:100%;border:1px dashed rgba(129,144,245,.28);border-radius:12px;background:rgba(129,144,245,.04);color:#aebbd0;font-size:13px}

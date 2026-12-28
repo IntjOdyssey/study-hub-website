@@ -1,8 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import type { ComponentProps } from "react";
 import type { ChangeEvent } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
-import Plot from "react-plotly.js";
+// Plotly is a large dependency. Keep it out of the initial Lab bundle and
+// download it only when a tab containing a chart is opened.
+const LazyPlot = lazy(() => import("react-plotly.js"));
+type PlotProps = ComponentProps<typeof LazyPlot>;
+function Plot(props: PlotProps) {
+  return (
+    <Suspense fallback={<div className="econ-chart-loading" role="status">Loading chart…</div>}>
+      <LazyPlot {...props} />
+    </Suspense>
+  );
+}
 import {
   Activity, BookOpen, Calculator, ChartNoAxesCombined, ChevronRight,
   CircleHelp, Download, FileSpreadsheet, Plus, RotateCcw, Trash2,
