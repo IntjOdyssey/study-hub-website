@@ -64,7 +64,7 @@ export default function HomePage() {
       .filter((semester) => semester.courses.length > 0);
   }, [search, activeSeason]);
   const visibleCourseCount = filteredSemesters.reduce((totalCount, semester) => totalCount + semester.courses.length, 0);
-  const libraryPreview = libraryResources.slice(0, 4);
+  const libraryPreview = libraryResources.filter((resource) => resource.category === "Books & E-books").slice(0, 4);
   const marks = Number(obtained);
   const maximum = Number(total);
   const validMarks = obtained.trim() !== "" && total.trim() !== "" && Number.isFinite(marks) && Number.isFinite(maximum) && maximum > 0 && marks >= 0 && marks <= maximum;
@@ -416,7 +416,42 @@ export default function HomePage() {
             <div className="live-preview-topline"><span className="live-preview-icon"><BookMarked size={20} /></span><span className="live-preview-kicker">ACADEMIC LIBRARY</span></div>
             <h3>Browse library resources</h3>
             <p>Preview items from the existing Study Hub catalogue.</p>
-            <div className="preview-library-list">{libraryPreview.map((resource) => <div key={resource.id}><FileText size={16} /><span><strong>{resource.title}</strong><small>{resource.subject} · {resource.category}</small></span></div>)}</div>
+            <div className="preview-library-books">
+              {libraryPreview.map((resource) => (
+                <Link
+                  to="/library"
+                  className="preview-library-book"
+                  key={resource.id}
+                  aria-label={`Explore ${resource.title} in Academic Library`}
+                >
+                  <div
+                    className={`preview-book-cover preview-book-cover-${resource.cover.style}`}
+                    style={{ background: resource.cover.background }}
+                    aria-label={`Designed cover for ${resource.title}`}
+                  >
+                    <div className="preview-book-decoration preview-book-decoration-one" />
+                    <div className="preview-book-decoration preview-book-decoration-two" />
+                    <div className="preview-book-inner">
+                      <span className="preview-book-label" style={{ color: resource.cover.accent }}>
+                        {resource.cover.label}
+                      </span>
+                      <div className="preview-book-main">
+                        <span className="preview-book-line" style={{ background: resource.cover.accent }} />
+                        <strong>{resource.cover.shortTitle}</strong>
+                        <span className="preview-book-line preview-book-line-short" style={{ background: resource.cover.accent }} />
+                      </div>
+                      <div className="preview-book-bottom">
+                        <span>{resource.author}</span>
+                        <small>STUDY HUB</small>
+                      </div>
+                    </div>
+                    <span className="preview-book-spine" />
+                  </div>
+                  <strong className="preview-library-book-title">{resource.title}</strong>
+                  <small className="preview-library-book-subject">{resource.subject}</small>
+                </Link>
+              ))}
+            </div>
             <Link to="/library" className="live-preview-link">Explore Academic Library <ArrowRight size={16} /></Link>
           </article>
 
