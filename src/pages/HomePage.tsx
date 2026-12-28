@@ -14,6 +14,7 @@ import "../styles/home/resources.css";
 import "../styles/home/cta.css";
 import "../styles/home/responsive.css";
 import "../styles/home/live-dashboard.css";
+import "../styles/home/home-visual-polish.css";
 
 type NewsArticle = {
   id: string; title: string; summary?: string; link: string;

@@ -18,7 +18,7 @@ const CurriculumChapterPage = lazy(
 
 const LibraryPage = lazy(() => import("./pages/LibraryPage"));
 
-const PracticePage = lazy(() => import("./pages/PracticePage"));
+const EconomicsUpdatesPage = lazy(() => import("./pages/EconomicsUpdatesPage"));
 
 const StudyToolsPage = lazy(() => import("./pages/StudyToolsPage"));
 
@@ -63,7 +63,7 @@ export default function App() {
 
             <Route path="/library" element={<LibraryPage />} />
 
-            <Route path="/practice" element={<PracticePage />} />
+            <Route path="/practice" element={<EconomicsUpdatesPage />} />
 
             <Route path="/study-tools" element={<StudyToolsPage />} />
 

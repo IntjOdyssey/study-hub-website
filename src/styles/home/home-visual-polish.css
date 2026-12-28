@@ -1,0 +1,363 @@
+/* =========================================
+   STUDY HUB — HOME PAGE PREMIUM POLISH
+   Hero · Curriculum · Bottom CTA
+   Balanced motion; additive visual layer only
+========================================= */
+
+/* Shared section heading rhythm */
+.home-page .home-section-heading {
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.home-page .home-section-heading h2 {
+  letter-spacing: -0.75px;
+  text-wrap: balance;
+}
+
+.home-page .home-section-heading p {
+  line-height: 1.75;
+}
+
+/* HERO: refined premium atmosphere */
+.home-page .hero-section {
+  gap: clamp(28px, 4vw, 54px);
+  padding-top: clamp(22px, 3vw, 38px);
+  padding-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+.home-page .hero-content {
+  animation: homeHeroContentIn .72s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.home-page .hero-eyebrow {
+  padding: 9px 13px;
+  border: 1px solid color-mix(in srgb, var(--primary, #7182ed) 24%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary, #7182ed) 8%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.home-page .hero-content h1 {
+  max-width: 680px;
+  letter-spacing: -1.9px;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.home-page .hero-content h1 span {
+  background: linear-gradient(105deg, var(--primary, #7182ed), #a58af4 55%, #55bfd4);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.home-page .hero-description {
+  max-width: 560px;
+  line-height: 1.85;
+}
+
+.home-page .hero-primary-button,
+.home-page .hero-secondary-button {
+  min-height: 48px;
+  border-radius: 13px;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease, background .24s ease;
+}
+
+.home-page .hero-primary-button {
+  box-shadow: 0 9px 24px color-mix(in srgb, var(--primary, #7182ed) 24%, transparent);
+}
+
+.home-page .hero-primary-button:hover,
+.home-page .hero-secondary-button:hover {
+  transform: translateY(-3px);
+}
+
+.home-page .hero-primary-button:active,
+.home-page .hero-secondary-button:active {
+  transform: translateY(-1px) scale(.99);
+}
+
+.home-page .hero-secondary-button {
+  border: 1px solid color-mix(in srgb, var(--border, #8793a8) 70%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.home-page .hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--border, #8793a8) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface, #17243a) 60%, transparent);
+}
+
+.home-page .hero-visual {
+  animation: homeHeroVisualIn .85s .08s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.home-page .main-visual-card {
+  border: 1px solid color-mix(in srgb, var(--primary, #7182ed) 30%, var(--border, #8793a8));
+  border-radius: 25px;
+  box-shadow: 0 24px 65px rgba(5, 12, 28, .20), 0 1px 0 rgba(255,255,255,.10) inset;
+  backdrop-filter: blur(16px);
+}
+
+.home-page .visual-book-icon {
+  border-radius: 19px;
+  box-shadow: 0 10px 28px rgba(91,108,235,.22);
+}
+
+.home-page .floating-note {
+  border: 1px solid color-mix(in srgb, var(--border, #8793a8) 65%, transparent);
+  border-radius: 15px;
+  box-shadow: 0 13px 32px rgba(4, 12, 28, .16);
+  backdrop-filter: blur(14px);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.home-page .floating-note:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(4, 12, 28, .20);
+}
+
+/* SUBJECTS: clearer hierarchy and more tactile controls */
+.home-page .economics-section {
+  position: relative;
+  padding-top: clamp(42px, 5vw, 66px);
+}
+
+.home-page .economics-section .home-section-heading {
+  align-items: end;
+}
+
+.home-page .economics-section .section-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+
+.home-page .economics-section .section-overline::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--primary, #7182ed), #a58af4);
+}
+
+.home-page .subject-count {
+  padding: 9px 13px;
+  border: 1px solid color-mix(in srgb, var(--primary, #7182ed) 24%, var(--border, #8793a8));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary, #7182ed) 8%, transparent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.home-page .semester-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 17px;
+}
+
+.home-page .semester-tab {
+  min-height: 44px;
+  border-radius: 12px;
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease, border-color .22s ease;
+}
+
+.home-page .semester-tab:hover {
+  transform: translateY(-2px);
+}
+
+.home-page .semester-tab.active {
+  box-shadow: 0 9px 22px rgba(83,104,223,.22), 0 1px 0 rgba(255,255,255,.15) inset;
+}
+
+.home-page .subject-search {
+  min-height: 51px;
+  border: 1px solid color-mix(in srgb, var(--border, #8793a8) 75%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface, #17243a) 82%, transparent);
+  box-shadow: 0 7px 20px rgba(4,12,28,.055);
+  transition: border-color .22s ease, box-shadow .22s ease;
+}
+
+.home-page .subject-search:focus-within {
+  border-color: var(--primary, #7182ed);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary, #7182ed) 13%, transparent);
+}
+
+.home-page .economics-semesters-grid {
+  gap: 17px;
+  margin-top: 19px;
+}
+
+.home-page .economics-semester-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 19px;
+  transition: transform .26s cubic-bezier(.2,.7,.2,1), border-color .26s ease, box-shadow .26s ease;
+}
+
+.home-page .economics-semester-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary, #7182ed) 80%, #a58af4), transparent);
+  opacity: .8;
+  pointer-events: none;
+}
+
+.home-page .economics-semester-card:hover {
+  transform: translateY(-4px);
+}
+
+.home-page .economics-course-item {
+  border-radius: 11px;
+  transition: transform .2s ease, color .2s ease, background .2s ease;
+}
+
+.home-page .economics-course-item:hover {
+  transform: translateX(3px);
+}
+
+.home-page .economics-course-item:focus-visible,
+.home-page .semester-tab:focus-visible,
+.home-page .hero-buttons a:focus-visible,
+.home-page .hero-buttons button:focus-visible,
+.home-page .home-cta-button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary, #7182ed) 65%, white);
+  outline-offset: 3px;
+}
+
+/* BOTTOM CTA: premium finish */
+.home-page .home-cta {
+  margin-top: clamp(42px, 5vw, 66px);
+  min-height: 205px;
+  padding: clamp(27px, 4vw, 43px);
+  border-radius: 24px;
+  box-shadow: 0 22px 52px rgba(67,83,190,.19), 0 1px 0 rgba(255,255,255,.2) inset;
+}
+
+.home-page .home-cta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .38;
+  background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,.13) 48%, transparent 70%);
+  transform: translateX(-100%);
+  animation: homeCtaSheen 8s 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.home-page .home-cta h2 {
+  text-wrap: balance;
+}
+
+.home-page .home-cta-button {
+  min-height: 49px;
+  padding-inline: 22px;
+  border-radius: 13px;
+}
+
+.home-page .home-cta-button svg {
+  transition: transform .22s ease;
+}
+
+.home-page .home-cta-button:hover svg {
+  transform: translateX(4px);
+}
+
+@keyframes homeHeroContentIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes homeHeroVisualIn {
+  from { opacity: 0; transform: translateY(20px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes homeCtaSheen {
+  0%, 68%, 100% { transform: translateX(-100%); }
+  82% { transform: translateX(100%); }
+}
+
+/* Responsive refinements */
+@media (max-width: 850px) {
+  .home-page .economics-section .home-section-heading {
+    align-items: flex-start;
+  }
+  .home-page .home-cta {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 650px) {
+  .home-page .hero-section {
+    padding-top: 12px;
+    padding-bottom: 24px;
+  }
+  .home-page .hero-content h1 {
+    letter-spacing: -1.3px;
+  }
+  .home-page .hero-note {
+    max-width: 100%;
+    font-size: 11px;
+  }
+  .home-page .economics-section {
+    padding-top: 35px;
+  }
+  .home-page .economics-section .home-section-heading {
+    gap: 10px;
+  }
+  .home-page .subject-count {
+    align-self: flex-start;
+  }
+  .home-page .semester-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-page .semester-tab {
+    padding-inline: 10px;
+  }
+  .home-page .home-cta {
+    margin-top: 38px;
+    min-height: 0;
+    padding: 25px 21px;
+    border-radius: 19px;
+  }
+  .home-page .home-cta-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hero-content,
+  .home-page .hero-visual,
+  .home-page .home-cta::before {
+    animation: none !important;
+  }
+  .home-page .hero-primary-button,
+  .home-page .hero-secondary-button,
+  .home-page .floating-note,
+  .home-page .semester-tab,
+  .home-page .economics-semester-card,
+  .home-page .economics-course-item,
+  .home-page .home-cta-button,
+  .home-page .home-cta-button svg {
+    transition: none !important;
+  }
+}

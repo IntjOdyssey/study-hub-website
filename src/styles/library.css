@@ -1289,3 +1289,41 @@
     max-width: 100%;
   }
 }
+
+/* =========================================
+   MOBILE PDF VIEWER - WIDEN GOOGLE DRIVE CANVAS
+   Google Drive's embedded viewer uses a desktop-sized
+   internal canvas on some mobile browsers. Enlarge that
+   canvas and scale it back to the device viewport.
+========================================= */
+@media (max-width: 600px) {
+  .library-reader-frame {
+    position: relative;
+    width: 100%;
+    height: calc(100svh - 185px);
+    min-height: 360px;
+    overflow: hidden;
+  }
+
+  .library-reader-frame iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 300%;
+    max-width: none;
+    height: 300svh;
+    min-height: 0;
+    border: 0;
+    transform: scale(0.333333);
+    transform-origin: top left;
+    background: #fff;
+  }
+}
+
+@supports not (height: 100svh) {
+  @media (max-width: 600px) {
+    .library-reader-frame { height: calc(100vh - 185px); }
+    .library-reader-frame iframe { height: 300vh; }
+  }
+}

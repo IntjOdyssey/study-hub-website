@@ -371,6 +371,7 @@ export default function LibraryPage() {
             </div>
           </div>
 
+          <div className="library-browse-controls">
           <section className="library-section">
             <div className="library-section-heading">
                 <div>
@@ -440,6 +441,7 @@ export default function LibraryPage() {
               </select>
             </div>
           </section>
+          </div>
 
           <section className="library-section">
             <div className="library-section-heading">

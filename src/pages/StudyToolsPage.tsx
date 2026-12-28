@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import "../styles/study-tools-polish.css";
 import {
   BookOpen,
   Calculator,
@@ -1863,6 +1864,7 @@ export default function StudyToolsPage() {
 
   return (
     <main
+      className="study-tools-page"
       style={{
         width: "100%",
         maxWidth: 1200,

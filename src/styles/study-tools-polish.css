@@ -1,0 +1,160 @@
+/* =========================================
+   STUDY TOOLS — PREMIUM ACADEMIC POLISH
+   Presentation-only layer; calculator logic
+   and local-storage keys remain unchanged.
+========================================= */
+
+.study-tools-page {
+  isolation: isolate;
+}
+
+.study-tools-page > header {
+  position: relative;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 34%),
+    linear-gradient(135deg, var(--surface), var(--surface-secondary));
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.055);
+}
+
+.study-tools-page > header h1 {
+  letter-spacing: -1.15px !important;
+  /* Keep the heading readable even when gradient text clipping is unsupported. */
+  background: none !important;
+  color: var(--text-primary) !important;
+  -webkit-text-fill-color: var(--text-primary);
+}
+
+.study-tools-page > nav {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  padding: 10px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+}
+
+.study-tools-page > nav button {
+  transition: transform 180ms ease, box-shadow 180ms ease,
+    border-color 180ms ease, background 180ms ease;
+}
+
+.study-tools-page > nav button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+}
+
+.study-tools-page > nav button[aria-current="page"] {
+  box-shadow: 0 5px 15px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.study-tools-page section > div[style*="border-radius"] {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.study-tools-page section > div[style*="border-radius"]:hover {
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border)) !important;
+}
+
+.study-tools-page input,
+.study-tools-page textarea,
+.study-tools-page select {
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.study-tools-page input:focus,
+.study-tools-page textarea:focus,
+.study-tools-page select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 13%, transparent);
+  outline: none;
+}
+
+.study-tools-page button {
+  transition: transform 160ms ease, box-shadow 160ms ease,
+    filter 160ms ease, border-color 160ms ease;
+}
+
+.study-tools-page button:not(:disabled):active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.study-tools-page button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 40%, transparent);
+  outline-offset: 3px;
+}
+
+.study-tools-page button:disabled {
+  cursor: not-allowed;
+}
+
+.study-tools-page .gpa-results-grid {
+  gap: 12px !important;
+}
+
+.study-tools-page .gpa-results-grid > div {
+  border-radius: 14px !important;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.035);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.study-tools-page .gpa-results-grid > div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(15, 23, 42, 0.075);
+}
+
+@media (max-width: 700px) {
+  .study-tools-page > header {
+    padding: 19px 16px;
+    border-radius: 17px;
+  }
+
+  .study-tools-page > nav {
+    top: 4px;
+    margin-left: -2px;
+    margin-right: -2px;
+    border-radius: 12px;
+  }
+
+  .study-tools-page > nav button {
+    padding: 9px 11px !important;
+    font-size: 11px !important;
+  }
+
+  .study-tools-page section > div[style*="border-radius"] {
+    border-radius: 13px !important;
+    padding: 16px !important;
+  }
+
+  .study-tools-page .gpa-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+
+  .study-tools-page .gpa-results-grid > div {
+    padding: 13px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .study-tools-page .gpa-results-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-tools-page *,
+  .study-tools-page *::before,
+  .study-tools-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

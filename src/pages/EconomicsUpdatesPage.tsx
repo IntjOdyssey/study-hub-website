@@ -10,6 +10,7 @@ import {
   Sparkles,
   TrendingUp,
 } from "lucide-react";
+import "../styles/economics-updates-polish.css";
 
 type NewsCategory =
   | "Pakistan Economy"
@@ -177,6 +178,7 @@ export default function EconomicsUpdatesPage() {
 
   return (
     <main
+      className="economics-updates-page"
       style={{
         width: "100%",
         maxWidth: 1240,
