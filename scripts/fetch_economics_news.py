@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fetch official economics RSS/Atom feeds and update the public news index.
+"""Fetch economics headlines from publisher RSS/Atom feeds.
 
-Uses only Python's standard library. No news API key or third-party Python
-package is required. Scheduled execution is provided by GitHub Actions.
+No paid news API or third-party Python package is used. GitHub Actions runs
+this script on a schedule and commits the generated JSON for the static site.
 """
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -19,39 +20,35 @@ from pathlib import Path
 from urllib.parse import urlparse, urlunparse
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "public" / "data" / "economics-news.json"
+OUTPUTS = [
+    ROOT / "public" / "data" / "economics-news.json",
+    ROOT / "dist" / "data" / "economics-news.json",
+]
 MAX_ARTICLES = 150
 RETENTION_DAYS = 45
-REQUEST_TIMEOUT = 30
+REQUEST_TIMEOUT = 25
+RETRIES = 2
 
-# Primary publisher feeds. These are public RSS/Atom endpoints, not news APIs.
+# Publisher RSS/Atom endpoints. BIS and BOJ URLs are linked from their official
+# RSS pages. NBER provides a specialist economics working-paper feed.
 FEEDS = [
-    {
-        "name": "International Monetary Fund",
-        "url": "https://www.imf.org/en/News/rss?language=eng",
-    },
-    {
-        "name": "Federal Reserve",
-        "url": "https://www.federalreserve.gov/feeds/press_all.xml",
-    },
-    {
-        "name": "European Central Bank",
-        "url": "https://www.ecb.europa.eu/rss/press.html",
-    },
-    {
-        "name": "Bank for International Settlements",
-        "url": "https://www.bis.org/rss/mediapress.xml",
-    },
-    {
-        "name": "World Bank Blogs",
-        "url": "https://blogs.worldbank.org/rss.xml",
-    },
+    {"name": "Federal Reserve", "url": "https://www.federalreserve.gov/feeds/press_all.xml"},
+    {"name": "European Central Bank", "url": "https://www.ecb.europa.eu/rss/press.html"},
+    {"name": "Bank for International Settlements", "url": "https://www.bis.org/doclist/all_pressrels.rss"},
+    {"name": "Bank of Japan", "url": "https://www.boj.or.jp/en/rss/whatsnew.xml"},
+    {"name": "International Monetary Fund", "url": "https://www.imf.org/en/News/rss?language=eng"},
+    {"name": "NBER Working Papers", "url": "https://back.nber.org/rss/newefg.xml"},
 ]
 
 HEADERS = {
-    "User-Agent": "StudyHubEconomicsUpdates/1.1 (public RSS reader; educational project)",
+    "User-Agent": "Mozilla/5.0 (compatible; StudyHubEconomicsUpdates/2.0; +https://github.com/IntjOdyssey/study-hub-website)",
     "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+    "Accept-Language": "en-US,en;q=0.9",
 }
+
+
+class FeedError(Exception):
+    """Raised when a publisher response is not a usable RSS/Atom feed."""
 
 
 def clean_text(value: str | None, limit: int = 420) -> str:
@@ -59,8 +56,7 @@ def clean_text(value: str | None, limit: int = 420) -> str:
         return ""
     value = re.sub(r"<[^>]+>", " ", value)
     value = html.unescape(value)
-    value = re.sub(r"\s+", " ", value).strip()
-    return value[:limit]
+    return re.sub(r"\s+", " ", value).strip()[:limit]
 
 
 def local_name(tag: str) -> str:
@@ -72,7 +68,6 @@ def child_text(element: ET.Element, *names: str) -> str:
     for child in element.iter():
         if child is element or local_name(child.tag) not in wanted:
             continue
-        # itertext also handles Atom content elements containing XHTML.
         value = " ".join(part.strip() for part in child.itertext() if part.strip())
         if value:
             return value
@@ -89,11 +84,10 @@ def entry_link(entry: ET.Element) -> str:
             return href.strip()
         if child.text and child.text.strip():
             return child.text.strip()
-    return child_text(entry, "link")
+    return child_text(entry, "link", "guid")
 
 
 def parse_date(value: str) -> str | None:
-    """Return an ISO timestamp, or None when the publisher supplied no date."""
     if not value:
         return None
     try:
@@ -116,38 +110,30 @@ def normalize_link(link: str) -> str | None:
     parsed = urlparse(link.strip())
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
         return None
-    # Drop fragments: they do not identify a different article.
     return urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, parsed.query, ""))
 
 
 def classify(title: str, summary: str) -> str:
-    """Classify by article content; never infer category from publisher name."""
     text = f"{title} {summary}".lower()
-
-    pakistan_terms = (
+    if any(term in text for term in (
         "pakistan", "state bank of pakistan", "sbp", "pakistani rupee",
         "remittance", "pakistan's economy", "pakistan economy",
-    )
-    inflation_terms = (
+    )):
+        return "Pakistan Economy"
+    if any(term in text for term in (
         "inflation", "consumer price", "consumer prices", "cpi",
         "producer price", "cost of living",
-    )
-    monetary_terms = (
+    )):
+        return "Inflation"
+    if any(term in text for term in (
         "monetary policy", "interest rate", "policy rate", "central bank",
         "federal funds rate", "fomc", "quantitative easing", "money supply",
-    )
-    trade_terms = (
+    )):
+        return "Monetary Policy"
+    if any(term in text for term in (
         "trade", "export", "exports", "import", "imports", "tariff",
         "customs", "trade agreement", "current account",
-    )
-
-    if any(term in text for term in pakistan_terms):
-        return "Pakistan Economy"
-    if any(term in text for term in inflation_terms):
-        return "Inflation"
-    if any(term in text for term in monetary_terms):
-        return "Monetary Policy"
-    if any(term in text for term in trade_terms):
+    )):
         return "Trade"
     return "Global Economy"
 
@@ -155,33 +141,57 @@ def classify(title: str, summary: str) -> str:
 def fetch(url: str) -> bytes:
     request = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
-        return response.read()
+        content_type = response.headers.get("Content-Type", "")
+        payload = response.read()
+    if not payload:
+        raise FeedError("empty response")
+    # Catch common HTML error pages returned with HTTP 200.
+    prefix = payload.lstrip()[:300].lower()
+    if b"<html" in prefix or b"<!doctype html" in prefix:
+        raise FeedError(f"received HTML instead of RSS/Atom ({content_type})")
+    return payload
 
 
 def parse_feed(feed: dict) -> list[dict]:
-    payload = fetch(feed["url"])
-    root = ET.fromstring(payload)
+    last_error: Exception | None = None
+    payload = None
+    for attempt in range(RETRIES + 1):
+        try:
+            payload = fetch(feed["url"])
+            break
+        except (urllib.error.URLError, TimeoutError, OSError, FeedError) as exc:
+            last_error = exc
+            if attempt < RETRIES:
+                time.sleep(1.5 * (attempt + 1))
+    if payload is None:
+        raise FeedError(str(last_error or "request failed"))
+
+    try:
+        root = ET.fromstring(payload)
+    except ET.ParseError as exc:
+        raise FeedError(f"invalid XML: {exc}") from exc
+
     entries = [
         element for element in root.iter()
         if local_name(element.tag) in {"item", "entry"}
     ]
+    if not entries:
+        raise FeedError("valid XML returned, but no RSS item/Atom entry was found")
 
     results: list[dict] = []
     for entry in entries:
         title = clean_text(child_text(entry, "title"), 220)
         link = normalize_link(entry_link(entry))
         summary = clean_text(
-            child_text(entry, "description", "summary", "content", "encoded"),
+            child_text(entry, "description", "summary", "content", "encoded", "abstract"),
             420,
         )
         published_raw = child_text(
-            entry, "pubdate", "published", "updated", "date", "issued"
+            entry, "pubdate", "published", "updated", "date", "issued", "created"
         )
         published = parse_date(published_raw)
-
         if not title or not link:
             continue
-
         results.append({
             "id": link,
             "title": title,
@@ -191,103 +201,125 @@ def parse_feed(feed: dict) -> list[dict]:
             "publishedAt": published,
             "category": classify(title, summary),
         })
+
+    if not results:
+        raise FeedError("feed contained entries, but none had a valid title and HTTP(S) link")
     return results
 
 
 def read_previous_articles() -> list[dict]:
-    if not OUTPUT.exists():
-        return []
-    try:
-        payload = json.loads(OUTPUT.read_text(encoding="utf-8"))
-        articles = payload.get("articles", [])
-        return articles if isinstance(articles, list) else []
-    except (OSError, json.JSONDecodeError, AttributeError):
-        print("Warning: previous news file could not be read; rebuilding it." )
-        return []
+    # Prefer the public source; fall back to a tracked dist copy if needed.
+    for output in OUTPUTS:
+        if not output.exists():
+            continue
+        try:
+            payload = json.loads(output.read_text(encoding="utf-8"))
+            articles = payload.get("articles", [])
+            if isinstance(articles, list):
+                return articles
+        except (OSError, json.JSONDecodeError, AttributeError):
+            continue
+    return []
 
 
 def article_timestamp(article: dict) -> datetime:
     parsed = parse_date(str(article.get("publishedAt") or ""))
-    if parsed:
-        return datetime.fromisoformat(parsed)
-    # Undated publisher entries are retained but sorted after dated items.
-    return datetime.min.replace(tzinfo=timezone.utc)
+    return datetime.fromisoformat(parsed) if parsed else datetime.min.replace(tzinfo=timezone.utc)
 
 
 def main() -> int:
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    for output in OUTPUTS:
+        output.parent.mkdir(parents=True, exist_ok=True)
+
     previous = read_previous_articles()
-    fetched_by_link: dict[str, dict] = {}
-    successful_feeds = 0
-    failed_feeds: list[str] = []
-
-    for feed in FEEDS:
-        try:
-            items = parse_feed(feed)
-            successful_feeds += 1
-            for article in items:
-                fetched_by_link[article["link"]] = article
-            print(f"OK: {feed['name']} — {len(items)} articles")
-        except (
-            urllib.error.URLError, TimeoutError, ET.ParseError,
-            OSError, ValueError,
-        ) as exc:
-            failed_feeds.append(feed["name"])
-            print(f"FAILED: {feed['name']} — {exc}")
-
-    # A fully failed run must not replace a healthy public feed with an empty file.
-    if successful_feeds == 0:
-        print("ERROR: all publisher feeds failed; previous JSON remains unchanged.")
-        return 1
-
-    # Merge with the previous snapshot so one temporarily unavailable publisher
-    # does not make its existing headlines disappear from the site.
     merged: dict[str, dict] = {}
     for article in previous:
         if isinstance(article, dict) and article.get("link"):
             normalized = normalize_link(str(article["link"]))
             if normalized:
-                article["link"] = normalized
-                article["id"] = normalized
-                merged[normalized] = article
-    merged.update(fetched_by_link)
+                saved = dict(article)
+                saved["link"] = normalized
+                saved["id"] = normalized
+                merged[normalized] = saved
+
+    source_status: list[dict] = []
+    successful_feeds = 0
+    failed_feeds = []
+
+    for feed in FEEDS:
+        checked_at = datetime.now(timezone.utc).isoformat()
+        try:
+            items = parse_feed(feed)
+            successful_feeds += 1
+            newest = max(
+                (article_timestamp(item) for item in items),
+                default=datetime.min.replace(tzinfo=timezone.utc),
+            )
+            for article in items:
+                merged[article["link"]] = article
+            source_status.append({
+                "name": feed["name"],
+                "status": "ok",
+                "articleCount": len(items),
+                "newestArticleAt": newest.isoformat() if newest.year > 1 else None,
+                "checkedAt": checked_at,
+            })
+            print(f"OK: {feed['name']} — {len(items)} articles")
+        except (FeedError, urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            failed_feeds.append(feed["name"])
+            source_status.append({
+                "name": feed["name"],
+                "status": "failed",
+                "error": str(exc)[:240],
+                "checkedAt": checked_at,
+            })
+            print(f"FAILED: {feed['name']} — {exc}")
+
+    # Do not publish a false success if every live source failed.
+    if successful_feeds == 0:
+        print("ERROR: all publisher feeds failed; existing news JSON was not changed.")
+        return 1
 
     cutoff = datetime.now(timezone.utc) - timedelta(days=RETENTION_DAYS)
-    retained = []
-    for article in merged.values():
-        published = article_timestamp(article)
-        if published == datetime.min.replace(tzinfo=timezone.utc) or published >= cutoff:
-            retained.append(article)
+    articles = [
+        article for article in merged.values()
+        if article_timestamp(article) == datetime.min.replace(tzinfo=timezone.utc)
+        or article_timestamp(article) >= cutoff
+    ]
+    articles.sort(key=article_timestamp, reverse=True)
+    articles = articles[:MAX_ARTICLES]
 
-    articles = sorted(
-        retained,
-        key=article_timestamp,
-        reverse=True,
-    )[:MAX_ARTICLES]
+    dated_articles = [article_timestamp(item) for item in articles if article_timestamp(item).year > 1]
+    latest_article_at = max(dated_articles).isoformat() if dated_articles else None
 
     payload = {
         "fetchedAt": datetime.now(timezone.utc).isoformat(),
+        "latestArticleAt": latest_article_at,
         "feedStatus": {
             "configured": len(FEEDS),
             "successful": successful_feeds,
             "failed": failed_feeds,
+            "sources": source_status,
         },
         "articles": articles,
     }
 
-    temporary = OUTPUT.with_suffix(".json.tmp")
-    temporary.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    temporary.replace(OUTPUT)
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    # Write public and tracked dist copy atomically. If dist is not present,
+    # only public is written; Vite will copy it during the next build.
+    for output in OUTPUTS:
+        if output.parent.exists() and (output.parent.name == "data" or output.parent.parent.exists()):
+            temporary = output.with_suffix(".json.tmp")
+            temporary.write_text(serialized, encoding="utf-8")
+            temporary.replace(output)
 
     print(
-        f"Updated {OUTPUT}: {len(articles)} articles; "
-        f"{successful_feeds}/{len(FEEDS)} feeds successful."
+        f"Updated {len(articles)} articles; "
+        f"{successful_feeds}/{len(FEEDS)} feeds successful; "
+        f"latest article: {latest_article_at or 'undated'}."
     )
     if failed_feeds:
-        print("Warning: some feeds failed; their previous articles were retained.")
+        print("Some feeds failed; recent previous articles from those sources were retained.")
     return 0
 
 

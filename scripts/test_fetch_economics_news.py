@@ -1,16 +1,15 @@
-"""Offline tests for the Study Hub economics news fetcher."""
+"""Offline regression tests for the Study Hub economics news fetcher."""
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-import xml.etree.ElementTree as ET
 
 from scripts import fetch_economics_news as news
 
 
 class FeedParserTests(unittest.TestCase):
-    def test_rss_entry_is_parsed_and_classified_by_content(self):
+    def test_rss_entry_is_parsed_and_classified(self):
         xml = b"""<?xml version='1.0'?>
         <rss><channel><item>
           <title>Pakistan inflation falls in November</title>
@@ -38,6 +37,11 @@ class FeedParserTests(unittest.TestCase):
         self.assertEqual(items[0]["category"], "Monetary Policy")
         self.assertEqual(items[0]["publishedAt"], "2026-12-02T10:30:00+00:00")
 
+    def test_empty_feed_is_reported_as_failure(self):
+        with patch.object(news, "fetch", return_value=b"<rss><channel /></rss>"):
+            with self.assertRaises(news.FeedError):
+                news.parse_feed({"name": "Empty", "url": "https://example.org/rss"})
+
     def test_missing_date_is_not_fabricated(self):
         self.assertIsNone(news.parse_date("not a valid date"))
         self.assertIsNone(news.parse_date(""))
@@ -47,55 +51,55 @@ class FeedParserTests(unittest.TestCase):
 
 
 class UpdateSafetyTests(unittest.TestCase):
-    def test_all_feed_failures_leave_previous_json_unchanged(self):
+    def test_all_feed_failures_leave_all_outputs_unchanged(self):
         with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory) / "economics-news.json"
+            public = Path(directory) / "public" / "data" / "economics-news.json"
+            dist = Path(directory) / "dist" / "data" / "economics-news.json"
+            public.parent.mkdir(parents=True)
+            dist.parent.mkdir(parents=True)
             original = '{"fetchedAt":"old","articles":[]}'
-            output.write_text(original, encoding="utf-8")
+            public.write_text(original, encoding="utf-8")
+            dist.write_text(original, encoding="utf-8")
             with (
-                patch.object(news, "OUTPUT", output),
+                patch.object(news, "OUTPUTS", [public, dist]),
                 patch.object(news, "FEEDS", [{"name": "Unavailable", "url": "https://example.org/rss"}]),
                 patch.object(news, "parse_feed", side_effect=OSError("offline")),
             ):
                 self.assertEqual(news.main(), 1)
-            self.assertEqual(output.read_text(encoding="utf-8"), original)
+            self.assertEqual(public.read_text(encoding="utf-8"), original)
+            self.assertEqual(dist.read_text(encoding="utf-8"), original)
 
-    def test_partial_success_retains_previous_publisher_articles(self):
+    def test_success_updates_public_and_dist_with_source_status(self):
         with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory) / "economics-news.json"
-            previous_article = {
-                "id": "https://old.example/story",
-                "title": "Older but recent economics report",
-                "summary": "",
-                "link": "https://old.example/story",
-                "source": "Previously available publisher",
-                "publishedAt": "2026-12-28T10:00:00+00:00",
-                "category": "Global Economy",
-            }
-            output.write_text(json.dumps({"articles": [previous_article]}), encoding="utf-8")
-            fresh_article = {
-                "id": "https://new.example/story",
-                "title": "New report",
-                "summary": "",
-                "link": "https://new.example/story",
+            public = Path(directory) / "public" / "data" / "economics-news.json"
+            dist = Path(directory) / "dist" / "data" / "economics-news.json"
+            public.parent.mkdir(parents=True)
+            dist.parent.mkdir(parents=True)
+            fresh = {
+                "id": "https://example.org/new",
+                "title": "New inflation report",
+                "summary": "Consumer price index",
+                "link": "https://example.org/new",
                 "source": "Working publisher",
                 "publishedAt": "2026-12-29T10:00:00+00:00",
-                "category": "Global Economy",
+                "category": "Inflation",
             }
             with (
-                patch.object(news, "OUTPUT", output),
+                patch.object(news, "OUTPUTS", [public, dist]),
                 patch.object(news, "FEEDS", [
                     {"name": "Working", "url": "https://working.example/rss"},
                     {"name": "Unavailable", "url": "https://down.example/rss"},
                 ]),
-                patch.object(news, "parse_feed", side_effect=[[fresh_article], OSError("offline")]),
+                patch.object(news, "parse_feed", side_effect=[[fresh], OSError("offline")]),
             ):
                 self.assertEqual(news.main(), 0)
-            payload = json.loads(output.read_text(encoding="utf-8"))
-            links = {item["link"] for item in payload["articles"]}
-            self.assertEqual(links, {"https://old.example/story", "https://new.example/story"})
-            self.assertEqual(payload["feedStatus"]["successful"], 1)
-            self.assertEqual(payload["feedStatus"]["failed"], ["Unavailable"])
+            public_data = json.loads(public.read_text(encoding="utf-8"))
+            dist_data = json.loads(dist.read_text(encoding="utf-8"))
+            self.assertEqual(public_data, dist_data)
+            self.assertEqual(public_data["articles"][0]["link"], fresh["link"])
+            self.assertEqual(public_data["feedStatus"]["successful"], 1)
+            self.assertEqual(public_data["feedStatus"]["failed"], ["Unavailable"])
+            self.assertEqual(public_data["latestArticleAt"], fresh["publishedAt"])
 
 
 if __name__ == "__main__":

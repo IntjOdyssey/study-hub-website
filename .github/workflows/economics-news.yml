@@ -2,8 +2,8 @@ name: Update Economics News
 
 on:
   schedule:
-    # Run every 3 hours at minute 23 (avoids the busiest top-of-hour queue).
-    - cron: "23 */3 * * *"
+    # Every 3 hours. GitHub may delay scheduled runs during high load.
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,31 +18,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out repository
+      - name: Check out default branch
         uses: actions/checkout@v4
- 
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Fetch official publisher feeds
+      - name: Fetch publisher RSS and Atom feeds
         run: python scripts/fetch_economics_news.py
 
-      - name: Commit updated news index
+      - name: Commit updated public news data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/economics-news.json
-          # Keep a committed static dist deployment in sync when this project
-          # tracks its generated dist/data file.
-          if [ -f dist/data/economics-news.json ]; then
-            cp public/data/economics-news.json dist/data/economics-news.json
-            git add -f dist/data/economics-news.json
-          fi
           if git diff --cached --quiet; then
-            echo "News index is unchanged; no commit is needed."
+            echo "No news changes to commit."
           else
-            git commit -m "chore: update economics news feed"
+            git commit -m "chore: refresh economics news"
             git push
           fi

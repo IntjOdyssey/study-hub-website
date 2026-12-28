@@ -1,61 +1,55 @@
-# Economics News Automation
+# Economics News Feed Fix
 
-Study Hub collects public publisher headlines directly from official RSS/Atom
-feeds. It does not use a paid news API, RSS aggregation SaaS, or third-party
-Python package.
+This update addresses the stale headlines seen on the live Economics Updates page.
 
-## How it works
+## What changed
 
-1. GitHub Actions runs `scripts/fetch_economics_news.py` every 3 hours.
-2. The script fetches the configured publisher feeds using Python's standard
-   library, parses RSS/Atom XML, normalizes links, categorizes headlines, and
-   removes duplicate URLs.
-3. The script merges recent previous headlines into the new snapshot so a
-   temporary publisher outage does not erase that publisher's last articles.
-4. The workflow commits `public/data/economics-news.json` when the file changes.
-5. The workflow also syncs `dist/data/economics-news.json` when that generated
-   file exists in the repository, covering deployments that publish the tracked
-   `dist` folder. The existing Economics Updates page refreshes the JSON every
-   5 minutes in the browser.
+- Replaced the old BIS endpoint with the official BIS media-release feed:
+  `https://www.bis.org/doclist/all_pressrels.rss`
+- Added the Bank of Japan's official English RSS feed:
+  `https://www.boj.or.jp/en/rss/whatsnew.xml`
+- Added NBER's economics working-paper feed:
+  `https://back.nber.org/rss/newefg.xml`
+- Removed the World Bank Blogs endpoint that was failing in the repository's
+  latest run. It can be re-added when a current publisher-supported RSS URL is
+  confirmed.
+- Kept IMF, Federal Reserve and ECB sources.
+- Added retry/backoff, HTML/error-page detection, empty-feed detection and
+  per-source status/error reporting.
+- Preserved existing articles from temporarily failed sources for up to 45 days.
+- Writes the updated JSON to both `public/data` and an existing `dist/data`
+  folder. The production build will copy `public/data` into the final `dist`.
+- The page now displays the latest article publication date instead of making
+  the fetch timestamp look like a new article date.
 
-## Current publisher feeds
+## Automatic deployment
 
-- International Monetary Fund
-- Federal Reserve
-- European Central Bank
-- Bank for International Settlements
-- World Bank Blogs
+GitHub Actions runs the feed fetch every 3 hours. A second workflow deploys the
+updated site after the news workflow succeeds. This avoids relying on a
+`GITHUB_TOKEN` commit to trigger a separate `push` workflow.
 
-The State Bank of Pakistan's press-release page is currently a dynamic page and
-is not treated as an RSS feed. It is intentionally not scraped with brittle
-HTML selectors. Add it only if SBP provides a stable public RSS/Atom endpoint
-or a documented machine-readable source.
+In GitHub repository Settings → Pages, set **Build and deployment → Source** to
+**GitHub Actions**. The repository Actions settings must allow workflows and
+the news workflow must have contents write permission (already declared in
+the workflow file).
 
-## Schedule and manual run
+## Run and inspect
 
-- Scheduled: every 3 hours, at minute 23 UTC.
-- Manual: GitHub repository → Actions → **Update Economics News** → **Run workflow**.
-- The workflow needs GitHub Actions enabled and write permission to repository
-  contents. It runs on the repository's default branch.
+1. Push the project changes to the repository's default branch (`main`).
+2. Open Actions → Update Economics News → Run workflow.
+3. Inspect the `Fetch publisher RSS and Atom feeds` log for each source result.
+4. When that workflow succeeds, **Deploy Study Hub after Economics News** runs.
+5. Open the live `/study-hub-website/data/economics-news.json` URL and check
+   `fetchedAt`, `latestArticleAt`, and `feedStatus.sources`.
 
-GitHub may delay scheduled runs during periods of high load. For public
-repositories, GitHub can disable scheduled workflows after 60 days without
-repository activity; check the Actions tab if updates stop.
+The news workflow can complete successfully with partial feed availability.
+Check the `feedStatus` array to see which publishers failed and why.
 
-## Local checks
-
-Run the offline parser tests:
+## Local tests
 
 ```bash
 python -m unittest scripts.test_fetch_economics_news -v
 ```
 
-Run the fetcher manually (requires internet access):
-
-```bash
-python scripts/fetch_economics_news.py
-```
-
-If every configured feed is unavailable, the script exits with an error and
-leaves the previous public JSON untouched. If only some feeds fail, it updates
-from the working feeds and retains recent previous articles from failed feeds.
+The feed parser uses only Python's standard library; no paid API or external
+news aggregation service is used.

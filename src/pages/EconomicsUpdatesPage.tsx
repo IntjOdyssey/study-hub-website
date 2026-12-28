@@ -32,6 +32,12 @@ type NewsArticle = {
 
 type NewsFile = {
   fetchedAt?: string;
+  latestArticleAt?: string;
+  feedStatus?: {
+    configured?: number;
+    successful?: number;
+    failed?: string[];
+  };
   articles?: NewsArticle[];
 };
 
@@ -101,6 +107,7 @@ export default function EconomicsUpdatesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [lastUpdated, setLastUpdated] = useState("");
+  const [latestArticleAt, setLatestArticleAt] = useState("");
 
   async function loadNews() {
     setLoading(true);
@@ -133,6 +140,8 @@ export default function EconomicsUpdatesPage() {
 
       setArticles(combined);
       setLastUpdated(automaticData.fetchedAt ?? "");
+      const newestArticle = combined.find((item) => item.publishedAt)?.publishedAt ?? "";
+      setLatestArticleAt(automaticData.latestArticleAt ?? newestArticle);
     } catch {
       setError("News updates could not be loaded. Please try again.");
     } finally {
@@ -346,9 +355,11 @@ export default function EconomicsUpdatesPage() {
                 marginTop: 4,
               }}
             >
-              {lastUpdated
-                ? `Latest feed check · ${formatDate(lastUpdated)}`
-                : "Publisher headlines and editorial updates"}
+              {latestArticleAt
+                ? `Latest article · ${formatDate(latestArticleAt)}`
+                : lastUpdated
+                  ? `Feed checked · ${formatDate(lastUpdated)}`
+                  : "Publisher headlines and editorial updates"}
             </span>
           </div>
         </div>
