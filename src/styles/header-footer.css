@@ -719,3 +719,121 @@
   outline: 3px solid #36cfa2;
   outline-offset: 4px;
 }
+
+
+/* =========================================
+   MOBILE NAVIGATION — VISUAL POLISH
+   Scoped to the mobile dropdown only.
+   Existing desktop header and footer remain unchanged.
+========================================= */
+
+@media (max-width: 640px) {
+  .site-header .main-navigation {
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    gap: 5px;
+    padding: 10px;
+    border: 1px solid color-mix(in srgb, var(--primary) 13%, var(--border));
+    border-radius: 17px;
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow:
+      0 18px 42px rgba(12, 22, 45, 0.16),
+      0 3px 10px rgba(12, 22, 45, 0.06);
+    transform-origin: top center;
+  }
+
+  .site-header .main-navigation.mobile-menu-open {
+    animation: mobile-nav-enter 180ms ease-out both;
+  }
+
+  .site-header .main-navigation .nav-link {
+    position: relative;
+    min-height: 46px;
+    padding: 0 13px;
+    gap: 12px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.05px;
+    transition:
+      background 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .site-header .main-navigation .nav-link svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    opacity: 0.82;
+    stroke-width: 1.9;
+  }
+
+  .site-header .main-navigation .nav-link:active {
+    transform: scale(0.985);
+  }
+
+  .site-header .main-navigation .nav-link.active {
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+    border-color: color-mix(in srgb, var(--primary) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 3%, transparent);
+    font-weight: 750;
+  }
+
+  .site-header .main-navigation .nav-link.active svg {
+    opacity: 1;
+  }
+
+  .site-header .mobile-menu-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    transition:
+      color 160ms ease,
+      background 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .site-header .mobile-menu-toggle[aria-expanded="true"] {
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+    border-color: color-mix(in srgb, var(--primary) 34%, var(--border));
+  }
+}
+
+@keyframes mobile-nav-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 390px) {
+  .site-header .main-navigation .nav-link {
+    min-height: 44px;
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .main-navigation.mobile-menu-open {
+    animation: none;
+  }
+
+  .site-header .main-navigation .nav-link,
+  .site-header .mobile-menu-toggle {
+    transition: none;
+  }
+}

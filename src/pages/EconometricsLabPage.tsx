@@ -19,7 +19,7 @@ import {
   CircleHelp, Download, FileSpreadsheet, Plus, RotateCcw, Trash2,
   Upload, WandSparkles,
 } from "lucide-react";
-import "./econometrics-lab.css";
+import "../styles/econometrics-lab.css";
 
 type Dataset = { columns: string[]; rows: string[][] };
 type AnalysisTab = "overview" | "descriptive" | "correlation" | "regression" | "diagnostics" | "timeseries";
