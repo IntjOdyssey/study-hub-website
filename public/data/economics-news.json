@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T22:26:22.831483+00:00",
+  "fetchedAt": "2026-12-28T22:40:06.598920+00:00",
   "latestArticleAt": "2026-12-28T18:53:33+00:00",
   "feedStatus": {
     "configured": 11,
@@ -13,76 +13,76 @@
         "status": "ok",
         "articleCount": 30,
         "newestArticleAt": "2026-12-28T18:53:33+00:00",
-        "checkedAt": "2026-12-28T22:26:15.240217+00:00"
+        "checkedAt": "2026-12-28T22:39:58.748107+00:00"
       },
       {
         "name": "Dawn Pakistan",
         "status": "ok",
         "articleCount": 16,
         "newestArticleAt": "2026-12-28T15:15:26+00:00",
-        "checkedAt": "2026-12-28T22:26:15.353506+00:00"
+        "checkedAt": "2026-12-28T22:39:58.875894+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
         "newestArticleAt": "2026-12-28T18:36:53+00:00",
-        "checkedAt": "2026-12-28T22:26:15.430264+00:00"
+        "checkedAt": "2026-12-28T22:39:58.939663+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 25,
         "newestArticleAt": "2026-12-28T11:55:17+00:00",
-        "checkedAt": "2026-12-28T22:26:15.504604+00:00"
+        "checkedAt": "2026-12-28T22:39:59.048143+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-23T17:09:34+00:00",
-        "checkedAt": "2026-12-28T22:26:15.554267+00:00"
+        "checkedAt": "2026-12-28T22:39:59.139703+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-21T21:00:00+00:00",
-        "checkedAt": "2026-12-28T22:26:15.606655+00:00"
+        "checkedAt": "2026-12-28T22:39:59.216652+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2026-12-28T22:26:15.660737+00:00"
+        "checkedAt": "2026-12-28T22:39:59.279941+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-28T22:26:16.125051+00:00"
+        "checkedAt": "2026-12-28T22:40:00.100330+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 34,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-28T22:26:16.819644+00:00"
+        "checkedAt": "2026-12-28T22:40:00.615339+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2026-12-28T22:26:17.134342+00:00"
+        "checkedAt": "2026-12-28T22:40:00.935645+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-28T22:26:22.462212+00:00"
+        "checkedAt": "2026-12-28T22:40:06.033511+00:00"
       }
     ]
   },
