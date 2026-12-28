@@ -1,57 +1,622 @@
 {
-  "fetchedAt": "2026-12-28T21:40:52.180687+00:00",
-  "latestArticleAt": "2026-12-27T23:50:00+00:00",
+  "fetchedAt": "2026-12-28T22:02:40.925376+00:00",
+  "latestArticleAt": "2026-12-28T18:53:33+00:00",
   "feedStatus": {
-    "configured": 6,
-    "successful": 5,
+    "configured": 11,
+    "successful": 10,
     "failed": [
       "International Monetary Fund"
     ],
     "sources": [
       {
+        "name": "Dawn Business",
+        "status": "ok",
+        "articleCount": 30,
+        "newestArticleAt": "2026-12-28T18:53:33+00:00",
+        "checkedAt": "2026-12-28T22:02:33.037570+00:00"
+      },
+      {
+        "name": "Dawn Pakistan",
+        "status": "ok",
+        "articleCount": 16,
+        "newestArticleAt": "2026-12-28T15:15:26+00:00",
+        "checkedAt": "2026-12-28T22:02:33.162002+00:00"
+      },
+      {
+        "name": "Business Recorder",
+        "status": "ok",
+        "articleCount": 30,
+        "newestArticleAt": "2026-12-28T18:36:53+00:00",
+        "checkedAt": "2026-12-28T22:02:33.375649+00:00"
+      },
+      {
+        "name": "Express Tribune Business",
+        "status": "ok",
+        "articleCount": 25,
+        "newestArticleAt": "2026-12-28T11:55:17+00:00",
+        "checkedAt": "2026-12-28T22:02:33.497330+00:00"
+      },
+      {
+        "name": "Express Tribune Pakistan",
+        "status": "ok",
+        "articleCount": 6,
+        "newestArticleAt": "2026-12-23T17:09:34+00:00",
+        "checkedAt": "2026-12-28T22:02:33.635344+00:00"
+      },
+      {
         "name": "Federal Reserve",
         "status": "ok",
-        "articleCount": 20,
+        "articleCount": 14,
         "newestArticleAt": "2026-12-21T21:00:00+00:00",
-        "checkedAt": "2026-12-28T21:40:45.302760+00:00"
+        "checkedAt": "2026-12-28T22:02:33.733815+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
-        "articleCount": 15,
-        "newestArticleAt": "2026-12-24T07:00:00+00:00",
-        "checkedAt": "2026-12-28T21:40:45.366907+00:00"
+        "articleCount": 8,
+        "newestArticleAt": "2026-12-21T11:00:00+00:00",
+        "checkedAt": "2026-12-28T22:02:33.784968+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
-        "articleCount": 7,
+        "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-28T21:40:45.953836+00:00"
+        "checkedAt": "2026-12-28T22:02:34.461834+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
-        "articleCount": 49,
+        "articleCount": 34,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-28T21:40:46.382765+00:00"
+        "checkedAt": "2026-12-28T22:02:34.973204+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2026-12-28T21:40:46.660315+00:00"
+        "checkedAt": "2026-12-28T22:02:35.337687+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
-        "articleCount": 13,
+        "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-28T21:40:51.738538+00:00"
+        "checkedAt": "2026-12-28T22:02:40.405249+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.dawn.com/news/2054379/islamabad-ctd-to-be-designated-investigating-agency-in-money-laundering-cases",
+      "title": "Islamabad CTD to be designated investigating agency in money laundering cases",
+      "summary": "ISLAMABAD: The National Executive Committee (NEC) on Anti-Money Laundering and Countering the Financing of Terrorism (AML-CFT) on Monday approved the designation of the Islamabad Counter-Terrorism Department (CTD) as an investigating and prosecuting agency under the Anti-Money Laundering Act 2010 . According to a statement , the meeting, chaired by Finance Minister Muhammad Aurangzeb, also deferred the approval of th",
+      "link": "https://www.dawn.com/news/2054379/islamabad-ctd-to-be-designated-investigating-agency-in-money-laundering-cases",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-28T18:53:33+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455675/several-countries-urge-citizens-to-stock-up-on-food-cash-amid-rising-cyberattacks-report",
+      "title": "Several countries urge citizens to stock up on food, cash amid rising cyberattacks: report",
+      "summary": "Several foreign governments are increasingly viewing cyberattacks as civil emergencies, following a rise in incidents that have disrupted essential food supply chains and payment services, according to a report by The Straits Times. Canada, New Zealand and the United Kingdom have urged residents to maintain emergency food supplies and keep cash reserves on hand in preparation for potential disruptions. Authorities wo",
+      "link": "https://www.brecorder.com/news/40455675/several-countries-urge-citizens-to-stock-up-on-food-cash-amid-rising-cyberattacks-report",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T18:36:53+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455674/petrol-diesel-prices-remain-unchanged",
+      "title": "Petrol, diesel prices remain unchanged",
+      "summary": "Pakistan government kept the petrol and diesel prices unchanged at Rs305 per litre and Rs314 per litre, respectively, for Tuesday, December 29, 2026. The Oil and Gas Regulatory Authority (OGRA) announced the revised prices in a press release on Monday, saying they were determined under the petroleum products pricing mechanism approved by the federal government. The revised prices will remain effective for Tuesday, De",
+      "link": "https://www.brecorder.com/news/40455674/petrol-diesel-prices-remain-unchanged",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T17:08:59+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455673/pakistan-demands-concrete-verifiable-action-from-afghan-taliban-against-terrorist-groups",
+      "title": "Pakistan demands concrete, verifiable action from Afghan Taliban against terrorist groups",
+      "summary": "Pakistan on Monday reaffirmed its commitment to dialogue and diplomacy with Afghanistan, stressing that meaningful progress in negotiations requires reciprocal commitment and concrete, verifiable action by the Afghan Taliban regime against terrorist groups operating from its territory. In a statement issued in response to a media query regarding the Afghan acting foreign minister’s remarks in an interview with Al Jaz",
+      "link": "https://www.brecorder.com/news/40455673/pakistan-demands-concrete-verifiable-action-from-afghan-taliban-against-terrorist-groups",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T17:06:42+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054376/govt-keeps-petrol-diesel-rates-unchanged",
+      "title": "Govt keeps petrol, diesel rates unchanged",
+      "summary": "Pakistan fuel prices, 2026 Official ex-depot prices (PKR/litre) — OGRA & Ministry of Energy notifications Petrol (MS-92) Diesel (HSD) Pre-crisis baseline Source: OGRA / Ministry of Energy (Petroleum Division); Dawn.com · .fpw-root { --fpw-navy: #0a2240; --fpw-red: #b5341a; --fpw-grey: #888888; --fpw-border: #e0e0e0; --fpw-bg: #ffffff; --fpw-text: #1a1a1a; --fpw-muted: #666666; --fpw-insight-bg: #f0f4f8; font-family: ",
+      "link": "https://www.dawn.com/news/2054376/govt-keeps-petrol-diesel-rates-unchanged",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-28T17:00:06+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455665/ecc-approves-rs129bn-to-clear-power-sector-circular-debt-rs15bn-for-digital-learning",
+      "title": "ECC approves Rs129bn to clear power sector circular debt, Rs1.5bn for digital learning",
+      "summary": "The Economic Coordination Committee (ECC) of the Cabinet on Monday approved a Technical Supplementary Grant (TSG) of Rs129 billion, primarily aimed at clearing the existing stock of circular debt in the power sector. The decision was taken during a meeting of the ECC chaired by Federal Minister for Finance and Revenue Muhammad Aurangzeb, according to a statement issued by the Finance Division. The amount will be prov",
+      "link": "https://www.brecorder.com/news/40455665/ecc-approves-rs129bn-to-clear-power-sector-circular-debt-rs15bn-for-digital-learning",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T16:57:59+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455672/cuba-breaks-off-diplomatic-ties-with-us-foreign-minister",
+      "title": "Cuba breaks off diplomatic ties with US: foreign minister",
+      "summary": "HAVANA: Cuba announced Monday that it was breaking off diplomatic ties with Washington after US airstrikes on a naval shipyard in Havana that drew widespread condemnation. The nighttime attack follows a months-long US pressure campaign aimed at toppling Cuba’s communist leadership. “On behalf of the government of the Republic of Cuba, I declare diplomatic relations with the United States of America to be severed,” Fo",
+      "link": "https://www.brecorder.com/news/40455672/cuba-breaks-off-diplomatic-ties-with-us-foreign-minister",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T16:46:35+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455671/trump-says-cuba-had-unbelievably-sophisticated-weapons",
+      "title": "Trump says Cuba had 'unbelievably sophisticated' weapons",
+      "summary": "PALM BEACH: US President Donald Trump charged Monday that Cuba has been secretly developing a weapons program, vowing hours after Washington’s military strike on the island to investigate where it got ahold of key systems. “Cuba has been covertly building, developing, and testing a weapons program that involved aerial drones, menacing missiles, and unmanned underwater attack systems, including systems that were unbel",
+      "link": "https://www.brecorder.com/news/40455671/trump-says-cuba-had-unbelievably-sophisticated-weapons",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T16:40:22+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455670/russian-strike-in-ukraine-kills-4-trapped-in-cars-set-ablaze",
+      "title": "Russian strike in Ukraine kills 4 trapped in cars set ablaze",
+      "summary": "KYIV: A Russian strike on a town in Ukraine’s eastern Kharkiv region killed four people on Monday after the explosion set their cars on fire, the local prosecutor’s office said. Russia has resumed its strikes across the war-torn country after a 48-hour Christmas truce ended on Friday and ahead of two other US-brokered ceasefire periods Moscow and Kyiv have agreed to within the next fortnight. On Monday morning, Mosco",
+      "link": "https://www.brecorder.com/news/40455670/russian-strike-in-ukraine-kills-4-trapped-in-cars-set-ablaze",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T16:38:07+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455669/gold-dollars-and-pakistans-external-resilience",
+      "title": "Gold, dollars, and Pakistan's external resilience",
+      "summary": "As 2026 draws to a close, the behaviour of gold presents an interesting economic contradiction. Despite an unresolved conflict in the Middle East, elevated energy prices and persistent inflationary pressures, the precious metal remains approximately 35% below its January peak of nearly $5,600 an ounce. Gold was trading around $3,650 on Dec 24, while Brent crude remained above $90 a barrel. Even the recent recovery in",
+      "link": "https://www.brecorder.com/news/40455669/gold-dollars-and-pakistans-external-resilience",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T16:13:36+00:00",
+      "category": "Inflation & Prices",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455668/mexicos-sheinbaum-demands-unconditional-respect-for-cubas-sovereignty-after-us-strikes",
+      "title": "Mexico's Sheinbaum demands 'unconditional respect for Cuba's sovereignty' after US strikes",
+      "summary": "MEXICO CITY: Mexican leftist President Claudia Sheinbaum on Monday slammed US strikes against Cuba, demanding an end to further attacks. Mexico is an ally of Cuba, sending it humanitarian aid and until 2025 supplying oil to help ease the island’s energy crisis. “We demand unconditional respect for Cuba’s sovereignty and territorial integrity, as well as an end to any action that threatens peace,” Sheinbaum said in a ",
+      "link": "https://www.brecorder.com/news/40455668/mexicos-sheinbaum-demands-unconditional-respect-for-cubas-sovereignty-after-us-strikes",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T15:16:48+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054373/counter-terrorism-assurances-must-translate-into-concrete-steps-fo-says-on-afghan-ministers-remarks",
+      "title": "Counter-terrorism assurances must translate into concrete steps, FO says on Afghan minister's remarks",
+      "summary": "Responding to remarks by the Afghan Taliban’s acting foreign minister, the Foreign Office (FO) stressed on Monday that Kabul’s assurances of counter-terrorism efforts must translate into concrete action. The two countries have been locked in a cycle of cross-border attacks since late last year, with trade and travel also disrupted. A truce was negotiated in Qatar’s capital Doha in October 2025, but soon collapsed. In",
+      "link": "https://www.dawn.com/news/2054373/counter-terrorism-assurances-must-translate-into-concrete-steps-fo-says-on-afghan-ministers-remarks",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T15:15:26+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455667/us-stocks-lower-after-trump-announces-cuba-strikes",
+      "title": "US stocks lower after Trump announces Cuba strikes",
+      "summary": "NEW YORK: Wall Street stocks opened lower Monday after President Donald Trump announced military strikes on Cuba and criticized a congressional bill tightening chip exports to China. Trump described a “precision strike” on Cuba’s “offensive drone and missile program” in a move widely criticized by US allies. Trump also said he would not sign the semiconductor legislation, citing the risk to US-China ties. But Trump s",
+      "link": "https://www.brecorder.com/news/40455667/us-stocks-lower-after-trump-announces-cuba-strikes",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T15:09:44+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455666/turkiye-stands-against-us-attacks-on-cuba-ruling-party-spokesman-says",
+      "title": "Turkiye stands against US attacks on Cuba, ruling party spokesman says",
+      "summary": "ANKARA: Turkiye stands against US attacks on Cuba and no country should be attacked by another with the aim of regime change, a spokesman for President Tayyip Erdogan’s ruling AK Party said on Monday. US warplanes bombed military facilities in Cuba’s capital Havana in the early hours of Monday to destroy drones and other weapons, President Donald Trump said, after long threatening to bring down the nearby island’s co",
+      "link": "https://www.brecorder.com/news/40455666/turkiye-stands-against-us-attacks-on-cuba-ruling-party-spokesman-says",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T15:06:51+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054370/ecc-approves-rs129bn-grant-to-clear-power-sector-circular-debt-rs15bn-to-promote-digital-learning",
+      "title": "ECC approves Rs129bn grant to clear power sector circular debt, Rs1.5bn to promote digital learning",
+      "summary": "ISLAMABAD: The Economic Coordination Committee (ECC) of the Cabinet on Monday approved Rs129 billion for the clearance of circular debt in the power sector and Rs1.5bn for promoting digital learning among students across the country. The meeting, presided over by Finance Minister Muhammad Aurangzeb, approved a technical supplementary grant (TSG) of Rs129bn on a summary of the Power Division out of the existing budget",
+      "link": "https://www.dawn.com/news/2054370/ecc-approves-rs129bn-grant-to-clear-power-sector-circular-debt-rs15bn-to-promote-digital-learning",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-28T14:24:44+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455664/south-africa-pick-full-strength-squad-for-england-odis",
+      "title": "South Africa pick full-strength squad for England ODIs",
+      "summary": "PRETORIA: South Africa have selected a full-strength squad for next month’s three-match one-day series against England as they continue preparations for the 2027 World Cup. Temba Bavuma returns as captain after missing the final ODI against Australia in September and all three matches against Bangladesh earlier this month. South Africa, the co-hosts of next year’s World Cup with Namibia and Zimbabwe, included experie",
+      "link": "https://www.brecorder.com/news/40455664/south-africa-pick-full-strength-squad-for-england-odis",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T14:17:38+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455663/standard-chartered-hit-by-second-online-banking-outage-this-month-across-asia-africa",
+      "title": "Standard Chartered hit by second online banking outage this month across Asia, Africa",
+      "summary": "Standard Chartered, said on Monday it was experiencing technical difficulties that were affecting access to online and mobile banking services across markets including Singapore, Hong Kong, Malaysia and Kenya. The London-based lender in a statement said that its investigations so far had found that the issue was not cybersecurity-related. Standard Chartered said on its Singapore and Malaysia Facebook pages that it wa",
+      "link": "https://www.brecorder.com/news/40455663/standard-chartered-hit-by-second-online-banking-outage-this-month-across-asia-africa",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T14:12:58+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455662/gulf-stocks-mixed-as-investors-weigh-us-iran-breakthrough-prospects",
+      "title": "Gulf stocks mixed as investors weigh US-Iran breakthrough prospects",
+      "summary": "Gulf stocks closed mixed on Monday as investors weighed the possibility of a US-Iran diplomatic breakthrough against escalating maritime security concerns and persistent friction between Saudi Arabia and the Houthis. Dubai’s main share index advanced 1.2%, with sharia-compliant lender Dubai Islamic Bank (DIB) jumping 5.8% and top lender Emirates NBD (ENBD) rising 2.2%. ENBD is set to acquire the Investment Corporatio",
+      "link": "https://www.brecorder.com/news/40455662/gulf-stocks-mixed-as-investors-weigh-us-iran-breakthrough-prospects",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T14:09:28+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455661/bilawal-demands-50-share-in-petroleum-levy-revenue-for-provinces",
+      "title": "Bilawal demands 50% share in petroleum levy revenue for provinces",
+      "summary": "Pakistan Peoples Party (PPP) Chairman Bilawal Bhutto Zardari on Monday demanded that the federal government transfer 50% of the revenue collected through the petroleum levy to provinces, criticising the Centre for introducing additional levies while withholding provincial funds. Addressing the groundbreaking ceremony of a new Sindh Institute of Urology and Transplantation (SIUT) facility in Larkana, Bilawal said the ",
+      "link": "https://www.brecorder.com/news/40455661/bilawal-demands-50-share-in-petroleum-levy-revenue-for-provinces",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T14:04:25+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455649/intra-day-update-rupee-records-gain-against-us-dollar",
+      "title": "Rupee records gain against US dollar",
+      "summary": "PKR vs USD Exchange Rate Chart @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'); #pkr-chart-embed { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; max-width: 1000px; width: 100%; margin: 24px auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 10px ",
+      "link": "https://www.brecorder.com/news/40455649/intra-day-update-rupee-records-gain-against-us-dollar",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T13:45:13+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455660/the-united-states-history-of-intervening-in-latin-america",
+      "title": "The United States' history of intervening in Latin America",
+      "summary": "PARIS: The United States, whose President Donald Trump on Monday announced an attack on Cuba, has a long history of military interventions in Latin America. The government of the communist island, which lies close to the US coast, has been in Washington’s crosshairs for more than 60 years. The US has given active support to the opposition, attempted to assassinate revolutionary leader Fidel Castro on multiple occasio",
+      "link": "https://www.brecorder.com/news/40455660/the-united-states-history-of-intervening-in-latin-america",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T13:30:31+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455659/sri-lankan-shares-fall-as-it-industrials-drag",
+      "title": "Sri Lankan shares fall as IT, industrials drag",
+      "summary": "Sri Lankan shares closed lower on Monday, dragged by IT and industrials stocks. The CSE All-Share index settled down 0.54% at 20,678.81. John Keells Holdings PLC and Melstacorp PLC were the biggest drag, down 2.11% and 1.17%, respectively. Trading volume on the CSE All-Share index rose to 53.7 million shares from 50.7 million in the previous session. The equity market’s turnover rose to 1.98 billion Sri Lankan rupees",
+      "link": "https://www.brecorder.com/news/40455659/sri-lankan-shares-fall-as-it-industrials-drag",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T13:23:23+00:00",
+      "category": "Financial Markets",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455658/as-ai-raises-cyber-risks-for-financial-firms-what-does-it-mean-for-consumers",
+      "title": "As AI raises cyber risks for financial firms, what does it mean for consumers?",
+      "summary": "As AI makes it easier for hackers to identify vulnerabilities and carry out attacks, financial firms are facing mounting pressure to protect their customers in what industry insiders describe as a near-continuous battle. For US consumers, the stakes include sensitive personal data, access to digital financial services and, potentially, their money, although multiple layers of safeguards protect their funds. Why is th",
+      "link": "https://www.brecorder.com/news/40455658/as-ai-raises-cyber-risks-for-financial-firms-what-does-it-mean-for-consumers",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T13:19:57+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455657/world-condemns-trumps-strikes-on-cuba",
+      "title": "World condemns Trump's strikes on Cuba",
+      "summary": "PARIS: The international community on Monday criticised the United States for having struck Cuba in an attack on the Communist island announced by President Donald Trump. Russia: ‘Blatant’, ‘unprovoked’ “This is blatant aggression, entirely unprovoked,” Kremlin foreign policy aide Yuri Ushakov told state media, adding that the attack could “to some extent” affect US-Russia relations. In a separate statement, the Russ",
+      "link": "https://www.brecorder.com/news/40455657/world-condemns-trumps-strikes-on-cuba",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T12:58:34+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455656/six-killed-11-injured-as-passenger-van-plunges-into-ravine-in-lower-chitral",
+      "title": "Six killed, 11 injured as passenger van plunges into ravine in Lower Chitral",
+      "summary": "At least six people were killed and 11 others injured after a passenger van plunged into a deep ravine near Burns in Lower Chitral on Monday, Rescue 1122 said. The vehicle was travelling from Booni in Upper Chitral to Lower Chitral when it met with the accident. Rescue 1122 teams reached the site shortly after receiving information and launched a rescue operation. The injured passengers were shifted by ambulance to t",
+      "link": "https://www.brecorder.com/news/40455656/six-killed-11-injured-as-passenger-van-plunges-into-ravine-in-lower-chitral",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T12:37:17+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455655/finlands-stubb-says-briefed-zelensky-on-downed-russian-cruise-missile",
+      "title": "Finland's Stubb says briefed Zelensky on downed Russian cruise missile",
+      "summary": "HELSINKI: Finnish President Alexander Stubb said Monday that he had briefed Ukrainian President Volodymyr Zelensky about the Russian cruise missile downed over Finland last week. Authorities on Sunday confirmed that an object shot down by the Finnish Air Force over central Finland on December 23 was a Russian cruise missile. The incident triggered diplomatic outrage, with NATO, the EU and European allies condemning M",
+      "link": "https://www.brecorder.com/news/40455655/finlands-stubb-says-briefed-zelensky-on-downed-russian-cruise-missile",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T12:08:17+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455654/chinas-november-net-gold-imports-via-hong-kong-fall-178-mm",
+      "title": "China's November net gold imports via Hong Kong fall 17.8% m/m",
+      "summary": "China’s net gold imports via Hong Kong in November fell 17.8% from October, Hong Kong Census and Statistics Department data showed on Monday. The world’s top gold consumer imported a net 62.66 metric tons in November, compared with 76.194 tons in October, the data showed. China’s total gold imports via Hong Kong were 73.97 tons in November, down 22.7% from October’s 95.646 tons. November’s drop in gold imports via Ho",
+      "link": "https://www.brecorder.com/news/40455654/chinas-november-net-gold-imports-via-hong-kong-fall-178-mm",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T12:08:07+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455653/russia-denounces-us-strike-on-cuba-as-unprovoked-act-of-aggression",
+      "title": "Russia denounces US strike on Cuba as 'unprovoked act of aggression'",
+      "summary": "MOSCOW: The Kremlin denounced the US strike on Moscow’s traditional ally Cuba on Monday. “It’s an act of unprovoked aggression,” Kremlin foreign policy aide Yuri Ushakov told reporters. “We condemn it and we condemn it in the most definitive manner.” President Donald Trump said US forces had struck military facilities in Havana. Russia has furnished Cuba with oil, wheat and military assistance over the years, while C",
+      "link": "https://www.brecorder.com/news/40455653/russia-denounces-us-strike-on-cuba-as-unprovoked-act-of-aggression",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T12:04:02+00:00",
+      "category": "Agriculture & Food",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455652/us-eu-ban-flights-over-cuba",
+      "title": "US, EU ban flights over Cuba",
+      "summary": "WASHINGTON: The United States and Europe on Monday banned their airlines from flying over Cuba after President Donald Trump ordered airstrikes against the island. The US Federal Aviation Administration cited “ongoing military activity” in a ban in effect until 1900 GMT, which would be 3:00 pm in Havana. The EU’s EASA aviation agency said its ban would remain in effect until January 4 “unless reviewed earlier” due to ",
+      "link": "https://www.brecorder.com/news/40455652/us-eu-ban-flights-over-cuba",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T12:02:45+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455651/iran-condemns-us-military-aggression-against-cuba",
+      "title": "Iran condemns US 'military aggression' against Cuba",
+      "summary": "TEHRAN: Iran’s foreign ministry on Monday condemned what it described as US “military aggression” against Cuba, after President Donald Trump said Washington had carried out a strike in Havana. “I have just learnt that the United States has carried out a military act of aggression against Cuba,” ministry spokesman Esmaeil Baqaei said during his weekly press conference. “We condemn this crime, this military aggression,",
+      "link": "https://www.brecorder.com/news/40455651/iran-condemns-us-military-aggression-against-cuba",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T12:00:35+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455650/china-strongly-condemns-us-strike-on-cuba-urges-immediate-stop-to-military-operations",
+      "title": "China 'strongly condemns' US strike on Cuba, urges immediate stop to military operations",
+      "summary": "BEIJING: China said on Monday it “strongly condemns” US strikes on targets in Cuba and urged the US to cease its military operations immediately. “The US has once again used force against a sovereign country,” the Chinese foreign ministry said in a statement. Beijing said this violated international law, infringed on Cuba’s sovereignty and “threatens peace and security in Latin America and the Caribbean, as well as g",
+      "link": "https://www.brecorder.com/news/40455650/china-strongly-condemns-us-strike-on-cuba-urges-immediate-stop-to-military-operations",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T11:55:45+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647851/petrol-diesel-prices-to-remain-unchanged-for-december-29",
+      "title": "Petrol, diesel prices to remain unchanged for December 29",
+      "summary": "Petrol stays at Rs305 per litre, while high-speed diesel is priced at Rs314 per litre",
+      "link": "https://tribune.com.pk/story/2647851/petrol-diesel-prices-to-remain-unchanged-for-december-29",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-28T11:55:17+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455648/icma-pakistan-and-meezan-bank-sign-mou-and-launch-center-for-islamic-finance-fintech-amp-entrepreneurship",
+      "title": "ICMA Pakistan and Meezan Bank sign MoU and launch Center for Islamic Finance, FinTech & Entrepreneurship",
+      "summary": "Mr. Muhammad Yasin, FCMA, President, ICMA Pakistan, and Mr. Irfan Siddiqui, Founder and former President & CEO, Meezan Bank Limited, signed a Memorandum of Understanding (MoU) on behalf of their respective institutions for the establishment of the Center for Islamic Finance, FinTech & Entrepreneurship. The signing and launch ceremony was held at ICMA Pakistan’s Head Office, Karachi, with Mr. Saleem Ullah, Deputy Gove",
+      "link": "https://www.brecorder.com/news/40455648/icma-pakistan-and-meezan-bank-sign-mou-and-launch-center-for-islamic-finance-fintech-amp-entrepreneurship",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T11:19:26+00:00",
+      "category": "Technology & Startups",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455647/kpt-approves-digital-traffic-system-500-truck-holding-area",
+      "title": "KPT approves digital traffic system, 500-truck holding area",
+      "summary": "The Karachi Port Trust (KPT) has approved a series of measures to ease persistent traffic congestion around Karachi Port, including a digital pre-entry traffic management system, round-the-clock customs examination and a dedicated holding area for 400 to 500 trucks, following an urgent intervention by the SITE Association of Industry (SAI). The decisions were taken at a high-level meeting chaired by KPT Chairman Rear",
+      "link": "https://www.brecorder.com/news/40455647/kpt-approves-digital-traffic-system-500-truck-holding-area",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T11:14:55+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455646/at-least-three-terrorists-killed-in-hangu-operation-state-media",
+      "title": "At least three terrorists killed in Hangu operation: state media",
+      "summary": "At least three terrorists have been killed and several others injured during an intelligence-based operation by security forces in Ghalochina village of Hangu district, Khyber Pakhtunkhwa, state media Radio Pakistan reported on Monday citing security sources. According to the security sources, during the relentless counter-terrorism campaign under the vision “Azm-e-Istehkam,” terrorists belonging to Fitna al-Khwarij ",
+      "link": "https://www.brecorder.com/news/40455646/at-least-three-terrorists-killed-in-hangu-operation-state-media",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-28T11:09:10+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054357/3-terrorists-killed-in-intelligence-based-operation-in-kps-hangu-state-media",
+      "title": "3 terrorists killed in intelligence-based operation in KP's Hangu: state media",
+      "summary": "Security forces have killed three terrorists and injured several others in an intelligence-based operation (IBO) in Khyber Pakhtunkhwa’s Hangu district, state-run Radio Pakistan reported on Monday. The IBO was carried out in Hangu’s Ghalochina village, the outlet reported citing security sources. The terrorists were involved in attacks against security forces and civilians, and were effectively targeted during the se",
+      "link": "https://www.dawn.com/news/2054357/3-terrorists-killed-in-intelligence-based-operation-in-kps-hangu-state-media",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T10:42:40+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054352/pm-expresses-commitment-to-resolving-business-communitys-woes-in-meeting-with-fpcci-chief",
+      "title": "PM expresses commitment to resolving business community's woes in meeting with FPCCI chief",
+      "summary": "In a meeting with the newly elected president of the Federation of Pakistan Chambers of Commerce and Industry (FPCCI), Prime Minister Shehbaz Sharif on Monday expressed his commitment to resolving the problems of the business community and stabilising the country’s economy. In a statement, the Prime Minister’s Office said that S.M. Tanveer, the new FPCCI chief, called on the premier. The premier congratulated Tanveer",
+      "link": "https://www.dawn.com/news/2054352/pm-expresses-commitment-to-resolving-business-communitys-woes-in-meeting-with-fpcci-chief",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T08:36:28+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054347/pm-shehbaz-assures-ajk-of-centres-support-amid-heavy-snowfall-landslides",
+      "title": "PM Shehbaz assures AJK of Centre's support amid heavy snowfall, landslides",
+      "summary": "ISLAMABAD: Prime Minister Shehbaz Sharif on Monday assured the Azad Jammu and Kashmir (AJK) government of the federal government’s assistance amid recent heavy snowfall in the region. Officials said on Sunday that at least three people were killed and six others were injured in accidents triggered by heavy snowfall and landslides in AJK’s mountainous areas, while one person went missing after a bridge collapsed into ",
+      "link": "https://www.dawn.com/news/2054347/pm-shehbaz-assures-ajk-of-centres-support-amid-heavy-snowfall-landslides",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T07:52:03+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054336/performance-report-punjab-assembly-passes-62-bills-in-2026-amid-members-absenteeism",
+      "title": "Performance report: Punjab assembly passes 62 bills in 2026 amid members’ absenteeism",
+      "summary": "Punjab Assembly building. —Facebook/File",
+      "link": "https://www.dawn.com/news/2054336/performance-report-punjab-assembly-passes-62-bills-in-2026-amid-members-absenteeism",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T05:18:22+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054240/govt-expected-to-notify-newly-formed-cotton-board-in-first-week-of-jan",
+      "title": "Govt expected to notify newly formed cotton board in first week of Jan",
+      "summary": "LAHORE: In a bid to revive the country’s flagging cotton sector, the federal government is expected to formally notify the newly-formed Pakistan Cotton Board (PCB) under the leadership of the All Pakistan Textile Mills Association (Aptma) in the first week of January, sources say. Initially, the board will comprise 22 nominated members – 12 from the private sector, six from the public sector, two representing farmers",
+      "link": "https://www.dawn.com/news/2054240/govt-expected-to-notify-newly-formed-cotton-board-in-first-week-of-jan",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T05:12:40+00:00",
+      "category": "Agriculture & Food",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054213/growers-face-losses-as-dera-sugar-mills-remain-closed",
+      "title": "Growers face losses as Dera sugar mills remain closed",
+      "summary": "DERA ISMAIL KHAN: Farmers here on Sunday said that the closure of four sugar mills here was causing financial losses to them and urged the authorities to reopen the mills to resume sugarcane procurement and crushing. Talking to Dawn , Malik Iqbal Khar, a representative of the sugarcane growers, said the official sugarcane price in Punjab was fixed at Rs400 per 40kg, while sugar mills in Dera purchased the crop at Rs3",
+      "link": "https://www.dawn.com/news/2054213/growers-face-losses-as-dera-sugar-mills-remain-closed",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T05:10:16+00:00",
+      "category": "Agriculture & Food",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054233/chishtians-water-supply-temporarily-restored-after-protests",
+      "title": "Chishtian’s water supply temporarily restored after protests",
+      "summary": "BAHAWALNAGAR: After a four-day water supply outage, intense public pressure forced the Chishtian Municipal Committee (MC) to restore the city’s water supply by paying outstanding dues of Multan Electric Power Company (Mepco), however, this relief may be temporary as future disconnections are likely if further payments are not made next month, Dawn has learnt. Scores of residents reported that the MC had failed to pay",
+      "link": "https://www.dawn.com/news/2054233/chishtians-water-supply-temporarily-restored-after-protests",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T05:10:07+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054218/khyber-admin-deports-21-undocumented-afghans",
+      "title": "Khyber admin deports 21 undocumented Afghans",
+      "summary": "KHYBER: Police in Jamrud have arrested and deported over 20 undocumented Afghan nationals during the last 24 hours. Officials said that a crackdown had been launched on the Afghan nationals who had been illegally residing in different parts of Jamrud. They said that all 21 undocumented Afghans were sent to Torkham under police escort and were deported to Afghanistan after completion of the necessary legal procedure. ",
+      "link": "https://www.dawn.com/news/2054218/khyber-admin-deports-21-undocumented-afghans",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T05:04:25+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054224/sindh-has-stronger-lg-system-than-other-provinces-says-sharjeel",
+      "title": "Sindh has ‘stronger’ LG system than other provinces, says Sharjeel",
+      "summary": "SUKKUR: Sindh Senior Minister Sharjeel Inam Memon has said compared to the other three provinces, Sindh has a stronger local government system. “If a strong local government system exists anywhere in Pakistan today, it is in Sindh,” he said while talking to the media at Sukkur airport on Sunday. Responding to a question about the 28th Constitutional Amendment, he said that he had no information in this regard. Speaki",
+      "link": "https://www.dawn.com/news/2054224/sindh-has-stronger-lg-system-than-other-provinces-says-sharjeel",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T04:59:48+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054285/govt-eyes-vaccine-self-reliance-amid-supply-concerns",
+      "title": "Govt eyes vaccine self-reliance amid supply concerns",
+      "summary": "• Cabinet committee on local vaccine production to meet this week • Annual vaccine imports projected to surge from $340m to $1.2bn by 2030 • Pharma industry seeks binding 10-year procurement contracts ISLAMABAD: Pakistan is stepping up efforts to become self-reliant in vaccine production amid rising import costs and concerns over supply disruptions, with the Cabinet Committee on Indigenous Vaccine Manufacturing, head",
+      "link": "https://www.dawn.com/news/2054285/govt-eyes-vaccine-self-reliance-amid-supply-concerns",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T04:10:39+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647816/psx-turns-volatile-sheds-118-points",
+      "title": "PSX sheds 487 points amid subdued trading",
+      "summary": "KSE-100 settles at 166,739 points after early gains fade as lack of fresh triggers keeps investors cautious",
+      "link": "https://tribune.com.pk/story/2647816/psx-turns-volatile-sheds-118-points",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-28T03:58:27+00:00",
+      "category": "Financial Markets",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054284/the-imf-love-affair-till-debt-do-us-part",
+      "title": "The IMF love affair — till debt do us part",
+      "summary": "The Pakistan-IMF relationship remains a vexatious issue in our national economic dialogue. Both parties have come together 24 times since 1965. Till debt do us part. Our economists have said enough about the technical aspects—fiscal and trade deficits, interest and exchange rates, GDP growth, tax reforms etc. Let us take a citizens’ view, a non-technical view. But let us also take a hard-headed view. Firstly, let us ",
+      "link": "https://www.dawn.com/news/2054284/the-imf-love-affair-till-debt-do-us-part",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-28T03:42:52+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054272/daytime-power-issue-solved-what-about-the-nights",
+      "title": "Daytime power issue solved, what about the nights?",
+      "summary": "That a conflict elsewhere can decide whether the country keeps its gas on is the lesson Pakistan’s energy planners learnt in 2026, something they should have learnt in 2022. Pakistan wasn’t alone in this. When the Iran war choked off the Strait of Hormuz earlier this year, energy importers across Asia felt the shock. Before the war, roughly a quarter of global seaborne oil and a fifth of LNG shipments passed through ",
+      "link": "https://www.dawn.com/news/2054272/daytime-power-issue-solved-what-about-the-nights",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-28T03:32:01+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054086/us-squeeze-on-iran-puts-pakistan-in-a-bind",
+      "title": "US squeeze on Iran puts Pakistan in a bind",
+      "summary": "After failing in his war bid to annihilate Iran and its regime, US President Donald Trump has now taken a detour, striving to strangle Iran economically and financially. On August 24, the US Treasury Secretary Scott Bessent announced the launch of ‘Operation Economic Outcast’ against Iran, extending sanctions to shipping, gold, aviation, digital and other assets linked to Iranian trade. On December 18, the United Sta",
+      "link": "https://www.dawn.com/news/2054086/us-squeeze-on-iran-puts-pakistan-in-a-bind",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-28T03:18:25+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054290/traders-urge-govt-to-refine-renegotiate-several-free-trade-agreements",
+      "title": "Traders urge govt to refine, renegotiate several free-trade agreements",
+      "summary": "LAHORE: The Federation of Pakistan Chambers of Commerce and Industry (FPCCI) has urged the government to review and renegotiate various free-trade agreements (FTAs), saying several of them were not negotiated properly and needed to be improved in the national interest. Speaking to the media at the FPCCI regional office here on Sunday, the newly elected president of the FPCCI, S.M. Tanveer, called for a long-term indu",
+      "link": "https://www.dawn.com/news/2054290/traders-urge-govt-to-refine-renegotiate-several-free-trade-agreements",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-28T03:17:20+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054299/kabul-hasnt-pulled-out-of-pakistan-peace-talks-says-muttaqi",
+      "title": "Kabul hasn’t pulled out of Pakistan peace talks, says Muttaqi",
+      "summary": "KARACHI: Afgha­ni­stan has not withdrawn from negotiations to end hostilities with Pakistan, but Islamabad’s demands are unacceptable and uni­mplementable, Taliban For­­eign Minister Amir Khan Muttaqi has told Al Jazeera. The two neighbours have been locked in a cycle of cross-border attacks since late last year, with the fighting killing dozens of people on both sides and disrupting trade and travel. A truce was neg",
+      "link": "https://www.dawn.com/news/2054299/kabul-hasnt-pulled-out-of-pakistan-peace-talks-says-muttaqi",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T02:36:32+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054316/sbp-chief-says-pakistans-economy-now-better-placed-to-sustain-growth",
+      "title": "SBP chief says Pakistan's economy now better placed to sustain growth",
+      "summary": "In this file photo, State Bank of Pakistan Governor Jameel Ahmed speaks at the Reuters NEXT Asia Conference on July 9. — Photo courtesy SBP/Facebook/File",
+      "link": "https://www.dawn.com/news/2054316/sbp-chief-says-pakistans-economy-now-better-placed-to-sustain-growth",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-28T02:25:16+00:00",
+      "category": "Banking & Finance",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647806/brent-futures-edge-lower-as-hopes-of-us-iran-talks-offset-tanker-attacks",
+      "title": "Brent futures edge lower as hopes of US-Iran talks offset tanker attacks",
+      "summary": "Brent futures down 13 cents, or 0.14% at $90.67 a barrel at 10:10am PKT; US WTI up 12 cents, or 0.15%, at $81.04",
+      "link": "https://tribune.com.pk/story/2647806/brent-futures-edge-lower-as-hopes-of-us-iran-talks-offset-tanker-attacks",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-28T02:13:19+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
     {
       "id": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
       "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
@@ -59,7 +624,278 @@
       "link": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-27T23:50:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Monetary Policy",
+      "region": "Global"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054245/punjab-police-claim-70pc-reduction-in-heinous-crimes-compared-to-2024",
+      "title": "Punjab Police claim 70pc reduction in heinous crimes compared to 2024",
+      "summary": "LAHORE: The Punjab Police, in its annual report, have claimed that heinous crimes have reduced up to 70pc across the province this year compared to 2024. A Punjab Police spokesperson said that robbery and dacoity incidents had declined by 75pc, vehicle snatching by 74pc, murders during robbery incidents by 65pc, vehicle theft by 61pc, while overall murder cases had decreased by 30pc. Compared to 2024, he claimed that",
+      "link": "https://www.dawn.com/news/2054245/punjab-police-claim-70pc-reduction-in-heinous-crimes-compared-to-2024",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-27T23:43:05+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054251/development-work-enters-final-stages-in-c-14-cda",
+      "title": "Development work enters final stages in C-14: CDA",
+      "summary": "ISLAMABAD: The Capital Development Authority (CDA) on Sunday said sector development work had entered final stages in C-14. After the auction of over 230 plots against Rs60 million per kanal almost two years ago, the civic agency has been focusing on the development work of the sector. However, work on the adjoining sectors such as C-13, C-15 and C-16 remains stuck. In C-13, the CDA never started development work whi",
+      "link": "https://www.dawn.com/news/2054251/development-work-enters-final-stages-in-c-14-cda",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-27T23:42:51+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054255/cda-continues-anti-encroachment-drive-clears-13-plots-in-f-7-sector",
+      "title": "CDA continues anti-encroachment drive, clears 13 plots in F-7 sector",
+      "summary": "ISLAMABAD: The Capital Development Authority (CDA) on Sunday continued its anti-encroachment operation in posh sectors, retrieving land from various areas of F-7 sector. “A total of 13 newly created plots were cleared in F-7 sector,” an official of the Enforcement Directorate said. The CDA recently razed extra rooms built outside government houses on a large scale in G-7 sector before moving towards posh sectors F-6,",
+      "link": "https://www.dawn.com/news/2054255/cda-continues-anti-encroachment-drive-clears-13-plots-in-f-7-sector",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-27T23:42:51+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054295/regulatory-framework-after-discos-privatisation-proposed",
+      "title": "Regu­latory fram­ework after Discos privatisation proposed",
+      "summary": "ISLAMABAD: Ahead of the priva­tisation of three power distribution compa­nies (Discos) before the end of fiscal year 2026-27, the Privatisation Com­mi­ssion on Sunday unv­eiled details of a proposed post-priv­atisation regu­latory fram­ework aimed at tran­s­fo­rming the coun­try’s ail­ing power distri­bution sector. The proposed reforms are designed to reduce distribution losses and the fina­ncial burden on the natio",
+      "link": "https://www.dawn.com/news/2054295/regulatory-framework-after-discos-privatisation-proposed",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T23:42:09+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054165/commission-proposes-post-privatisation-reforms-to-alleviate-power-distribution-issues",
+      "title": "Commission proposes post-privatisation reforms to alleviate power distribution issues",
+      "summary": "ISLAMABAD: Ahead of the privatisation of three power distribution companies (Discos) before the end of fiscal year 2026-27, the Privatisation Commission on Sunday unveiled details of the proposed post-privatisation regulatory framework, which aims to transform the country’s ailing power distribution sector. The government is in the process of privatising three companies in Discos Batch-I: the Islamabad Electric Suppl",
+      "link": "https://www.dawn.com/news/2054165/commission-proposes-post-privatisation-reforms-to-alleviate-power-distribution-issues",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T15:59:17+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054141/transparent-lpg-bidding-process-to-begin-next-month-petroleum-minister-says",
+      "title": "'Transparent' LPG bidding process to begin next month, petroleum minister says",
+      "summary": "The bid­­d­ing process for liquefied petro­leum gas (LPG) would begin in January, Petroleum Minister Ali Pervaiz Malik told the media on Sunday. Earlier this month, Prime Minister Shehbaz Sharif directed the petroleum ministry to restart the process for a transparent public auction of the entire quantity of LPG, anno­unce a new date and submit a comprehensive action plan at the earliest. The direction came after he c",
+      "link": "https://www.dawn.com/news/2054141/transparent-lpg-bidding-process-to-begin-next-month-petroleum-minister-says",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T10:07:11+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647645/petroleum-minister-says-govt-to-unveil-transparent-lpg-auction-mechanism-next-month",
+      "title": "Petroleum minister says govt to unveil transparent LPG auction mechanism next month",
+      "summary": "Says auction will allow parties to compete openly, with process conducted transparently, in the presence of the media",
+      "link": "https://tribune.com.pk/story/2647645/petroleum-minister-says-govt-to-unveil-transparent-lpg-auction-mechanism-next-month",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-27T05:18:56+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054106/customs-foils-attempt-to-smuggle-foreign-currency-worth-over-rs40m-at-islamabad-airport",
+      "title": "Customs foils attempt to smuggle foreign currency worth over Rs40m at Islamabad airport",
+      "summary": "In this 2018 file photo, airport staff walk through security at the Islamabad International Airport ahead of its official opening on the outskirts of Islamabad. — AFP/File",
+      "link": "https://www.dawn.com/news/2054106/customs-foils-attempt-to-smuggle-foreign-currency-worth-over-rs40m-at-islamabad-airport",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T03:13:45+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054052/dpm-dar-reviews-wheat-stock-positions",
+      "title": "DPM Dar reviews wheat stock positions",
+      "summary": "ISLAMABAD: Deputy Prime Minister and Forei­gn Minister Ishaq Dar chaired a follow-up meeting of the Steering Committee on Wheat Import for 2026-27 on Saturday. The committee held detailed deliberations on prevailing stock positions and nationwide supply, with particular focus on provincial requirements. To ensure adequate coverage across all provinces, as well as Azad Jammu and Kashmir and Gilgit-Baltistan, the commi",
+      "link": "https://www.dawn.com/news/2054052/dpm-dar-reviews-wheat-stock-positions",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T03:13:11+00:00",
+      "category": "Agriculture & Food",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054101/current-account-and-savings-account-ratio-improves-by-1pc-in-june-2026-from-dec-2025",
+      "title": "Current Account and Savings Account ratio improves by 1pc in June 2026 from Dec 2025",
+      "summary": "An employee counts Pakistani rupee notes at a bank in Peshawar, on August 22, 2023. — Reuters/File",
+      "link": "https://www.dawn.com/news/2054101/current-account-and-savings-account-ratio-improves-by-1pc-in-june-2026-from-dec-2025",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T03:11:36+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054060/asia-urged-to-look-beyond-short-term-fuel-relief",
+      "title": "Asia urged to look beyond short-term fuel relief",
+      "summary": "• Govts advised to phase out emergency fuel support as prices stabilise, redirect funds towards long-term resilience • Greater investment recommended in electric transport, rail, public transit ISLAMABAD: Asia-Pacific governments should strengthen structural resilience by reconsidering emergency fuel support introduced during the 2026 Middle East energy shock once energy prices stabilise, according to a working paper",
+      "link": "https://www.dawn.com/news/2054060/asia-urged-to-look-beyond-short-term-fuel-relief",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T03:07:40+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054105/planning-division-proposes-govt-departments-sign-mous-with-pbs-to-facilitate-digital-data-exchange",
+      "title": "Planning Division proposes govt departments sign MoUs with PBS to facilitate digital data exchange",
+      "summary": "Pakistan Bureau of Statistics building. —pbs.gov.pk",
+      "link": "https://www.dawn.com/news/2054105/planning-division-proposes-govt-departments-sign-mous-with-pbs-to-facilitate-digital-data-exchange",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T03:02:54+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054098/private-sector-borrowing-doubles-in-first-five-months-of-fy27-state-bank",
+      "title": "Private sector borrowing doubles in first five months of FY27: State Bank",
+      "summary": "State Bank of Pakistan. — APP/File",
+      "link": "https://www.dawn.com/news/2054098/private-sector-borrowing-doubles-in-first-five-months-of-fy27-state-bank",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T02:54:02+00:00",
+      "category": "Banking & Finance",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054095/less-than-2pc-of-salaried-taxpayers-foot-over-45pc-of-income-tax-bill-imf-report",
+      "title": "Less than 2pc of salaried taxpayers foot over 45pc of income tax bill: IMF report",
+      "summary": "The seal for the International Monetary Fund (IMF) is seen in Washington DC, US. — AFP/File",
+      "link": "https://www.dawn.com/news/2054095/less-than-2pc-of-salaried-taxpayers-foot-over-45pc-of-income-tax-bill-imf-report",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T02:24:19+00:00",
+      "category": "Taxation & Fiscal Policy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054057/auto-parts-vehicles-imports-surge-in-july-nov",
+      "title": "Auto parts, vehicles imports surge in July-Nov",
+      "summary": "KARACHI: Imports of parts and accessories by assemblers, as well as the arrival of new and used cars, increased by 19 per cent and 44pc year on year (YoY), respectively, during July-November FY27, indicating that purchases of both locally assembled and imported vehicles are likely to continue in the coming months despite uncertainty over the new auto policy for 2026-31. Imports of auto parts rose to $958 million in t",
+      "link": "https://www.dawn.com/news/2054057/auto-parts-vehicles-imports-surge-in-july-nov",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-27T00:44:03+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2053942/costly-electricity-flour-reverse-weekly-inflations-declining-trend",
+      "title": "Costly electricity, flour reverse weekly inflation's declining trend",
+      "summary": "ISLAMABAD: Short-term inflation, measured by the Sensitive Price Index (SPI), accelerated to 9.29 per cent year-on-year in the week ending Dec 24 from 8.78pc in the preceding week , driven primarily by higher prices of wheat flour and electricity, official data showed. The SPI, which is used to gauge inflation on a weekly basis, comprises 51 items, with prices collected from 50 markets in 17 cities. It is calculated ",
+      "link": "https://www.dawn.com/news/2053942/costly-electricity-flour-reverse-weekly-inflations-declining-trend",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-26T16:44:09+00:00",
+      "category": "Inflation & Prices",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2053913/deepest-draft-vessel-in-karachi-ports-history-berths-at-south-asia-pakistan-terminal",
+      "title": "Deepest-draft vessel in Karachi Port's history berths at South Asia Pakistan Terminal",
+      "summary": "ISLAMABAD: The deepest-draft vessel in the history of Karachi Port successfully berthed at the South Asia Pakistan Terminal (SAPT) on Saturday. The MSC Micol — almost 400 metres long and 61.30m wide, with a draft of 15.90m — has the capacity to carry 24,070 twenty-foot equivalent units (TEU) of cargo. In a press release, Maritime Minister Junaid Anwar Chaudhry congratulated the Karachi Port Trust (KPT) over the succe",
+      "link": "https://www.dawn.com/news/2053913/deepest-draft-vessel-in-karachi-ports-history-berths-at-south-asia-pakistan-terminal",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-26T16:02:58+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647538/fbr-set-to-miss-target-by-rs35tr",
+      "title": "FBR set to miss target by Rs3.5tr",
+      "summary": "Collection may fall below 10% of GDP against aspirational Rs18.1tr",
+      "link": "https://tribune.com.pk/story/2647538/fbr-set-to-miss-target-by-rs35tr",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-26T15:28:24+00:00",
+      "category": "Taxation & Fiscal Policy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647545/chinese-diamonds-shake-luxury-industry",
+      "title": "Chinese diamonds shake luxury industry",
+      "summary": "Lab-grown gems are now sold at up to 95% discount to natural stones",
+      "link": "https://tribune.com.pk/story/2647545/chinese-diamonds-shake-luxury-industry",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-26T15:28:24+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647543/custom-fire-trucks-face-4-year-delivery-delays",
+      "title": "Custom fire trucks face 4-year delivery delays",
+      "summary": "US manufacturers struggle to expand output despite $150m investment",
+      "link": "https://tribune.com.pk/story/2647543/custom-fire-trucks-face-4-year-delivery-delays",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-26T15:28:24+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647546/tokyo-residents-sue-data-centre-developer",
+      "title": "Tokyo residents sue data centre developer",
+      "summary": "Seek halt to construction, say it violates right to peaceful living",
+      "link": "https://tribune.com.pk/story/2647546/tokyo-residents-sue-data-centre-developer",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-26T15:28:24+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647544/hsati-seeks-night-passage-for-goods",
+      "title": "HSATI seeks night passage for goods",
+      "summary": "Urges night passage if online verification is down, warns of camera hacking risks",
+      "link": "https://tribune.com.pk/story/2647544/hsati-seeks-night-passage-for-goods",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-26T15:28:24+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2053927/pakistan-sees-decline-in-non-performing-loans-adb-report",
+      "title": "Pakistan sees decline in non-performing loans: ADB report",
+      "summary": "ISLAMABAD: Pakistan’s non-performing loan (NPL) stock declined from 5.36 per cent in 2025 to 4.85pc in 2026, according to the Asian Development Bank (ADB). According to the ADB’s Nonperforming Loans Watch in Asia 2026 , published in early December, Pakistan’s supervisory records illustrate how a bank’s incentives can change when a loan is classified as nonperforming. “The recorded nonperforming loan date may therefor",
+      "link": "https://www.dawn.com/news/2053927/pakistan-sees-decline-in-non-performing-loans-adb-report",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-26T13:18:07+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2053889/over-three-quarters-of-psdp-projects-hit-by-delays-planning-ministry-tells-national-assembly",
+      "title": "Over three-quarters of PSDP projects hit by delays, planning ministry tells National Assembly",
+      "summary": "",
+      "link": "https://www.dawn.com/news/2053889/over-three-quarters-of-psdp-projects-hit-by-delays-planning-ministry-tells-national-assembly",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-26T02:41:10+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2053858/flour-millers-shock-consumers-with-fresh-hikes",
+      "title": "Flour millers shock consumers with fresh hikes",
+      "summary": "KARACHI: Despite wheat imports from October onwards, flour mills continued to shock consumers with fresh price hikes across all varieties. Prices of flour No. 2.5, maida (super fine flour) and fine flour have been raised to Rs172, Rs200 and Rs206, a rise of Rs10-20 per kg. As retailers are already selling No. 2.5 and fine flour at Rs180 and Rs200 per kg, consumers will face another price jump in the coming days in re",
+      "link": "https://www.dawn.com/news/2053858/flour-millers-shock-consumers-with-fresh-hikes",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-26T02:40:09+00:00",
+      "category": "Agriculture & Food",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2053853/psx-extends-losses-for-third-straight-week-amid-regional-tensions",
+      "title": "PSX extends losses for third straight week amid regional tensions",
+      "summary": "KARACHI: The Pakistan Stock Exchange (PSX) remained under pressure for a third consecutive week, as deteriorating regional security conditions, a lack of positive triggers and fresh International Monetary Fund (IMF) benchmarks kept investor sentiment subdued. Under commitments made to the IMF, which paved the way for the release of $1.2 billion under the Extended Fund Facility (EFF) and Resilience and Sustainability ",
+      "link": "https://www.dawn.com/news/2053853/psx-extends-losses-for-third-straight-week-amid-regional-tensions",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-26T02:40:09+00:00",
+      "category": "Financial Markets",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2053855/trade-gap-with-seven-mideast-countries-narrows",
+      "title": "Trade gap with seven Mideast countries narrows",
+      "summary": "ISLAMABAD: Pakistan’s trade deficit with seven Middle Eastern countries narrowed by 20.67pc to $5.08 billion in the first five months of FY27 from $6.405bn in the corresponding period last year, driven largely by a contraction in imports. However, the trade deficit widened by 18.01pc to $1.33bn in November from a year ago, owing to a substantial increase in imports and a marginal decline in export receipts, according",
+      "link": "https://www.dawn.com/news/2053855/trade-gap-with-seven-mideast-countries-narrows",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-26T02:40:09+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
     },
     {
       "id": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
@@ -68,7 +904,8 @@
       "link": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-25T08:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/paym/bond/ryudo.pdf",
@@ -77,7 +914,68 @@
       "link": "http://www.boj.or.jp/en/paym/bond/ryudo.pdf",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-25T07:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
+    },
+    {
+      "id": "https://www.dawn.com/news/2053689/world-bank-affiliated-think-tank-questions-imf-call-to-lower-income-tax-threshold",
+      "title": "World Bank-affiliated think tank questions IMF call to lower income tax threshold",
+      "summary": "International Monetary Fund logo is seen inside the headquarters at the end of the IMF/World Bank annual meetings in Washington, US, on Oct 9, 2016. — Reuters/File",
+      "link": "https://www.dawn.com/news/2053689/world-bank-affiliated-think-tank-questions-imf-call-to-lower-income-tax-threshold",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-25T03:25:15+00:00",
+      "category": "Taxation & Fiscal Policy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2053685/govt-to-hold-bids-for-faisalabad-gujranwala-islamabad-discos-by-may-2027",
+      "title": "Govt to hold bids for Faisalabad, Gujranwala, Islamabad Discos by May 2027",
+      "summary": "In this file photo technicians fix cables on a power transmission tower. — Reuters/File",
+      "link": "https://www.dawn.com/news/2053685/govt-to-hold-bids-for-faisalabad-gujranwala-islamabad-discos-by-may-2027",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-25T03:10:31+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2053670/pm-shehbaz-directs-authorities-to-shield-local-foreign-investors-from-bureaucratic-red-tape",
+      "title": "PM Shehbaz directs authorities to shield local, foreign investors from bureaucratic red tape",
+      "summary": "Prime Minister Shehbaz Sharif chairs a meeting to review regulatory reforms and promote industrial development in Islamabad on Dec 24, 2026. —X/@PakPMO",
+      "link": "https://www.dawn.com/news/2053670/pm-shehbaz-directs-authorities-to-shield-local-foreign-investors-from-bureaucratic-red-tape",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-25T02:27:18+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647297/secp-names-82-firms-over-illegal-deposits",
+      "title": "SECP names 82 firms over illegal deposits",
+      "summary": "194 orders carry over Rs14b in unpaid penalties",
+      "link": "https://tribune.com.pk/story/2647297/secp-names-82-firms-over-illegal-deposits",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-24T15:42:54+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647295/trade-strategy-overhaul-sought",
+      "title": "Trade strategy overhaul sought",
+      "summary": "Industry fears heavy order losses after EU-India deal",
+      "link": "https://tribune.com.pk/story/2647295/trade-strategy-overhaul-sought",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-24T15:42:54+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647294/us-china-trade-truce-lifts-global-stocks",
+      "title": "US-China trade truce lifts global stocks",
+      "summary": "Sticky US inflation fuels rate-hike bets, pushing dollar towards its sharpest annual gain in four years",
+      "link": "https://tribune.com.pk/story/2647294/us-china-trade-truce-lifts-global-stocks",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-24T15:42:53+00:00",
+      "category": "Inflation & Prices",
+      "region": "Pakistan"
     },
     {
       "id": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
@@ -86,7 +984,8 @@
       "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-24T07:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/paym/bond/mbond_list/mbond261224.pdf",
@@ -95,7 +994,8 @@
       "link": "http://www.boj.or.jp/en/paym/bond/mbond_list/mbond261224.pdf",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-24T07:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm",
@@ -104,7 +1004,8 @@
       "link": "http://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-24T03:47:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
@@ -113,7 +1014,28 @@
       "link": "http://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-23T23:50:00+00:00",
-      "category": "Inflation"
+      "category": "Inflation & Prices",
+      "region": "Global"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647137/rs944-million-facelift-for-turbat-airport",
+      "title": "Rs944 million facelift for Turbat airport",
+      "summary": "Increases passenger capacity, enables A320 operations",
+      "link": "https://tribune.com.pk/story/2647137/rs944-million-facelift-for-turbat-airport",
+      "source": "Express Tribune Pakistan",
+      "publishedAt": "2026-12-23T17:09:34+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2647079/lahores-winter-smog-worsens-45-every-decade-december-sees-sharpest-rise-wwf",
+      "title": "Lahore’s winter smog worsens 45% every decade, December sees sharpest rise: WWF",
+      "summary": "The report scrutinises 20 years of satellite data and nearly 30 years of weather records from October 1 to December 8",
+      "link": "https://tribune.com.pk/story/2647079/lahores-winter-smog-worsens-45-every-decade-december-sees-sharpest-rise-wwf",
+      "source": "Express Tribune Pakistan",
+      "publishedAt": "2026-12-23T10:17:47+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
     },
     {
       "id": "http://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
@@ -122,7 +1044,8 @@
       "link": "http://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-22T23:50:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Monetary Policy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/bis/ibs/index.htm",
@@ -131,7 +1054,8 @@
       "link": "http://www.boj.or.jp/en/statistics/bis/ibs/index.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-22T23:50:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx",
@@ -140,7 +1064,8 @@
       "link": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-22T08:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/research/research_data/cpi/index.htm",
@@ -149,7 +1074,8 @@
       "link": "http://www.boj.or.jp/en/research/research_data/cpi/index.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-22T05:00:00+00:00",
-      "category": "Inflation"
+      "category": "Inflation & Prices",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261220.htm",
@@ -158,7 +1084,8 @@
       "link": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261220.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-22T01:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
@@ -167,7 +1094,8 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-21T21:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
@@ -176,7 +1104,8 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-21T11:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Banking & Finance",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
@@ -185,7 +1114,8 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-21T11:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
@@ -194,7 +1124,8 @@
       "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-21T02:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/research/imes/dps/dpse261221a.htm",
@@ -203,7 +1134,8 @@
       "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261221a.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-21T02:00:00+00:00",
-      "category": "Inflation"
+      "category": "Inflation & Prices",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
@@ -212,7 +1144,8 @@
       "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
       "source": "European Central Bank",
       "publishedAt": "2026-12-21T00:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Monetary Policy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
@@ -221,7 +1154,38 @@
       "link": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-20T23:50:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2646276/pakistan-us-seek-to-deepen-energy-cooperation",
+      "title": "Pakistan, US seek to deepen energy cooperation",
+      "summary": "Minister highlights investment potential of Hub Oil City project",
+      "link": "https://tribune.com.pk/story/2646276/pakistan-us-seek-to-deepen-energy-cooperation",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-18T16:17:54+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2646279/minister-calls-for-digital-skills-push",
+      "title": "Minister calls for digital skills push",
+      "summary": "Says 60% of population is young and AI and IT are transforming global economy",
+      "link": "https://tribune.com.pk/story/2646279/minister-calls-for-digital-skills-push",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-18T16:17:54+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2646281/sepra-seeks-feedback-on-captive-power-rules",
+      "title": "SEPRA seeks feedback on captive power rules",
+      "summary": "Sindh regulator says draft Act amendment, captive registration regulations ready",
+      "link": "https://tribune.com.pk/story/2646281/sepra-seeks-feedback-on-captive-power-rules",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-18T16:17:54+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
     },
     {
       "id": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
@@ -230,7 +1194,8 @@
       "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-18T14:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Monetary Policy",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
@@ -239,7 +1204,8 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-18T09:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
@@ -248,7 +1214,8 @@
       "link": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-18T02:53:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "https://www.bis.org/media-releases/20261218-statement-fabio-panetta-chair-bis-board-confirmation-pablo-hernandez-de-cos-european-central",
@@ -257,7 +1224,8 @@
       "link": "https://www.bis.org/media-releases/20261218-statement-fabio-panetta-chair-bis-board-confirmation-pablo-hernandez-de-cos-european-central",
       "source": "Bank for International Settlements",
       "publishedAt": "2026-12-18T00:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Monetary Policy",
+      "region": "Global"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
@@ -266,7 +1234,38 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-17T20:30:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2646104/green-farm-park-plan-discussed-with-china",
+      "title": "Green farm park plan discussed with China",
+      "summary": "French Ambassador Poirier calls on Aurangzeb and discusses EU GSP Plus",
+      "link": "https://tribune.com.pk/story/2646104/green-farm-park-plan-discussed-with-china",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-17T16:05:46+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2646101/ogdc-announces-gas-discovery-in-attock",
+      "title": "OGDC announces gas discovery in Attock",
+      "summary": ".",
+      "link": "https://tribune.com.pk/story/2646101/ogdc-announces-gas-discovery-in-attock",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-17T16:05:46+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2646106/us-set-to-ban-chinese-cars",
+      "title": "US set to ban Chinese cars",
+      "summary": "Commerce Dept could extend ban indefinitely despite fears it will backfire",
+      "link": "https://tribune.com.pk/story/2646106/us-set-to-ban-chinese-cars",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-17T16:05:46+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
@@ -275,7 +1274,8 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-17T16:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Business & Corporate",
+      "region": "Global"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
@@ -284,7 +1284,8 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-17T16:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Business & Corporate",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
@@ -293,7 +1294,8 @@
       "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-17T14:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Monetary Policy",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
@@ -302,7 +1304,8 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-17T13:15:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Monetary Policy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/research/research_data/reri/index.htm",
@@ -311,7 +1314,8 @@
       "link": "http://www.boj.or.jp/en/research/research_data/reri/index.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-17T07:00:00+00:00",
-      "category": "Trade"
+      "category": "Trade & Exports",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/sj/sj.htm",
@@ -320,7 +1324,8 @@
       "link": "http://www.boj.or.jp/en/statistics/sj/sj.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-16T23:50:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/boj/other/cabs/cabs.xlsx",
@@ -329,7 +1334,18 @@
       "link": "http://www.boj.or.jp/en/statistics/boj/other/cabs/cabs.xlsx",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-16T08:00:00+00:00",
-      "category": "Trade"
+      "category": "Trade & Exports",
+      "region": "Global"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2645756/fio-pledges-swift-complaint-resolution",
+      "title": "FIO pledges swift complaint resolution",
+      "summary": "FIO Secretariat Director-General Dr Mobashir Naeem Siddiqui announced initiative during visit to the SITE Association",
+      "link": "https://tribune.com.pk/story/2645756/fio-pledges-swift-complaint-resolution",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-15T15:35:40+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
     },
     {
       "id": "https://www.bis.org/media-releases/20261215-basel-committee-finds-hong-kong-sar-compliant-basel-iii-credit-and-operational-risk-weighted",
@@ -338,7 +1354,8 @@
       "link": "https://www.bis.org/media-releases/20261215-basel-committee-finds-hong-kong-sar-compliant-basel-iii-credit-and-operational-risk-weighted",
       "source": "Bank for International Settlements",
       "publishedAt": "2026-12-15T00:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Trade & Exports",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/tk/tankan12b.htm",
@@ -347,7 +1364,8 @@
       "link": "http://www.boj.or.jp/en/statistics/tk/tankan12b.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-14T23:50:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
@@ -356,7 +1374,8 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-14T16:40:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
@@ -365,7 +1384,8 @@
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-14T15:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261210.xlsx",
@@ -374,7 +1394,8 @@
       "link": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261210.xlsx",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-14T08:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261210.htm",
@@ -383,7 +1404,8 @@
       "link": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261210.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-14T01:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/tk/tankan12a.htm",
@@ -392,7 +1414,18 @@
       "link": "http://www.boj.or.jp/en/statistics/tk/tankan12a.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-13T23:50:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2645142/oil-falls-6-after-us-vote-netanyahu-ouster",
+      "title": "Oil falls 6% after US vote, Netanyahu ouster",
+      "summary": "Brent crude futures dropped $5.67, or 6.29%, to $84.51 a barrel",
+      "link": "https://tribune.com.pk/story/2645142/oil-falls-6-after-us-vote-netanyahu-ouster",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-11T16:47:06+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
@@ -401,7 +1434,8 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-11T16:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Business & Corporate",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/mopo/diet/d_report/hanki26b.htm",
@@ -410,7 +1444,8 @@
       "link": "http://www.boj.or.jp/en/mopo/diet/d_report/hanki26b.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-11T05:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Trade & Exports",
+      "region": "Global"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
@@ -419,7 +1454,8 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-10T16:45:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/set/bffail/sjgb2611.pdf",
@@ -428,7 +1464,8 @@
       "link": "http://www.boj.or.jp/en/statistics/set/bffail/sjgb2611.pdf",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-10T07:30:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
@@ -437,7 +1474,8 @@
       "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-10T07:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/research/imes/dps/dpse261210b.htm",
@@ -446,7 +1484,8 @@
       "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261210b.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-10T02:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Banking & Finance",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/research/imes/dps/dpse261210a.htm",
@@ -455,7 +1494,8 @@
       "link": "http://www.boj.or.jp/en/research/imes/dps/dpse261210a.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-10T02:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/pi/cgpi_release/cgpi2611.pdf",
@@ -464,7 +1504,8 @@
       "link": "http://www.boj.or.jp/en/statistics/pi/cgpi_release/cgpi2611.pdf",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-09T23:50:00+00:00",
-      "category": "Global Economy"
+      "category": "Inflation & Prices",
+      "region": "Global"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
@@ -473,7 +1514,8 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-09T19:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Monetary Policy",
+      "region": "Global"
     },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
@@ -482,7 +1524,8 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-09T19:00:00+00:00",
-      "category": "Monetary Policy"
+      "category": "Monetary Policy",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
@@ -491,7 +1534,8 @@
       "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-09T17:30:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/paym/market/market2612.htm",
@@ -500,7 +1544,8 @@
       "link": "http://www.boj.or.jp/en/paym/market/market2612.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-09T04:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/statistics/money/ms/ms2611.pdf",
@@ -509,7 +1554,8 @@
       "link": "http://www.boj.or.jp/en/statistics/money/ms/ms2611.pdf",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-08T23:50:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
@@ -518,7 +1564,8 @@
       "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
       "source": "European Central Bank",
       "publishedAt": "2026-12-08T07:30:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "http://www.boj.or.jp/en/about/organization/notice/index.htm",
@@ -527,7 +1574,8 @@
       "link": "http://www.boj.or.jp/en/about/organization/notice/index.htm",
       "source": "Bank of Japan",
       "publishedAt": "2026-12-08T01:00:00+00:00",
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     },
     {
       "id": "https://www.bis.org/media-releases/20261208-basel-committee-publishes-targeted-review-principles-sound-liquidity-risk-management-and",
@@ -536,421 +1584,8 @@
       "link": "https://www.bis.org/media-releases/20261208-basel-committee-publishes-targeted-review-principles-sound-liquidity-risk-management-and",
       "source": "Bank for International Settlements",
       "publishedAt": "2026-12-08T00:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/dl/depo/kashi/kasi2611.pdf",
-      "title": "Principal Figures of Financial Institutions (Nov.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/dl/depo/kashi/kasi2611.pdf",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-07T23:50:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/market/short/call/call.xlsx",
-      "title": "Amounts Outstanding in the Call Money Market (Nov.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/market/short/call/call.xlsx",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-07T06:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/research/research_data/cai/index.htm",
-      "title": "Consumption Activity Index",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/research/research_data/cai/index.htm",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-07T05:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/boj/other/mbt/mbt2611.pdf",
-      "title": "Monetary Base and the Bank of Japan's Transactions (Nov.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/boj/other/mbt/mbt2611.pdf",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-06T23:50:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/boj/other/tseifu/release/2026/seifu2611.pdf",
-      "title": "Bank of Japan's Transactions with the Government (Nov.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/boj/other/tseifu/release/2026/seifu2611.pdf",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-06T23:50:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/boj/fm/ope/m_release/2026/ope2611.xlsx",
-      "title": "Market Operations by the Bank of Japan (Nov.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/boj/fm/ope/m_release/2026/ope2611.xlsx",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-06T23:50:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
-      "title": "Federal Reserve Board announces approval of application by First Bancorp",
-      "summary": "Federal Reserve Board announces approval of application by First Bancorp",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-12-04T21:30:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
-      "title": "Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)",
-      "summary": "",
-      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
-      "source": "European Central Bank",
-      "publishedAt": "2026-12-04T13:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
-      "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
-      "summary": "",
-      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
-      "source": "European Central Bank",
-      "publishedAt": "2026-12-04T08:15:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/research/wps_rev/wps_2026/wp26e15.htm",
-      "title": "(Research Paper) Households' Inflation Expectations Formation: the Role of Perceived Inflation and Inflation Experience",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/research/wps_rev/wps_2026/wp26e15.htm",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-04T07:00:00+00:00",
-      "category": "Inflation"
-    },
-    {
-      "id": "https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures",
-      "title": "Basel Committee review of prudential standard for banks’ cryptoasset exposures",
-      "summary": "The Basel Committee is continuing its review of targeted elements of its prudential standard for banks’ exposures to cryptoassets. An update on this work will be provided in the first quarter of 2027.",
-      "link": "https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures",
-      "source": "Bank for International Settlements",
-      "publishedAt": "2026-12-03T00:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/boj/fm/juqp/juqp2612.xlsx",
-      "title": "Sources of Changes in Current Account Balances (Projections for Dec.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/boj/fm/juqp/juqp2612.xlsx",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-02T23:50:00+00:00",
-      "category": "Trade"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261130.xlsx",
-      "title": "Japanese Government Bonds Held by the Bank of Japan",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261130.xlsx",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-02T08:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/boj/other/col/col2611.xlsx",
-      "title": "Collateral Accepted by the Bank of Japan (End of Nov.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/boj/other/col/col2611.xlsx",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-02T08:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261130.htm",
-      "title": "Bank of Japan Accounts (November 30)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261130.htm",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-02T01:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2610.pdf",
-      "title": "Average Contract Interest Rates on Loans and Discounts (Oct.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2610.pdf",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-01T23:50:00+00:00",
-      "category": "Monetary Policy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/boj/other/mb/mb.htm",
-      "title": "Monetary Base (Nov.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/boj/other/mb/mb.htm",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-01T23:50:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
-      "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
-      "summary": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-12-01T21:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/paym/bond/bond_list/bond2611.pdf",
-      "title": "Bond Market Survey (November 2026)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/paym/bond/bond_list/bond2611.pdf",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-01T07:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/intl_finance/cooperate/coop261201a.pdf",
-      "title": "Renewal of Bilateral Swap Arrangement between Japan and Korea",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/intl_finance/cooperate/coop261201a.pdf",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-01T05:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/boj/fm/juqf/juqf11.xlsx",
-      "title": "Sources of Changes in Current Account Balances and Market Operations (Nov.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/boj/fm/juqf/juqf11.xlsx",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-12-01T04:00:00+00:00",
-      "category": "Trade"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261130a.pdf",
-      "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (October-December 2026)(Schedule Updates)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261130a.pdf",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-11-30T08:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf",
-      "title": "Payment and Settlement Statistics (Oct.)",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-11-30T02:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "http://www.boj.or.jp/en/research/wps_rev/rev_2026/rev26e14.htm",
-      "title": "(BOJ Review) Developments in JGB Market-Making Business by Securities Companies",
-      "summary": "",
-      "link": "http://www.boj.or.jp/en/research/wps_rev/rev_2026/rev26e14.htm",
-      "source": "Bank of Japan",
-      "publishedAt": "2026-11-27T05:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
-      "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-      "summary": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-25T20:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
-      "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-      "summary": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-25T20:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.bis.org/media-releases/20261125-basel-committee-publishes-more-details-2026-assessment-global-systemically-important-banks",
-      "title": "Basel Committee publishes more details on the 2026 assessment of global systemically important banks",
-      "summary": "Basel Committee provides additional information regarding the 2026 G-SIB assessment. Further details include global denominators and individual bank indicators. The release accompanies the Financial Stability Board's updated G-SIB list.",
-      "link": "https://www.bis.org/media-releases/20261125-basel-committee-publishes-more-details-2026-assessment-global-systemically-important-banks",
-      "source": "Bank for International Settlements",
-      "publishedAt": "2026-11-25T00:00:00+00:00",
-      "category": "Trade"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
-      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
-      "summary": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-24T19:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
-      "title": "Federal Reserve announces College Fed Challenge winners",
-      "summary": "Federal Reserve announces College Fed Challenge winners",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-20T21:15:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
-      "title": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
-      "summary": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-20T15:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm",
-      "title": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp",
-      "summary": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-19T16:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
-      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
-      "summary": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-18T19:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.bis.org/media-releases/20261118-basel-committee-discusses-risks-and-vulnerabilities-faced-global-banking-system",
-      "title": "Basel Committee discusses risks and vulnerabilities faced by global banking system",
-      "summary": "The Basel Committee on Banking Supervision met in Basel on 18 November 2026 to discuss a range of analytical, supervisory and regulatory initiatives.",
-      "link": "https://www.bis.org/media-releases/20261118-basel-committee-discusses-risks-and-vulnerabilities-faced-global-banking-system",
-      "source": "Bank for International Settlements",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36167",
-      "title": "The Macroeconomic Effects of a Crypto Winter -- by Francesco Bianchi, Guillermo Ordoñez, David E. Rappoport",
-      "summary": "The cryptocurrency market reached $4.31 trillion in total market capitalization in October 2025, about 14 percent of US GDP, and by December 2026 Bitcoin had lost almost 70 percent of its peak value. We quantify the macroeconomic impact of a 70 percent decline in the price of Bitcoin and the accompanying crypto winter through three channels: direct wealth effects on household consumption and firms’ capital expenditur",
-      "link": "https://www.nber.org/papers/w36167",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36175",
-      "title": "International Currency Competition -- by Christopher Clayton, Amanda Dos Santos, Matteo Maggiori, Jesse Schreger",
-      "summary": "We study how countries compete to become an international safe asset provider. In our model, governments borrow from a common pool of investors and can build a reputation as safe issuers by forgoing ex post expropriation. Competition lowers the exorbitant privilege that high reputation earns and so weakens incentives to build it, leaving more countries stuck at low reputation levels. An established incumbent can expl",
-      "link": "https://www.nber.org/papers/w36175",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36176",
-      "title": "The Missing Covariance: Perceived Consumption Risk and Household Portfolio Choice -- by Olivier Coibion, Yuriy Gorodnichenko, Kiyea Jin, Michael Weber",
-      "summary": "In standard portfolio-choice models, the perceived covariance between asset returns and consumption growth is key to investment decisions, but this perceived covariance is typically unobservable. We elicit it directly from 10,485 U.S. respondents, who report a joint probability distribution over future deposit rates and their own spending growth, together with how they would allocate funds across assets. Households’ ",
-      "link": "https://www.nber.org/papers/w36176",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36182",
-      "title": "Strategic Vulnerability and Optimal Tariffs: Theory and Evidence on De-risking -- by Ahmad Lashkaripour, Ina Simonovska",
-      "summary": "We develop a theory of optimal tariffs based on strategic risk, defined as the risk that a foreign supplier restricts exports in response to the importer’s dependence on it. Our framework rationalizes tariffs as a policy instrument for reducing excessive dependence on a single, potentially adversarial foreign supplier. Private import-sourcing decisions fail to internalize that an adversarial country’s export policy r",
-      "link": "https://www.nber.org/papers/w36182",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Trade"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36183",
-      "title": "Beyond Stars: A Bayesian Shapley Framework for Model Comparison with an Application to the Phillips Curve -- by David Rapach, Tao Zha",
-      "summary": "Within-model statistical significance marked by stars does not establish fit superiority across models. We develop a general Bayesian Shapley framework showing how models differ by evaluating utility at each posterior draw and decomposing it into a baseline and predictors' Shapley contributions. These draws quantify local uncertainty, and summing posterior mean components across observations recovers aggregate utilit",
-      "link": "https://www.nber.org/papers/w36183",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36186",
-      "title": "Production Networks as Risk-Allocation Technologies: Static Neutrality and Dynamic Non-Neutrality -- by Andre Victor D. Luduvice, Eugenio I. Rojas, Felipe Saffie",
-      "summary": "Production networks determine who receives business income and bears its risk. We study how this allocation affects precautionary saving, capital, and wealth. We show analytically that greater dispersion in entrepreneurs’ exposure to sectoral shocks raises average saving even when aggregate income is identical in every state. We then develop a dynamic economy with incomplete markets in which input-output linkages det",
-      "link": "https://www.nber.org/papers/w36186",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36187",
-      "title": "Financial Liberalizations, Booms, and Crashes -- by Maximilian Grimm, Moritz Schularick, Emil Verner",
-      "summary": "Financial liberalization can stimulate growth but also fuel credit booms that end in crisis. We construct a new database of banking regulation policies for 18 advanced economies since World War II and isolate liberalizations that directly relax credit-supply constraints. Credit-supply liberalizations expand private credit and real activity. These credit expansions are concentrated in non-tradable sectors and not acco",
-      "link": "https://www.nber.org/papers/w36187",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36188",
-      "title": "Pricing Off Accounting Costs -- by Michel Gutmann, Kunal Sangani",
-      "summary": "When costs change, firms often report waiting to update prices until inventory acquired at the old cost is exhausted. This behavior is at odds with standard models, in which historical purchase costs are sunk and desired prices follow current replacement costs. We propose that this behavior arises because (i) accounting costs are backward-looking measures that reflect prices actually paid for inputs and inventories, ",
-      "link": "https://www.nber.org/papers/w36188",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36189",
-      "title": "Fertility and Growth: Past, Present, and Future -- by Minki Kim, Michèle Tertilt, Tom Vogl",
-      "summary": "Why did economists once see high birth rates as an obstacle to development and now worry that low birth rates threaten prosperity? The reversal tracks three themes that research on fertility and economic growth has emphasized over time. Early work focused on the demographic transition, in which fewer children mean more human capital and higher income per person. Attention then turned to women, as scholars and policym",
-      "link": "https://www.nber.org/papers/w36189",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36195",
-      "title": "Investment Tournaments -- by Efraim Benmelech, Nicolas Crouzet, Janice C. Eberly",
-      "summary": "The infrastructure of transformational technologies, such as fiber-optic networks and AI computing capacity, tends to be built in waves. We model this investment as a tournament. Firms build capital to raise their chance of winning and to operate if they do. Moreover, the capital can be reallocated between winners and losers. Firms systematically build too much, because they do not internalize that their investment l",
-      "link": "https://www.nber.org/papers/w36195",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36196",
-      "title": "The Spatial Distribution of Markups -- by Jonathan Becker, Chris Edmond, Virgiliu Midrigan, Daniel Xu",
-      "summary": "How much does the geographic segmentation of the US economy matter for competition and market power? We answer this question using a quantitative spatial model with multi-establishment firms, oligopolistic competition, and endogenously variable markups, calibrated to match US manufacturing data across 170 Economic Areas. We find that spatial frictions have large effects on competition. The reduction in effective comp",
-      "link": "https://www.nber.org/papers/w36196",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36200",
-      "title": "Wealth Dynamics Without Stationarity: U.S. Inequality and the Racial Gap -- by Jess Benhabib, Alberto Bisin, Mi Luo",
-      "summary": "We estimate a macroeconomic model of wealth dynamics – driven by stochastic earnings, differential savings, and capital income risk – without imposing any stationarity assumption. Taking the 1962 U.S. wealth distribution as the initial condition, we match the model’s transitional dynamics to the observed 1962-2022 path from the SCF+. The estimated model fits the sharp rise in top wealth shares in this period. It also",
-      "link": "https://www.nber.org/papers/w36200",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.nber.org/papers/w36205",
-      "title": "The Price of Luck: Cultural Superstitions and Price Setting -- by Yuriy Gorodnichenko, Oleksandr Talavera, Zhuangchen Wu",
-      "summary": "Using data from online shopping platforms in China, the United States, and the United Kingdom, we explore how price digits affect price-setting behavior. The estimates for the Chinese sample reveal novel evidence of superstitious price-setting. Chinese sellers frequently use the lucky number “8” in price endings. This pricing point introduces various frictions. Prices with the lucky “8” digits are about 1–4 percentag",
-      "link": "https://www.nber.org/papers/w36205",
-      "source": "NBER Working Papers",
-      "publishedAt": null,
-      "category": "Global Economy"
+      "category": "Global Economy",
+      "region": "Global"
     }
   ]
 }
