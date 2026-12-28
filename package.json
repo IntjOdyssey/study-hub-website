@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "buffer": "^6.0.3",
     "katex": "^0.19.1",
     "lucide-react": "^0.468.0",
     "plotly.js": "^4.3.0",

@@ -10,7 +10,7 @@ import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 import "katex/dist/katex.min.css";
 
-import Plot from "react-plotly.js";
+import InteractiveChart from "../components/charts/InteractiveChart";
 
 import SimulationRenderer from "../components/simulations/SimulationRenderer";
 import PdfViewer from "../components/simulations/PdfViewer";
@@ -402,7 +402,8 @@ function ChartRenderer({ children }: { children: any }) {
 
   return (
     <section className="chapter-chart">
-      <Plot
+      <InteractiveChart
+        chartTitle={config.title || "chapter-chart"}
         data={data}
         layout={layout}
         config={{
