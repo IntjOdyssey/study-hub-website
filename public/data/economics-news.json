@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T21:11:19.825202+00:00",
+  "fetchedAt": "2026-12-28T21:20:29.059591+00:00",
   "feedStatus": {
     "configured": 5,
     "successful": 2,
@@ -296,15 +296,6 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-11-18T19:00:00+00:00",
-      "category": "Global Economy"
-    },
-    {
-      "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm",
-      "title": "Agencies extend comment period for proposed third-party risk management guidance",
-      "summary": "Agencies extend comment period for proposed third-party risk management guidance",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-11-13T21:15:00+00:00",
       "category": "Global Economy"
     }
   ]
