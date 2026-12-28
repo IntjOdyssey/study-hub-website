@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T21:39:05.011567+00:00",
+  "fetchedAt": "2026-12-28T21:40:52.180687+00:00",
   "latestArticleAt": "2026-12-27T23:50:00+00:00",
   "feedStatus": {
     "configured": 6,
@@ -13,41 +13,41 @@
         "status": "ok",
         "articleCount": 20,
         "newestArticleAt": "2026-12-21T21:00:00+00:00",
-        "checkedAt": "2026-12-28T21:38:58.145123+00:00"
+        "checkedAt": "2026-12-28T21:40:45.302760+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 15,
         "newestArticleAt": "2026-12-24T07:00:00+00:00",
-        "checkedAt": "2026-12-28T21:38:58.192959+00:00"
+        "checkedAt": "2026-12-28T21:40:45.366907+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 7,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-28T21:38:58.783697+00:00"
+        "checkedAt": "2026-12-28T21:40:45.953836+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 49,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-28T21:38:59.169672+00:00"
+        "checkedAt": "2026-12-28T21:40:46.382765+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2026-12-28T21:38:59.263008+00:00"
+        "checkedAt": "2026-12-28T21:40:46.660315+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 13,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-28T21:39:03.952982+00:00"
+        "checkedAt": "2026-12-28T21:40:51.738538+00:00"
       }
     ]
   },
