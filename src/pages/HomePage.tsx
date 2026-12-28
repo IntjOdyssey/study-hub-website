@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight, BookOpen, GraduationCap, Laptop, Search,
   Sparkles, Target, Newspaper, X, Calculator, BarChart3,
-  FileText, RefreshCw, BookMarked,
+  RefreshCw, BookMarked,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { economicsSemesters } from "../data/economicsCurriculum";
