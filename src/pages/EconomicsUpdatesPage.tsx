@@ -14,10 +14,19 @@ import "../styles/economics-updates-polish.css";
 
 type NewsCategory =
   | "Pakistan Economy"
-  | "Global Economy"
-  | "Inflation"
+  | "Business & Corporate"
+  | "Financial Markets"
+  | "Banking & Finance"
+  | "Taxation & Fiscal Policy"
+  | "Trade & Exports"
+  | "Energy & Commodities"
+  | "Agriculture & Food"
+  | "Technology & Startups"
+  | "Inflation & Prices"
   | "Monetary Policy"
-  | "Trade";
+  | "Global Economy";
+
+type NewsRegion = "Pakistan" | "Global";
 
 type NewsArticle = {
   id: string;
@@ -27,6 +36,7 @@ type NewsArticle = {
   source: string;
   publishedAt?: string;
   category: NewsCategory;
+  region?: NewsRegion;
   type?: "automatic" | "manual";
 };
 
@@ -44,39 +54,54 @@ type NewsFile = {
 const categories = [
   "All",
   "Pakistan Economy",
-  "Global Economy",
-  "Inflation",
+  "Business & Corporate",
+  "Financial Markets",
+  "Banking & Finance",
+  "Taxation & Fiscal Policy",
+  "Trade & Exports",
+  "Energy & Commodities",
+  "Agriculture & Food",
+  "Technology & Startups",
+  "Inflation & Prices",
   "Monetary Policy",
-  "Trade",
+  "Global Economy",
 ] as const;
 
-const palette: Record<string, { tint: string; line: string; icon: string }> = {
-  "Pakistan Economy": {
-    tint: "rgba(34, 197, 94, .12)",
-    line: "rgba(34, 197, 94, .28)",
-    icon: "#4ade80",
-  },
-  "Global Economy": {
-    tint: "rgba(59, 130, 246, .13)",
-    line: "rgba(59, 130, 246, .3)",
-    icon: "#60a5fa",
-  },
-  Inflation: {
-    tint: "rgba(245, 158, 11, .13)",
-    line: "rgba(245, 158, 11, .3)",
-    icon: "#fbbf24",
-  },
-  "Monetary Policy": {
-    tint: "rgba(168, 85, 247, .13)",
-    line: "rgba(168, 85, 247, .3)",
-    icon: "#c084fc",
-  },
-  Trade: {
-    tint: "rgba(20, 184, 166, .13)",
-    line: "rgba(20, 184, 166, .3)",
-    icon: "#2dd4bf",
-  },
+const regions = ["All", "Pakistan", "Global"] as const;
+
+const legacyCategoryMap: Record<string, NewsCategory> = {
+  Inflation: "Inflation & Prices",
+  Trade: "Trade & Exports",
 };
+
+const palette: Record<string, { tint: string; line: string; icon: string }> = {
+  "Pakistan Economy": { tint: "rgba(34, 197, 94, .12)", line: "rgba(34, 197, 94, .28)", icon: "#4ade80" },
+  "Business & Corporate": { tint: "rgba(14, 165, 233, .12)", line: "rgba(14, 165, 233, .28)", icon: "#38bdf8" },
+  "Financial Markets": { tint: "rgba(245, 158, 11, .13)", line: "rgba(245, 158, 11, .3)", icon: "#fbbf24" },
+  "Banking & Finance": { tint: "rgba(168, 85, 247, .13)", line: "rgba(168, 85, 247, .3)", icon: "#c084fc" },
+  "Taxation & Fiscal Policy": { tint: "rgba(244, 63, 94, .12)", line: "rgba(244, 63, 94, .28)", icon: "#fb7185" },
+  "Trade & Exports": { tint: "rgba(20, 184, 166, .13)", line: "rgba(20, 184, 166, .3)", icon: "#2dd4bf" },
+  "Energy & Commodities": { tint: "rgba(249, 115, 22, .13)", line: "rgba(249, 115, 22, .3)", icon: "#fb923c" },
+  "Agriculture & Food": { tint: "rgba(132, 204, 22, .13)", line: "rgba(132, 204, 22, .3)", icon: "#a3e635" },
+  "Technology & Startups": { tint: "rgba(99, 102, 241, .13)", line: "rgba(99, 102, 241, .3)", icon: "#818cf8" },
+  "Inflation & Prices": { tint: "rgba(245, 158, 11, .13)", line: "rgba(245, 158, 11, .3)", icon: "#fbbf24" },
+  "Monetary Policy": { tint: "rgba(168, 85, 247, .13)", line: "rgba(168, 85, 247, .3)", icon: "#c084fc" },
+  "Global Economy": { tint: "rgba(59, 130, 246, .13)", line: "rgba(59, 130, 246, .3)", icon: "#60a5fa" },
+};
+
+function normalizeCategory(value: string): NewsCategory {
+  if (value in legacyCategoryMap) return legacyCategoryMap[value];
+  return categories.includes(value as NewsCategory) ? value as NewsCategory : "Global Economy";
+}
+
+function inferRegion(article: Partial<NewsArticle>): NewsRegion {
+  if (article.region === "Pakistan" || article.region === "Global") return article.region;
+  if (article.category === "Pakistan Economy") return "Pakistan";
+  const source = (article.source ?? "").toLowerCase();
+  return /dawn|business recorder|express tribune|state bank|pakistan|pbs|fbr|finance ministry/.test(source)
+    ? "Pakistan"
+    : "Global";
+}
 
 const surface: React.CSSProperties = {
   border: "1px solid var(--border)",
@@ -103,6 +128,8 @@ export default function EconomicsUpdatesPage() {
   const [articles, setArticles] = useState<NewsArticle[]>([]);
   const [activeCategory, setActiveCategory] =
     useState<(typeof categories)[number]>("All");
+  const [activeRegion, setActiveRegion] =
+    useState<(typeof regions)[number]>("All");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -127,9 +154,16 @@ export default function EconomicsUpdatesPage() {
       const manualData = (await manualResponse.json()) as NewsArticle[];
 
       const combined = [
-        ...manualData.map((item) => ({ ...item, type: "manual" as const })),
+        ...manualData.map((item) => ({
+          ...item,
+          category: normalizeCategory(String(item.category ?? "Global Economy")),
+          region: inferRegion(item),
+          type: "manual" as const,
+        })),
         ...(automaticData.articles ?? []).map((item) => ({
           ...item,
+          category: normalizeCategory(String(item.category ?? "Global Economy")),
+          region: inferRegion(item),
           type: "automatic" as const,
         })),
       ].sort(
@@ -160,14 +194,16 @@ export default function EconomicsUpdatesPage() {
     return articles.filter((article) => {
       const categoryMatch =
         activeCategory === "All" || article.category === activeCategory;
+      const regionMatch =
+        activeRegion === "All" || inferRegion(article) === activeRegion;
       const queryMatch =
         !query ||
         `${article.title} ${article.summary ?? ""} ${article.source}`
           .toLowerCase()
           .includes(query);
-      return categoryMatch && queryMatch;
+      return categoryMatch && regionMatch && queryMatch;
     });
-  }, [articles, activeCategory, search]);
+  }, [articles, activeCategory, activeRegion, search]);
 
   const featuredArticle = visibleArticles[0];
   const remainingArticles = visibleArticles.slice(1);
@@ -455,9 +491,49 @@ export default function EconomicsUpdatesPage() {
           </div>
         </div>
 
+        <div style={{ marginBottom: 12 }}>
+          <div
+            style={{
+              color: "var(--text-secondary)",
+              fontSize: 10,
+              fontWeight: 800,
+              letterSpacing: 1,
+              textTransform: "uppercase",
+              marginBottom: 8,
+            }}
+          >
+            Region
+          </div>
+          <div
+            role="group"
+            aria-label="Filter news by region"
+            style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 5 }}
+          >
+            {regions.map((region) => {
+              const active = activeRegion === region;
+              return (
+                <button
+                  key={region}
+                  type="button"
+                  onClick={() => setActiveRegion(region)}
+                  aria-pressed={active}
+                  style={{
+                    ...buttonBase,
+                    color: active ? "#c7d2fe" : "var(--text-secondary)",
+                    borderColor: active ? "rgba(99, 102, 241, .55)" : "var(--border)",
+                    background: active ? "rgba(99, 102, 241, .14)" : "var(--surface)",
+                  }}
+                >
+                  {region === "All" ? "All Regions" : region === "Pakistan" ? "Pakistan" : "International"}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <div
           role="group"
-          aria-label="Filter news by category"
+          aria-label="Filter news by topic"
           style={{
             display: "flex",
             gap: 8,
@@ -492,6 +568,18 @@ export default function EconomicsUpdatesPage() {
               </button>
             );
           })}
+        </div>
+        <div
+          style={{
+            color: "var(--text-secondary)",
+            fontSize: 11,
+            marginTop: 10,
+          }}
+          aria-live="polite"
+        >
+          Showing {visibleArticles.length} {visibleArticles.length === 1 ? "article" : "articles"}
+          {activeRegion !== "All" ? ` · ${activeRegion === "Pakistan" ? "Pakistan" : "International"}` : ""}
+          {activeCategory !== "All" ? ` · ${activeCategory}` : ""}
         </div>
       </section>
 

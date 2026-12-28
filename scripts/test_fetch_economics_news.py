@@ -20,7 +20,7 @@ class FeedParserTests(unittest.TestCase):
         with patch.object(news, "fetch", return_value=xml):
             items = news.parse_feed({"name": "Federal Reserve", "url": "https://example.org/rss"})
         self.assertEqual(len(items), 1)
-        self.assertEqual(items[0]["category"], "Pakistan Economy")
+        self.assertEqual(items[0]["category"], "Inflation & Prices")
         self.assertEqual(items[0]["link"], "https://example.org/story")
         self.assertEqual(items[0]["publishedAt"], "2026-12-01T09:00:00+00:00")
 
@@ -36,6 +36,51 @@ class FeedParserTests(unittest.TestCase):
             items = news.parse_feed({"name": "Publisher", "url": "https://example.org/atom"})
         self.assertEqual(items[0]["category"], "Monetary Policy")
         self.assertEqual(items[0]["publishedAt"], "2026-12-02T10:30:00+00:00")
+
+    def test_pakistan_business_feed_sets_region_and_category(self):
+        xml = b"""<?xml version='1.0'?>
+        <rss><channel><item>
+          <title>PSX shares rally as investors welcome economic reforms</title>
+          <link>https://example.org/psx-rally</link>
+          <description>Pakistan Stock Exchange gains in active trading.</description>
+          <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+        </item></channel></rss>"""
+        feed = {
+            "name": "Dawn Business",
+            "url": "https://example.org/business.xml",
+            "region": "Pakistan",
+            "default_category": "Business & Corporate",
+            "business_feed": True,
+        }
+        with patch.object(news, "fetch", return_value=xml):
+            items = news.parse_feed(feed)
+        self.assertEqual(items[0]["region"], "Pakistan")
+        self.assertEqual(items[0]["category"], "Financial Markets")
+
+    def test_general_pakistan_feed_filters_unrelated_articles(self):
+        xml = b"""<?xml version='1.0'?>
+        <rss><channel>
+          <item><title>Pakistan cricket team wins series</title><link>https://example.org/cricket</link></item>
+          <item><title>Pakistan exports rise as textile shipments improve</title><link>https://example.org/exports</link></item>
+        </channel></rss>"""
+        feed = {
+            "name": "Dawn Pakistan",
+            "url": "https://example.org/pakistan.xml",
+            "region": "Pakistan",
+            "default_category": "Pakistan Economy",
+            "business_feed": False,
+        }
+        with patch.object(news, "fetch", return_value=xml):
+            items = news.parse_feed(feed)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["region"], "Pakistan")
+        self.assertEqual(items[0]["category"], "Trade & Exports")
+
+    def test_new_topic_classification(self):
+        self.assertEqual(news.classify("PSX shares rally", "KSE-100 rises"), "Financial Markets")
+        self.assertEqual(news.classify("FBR tax collection misses target", ""), "Taxation & Fiscal Policy")
+        self.assertEqual(news.classify("Power tariff and circular debt", ""), "Energy & Commodities")
+        self.assertEqual(news.classify("Textile exports increase", ""), "Trade & Exports")
 
     def test_empty_feed_is_reported_as_failure(self):
         with patch.object(news, "fetch", return_value=b"<rss><channel /></rss>"):

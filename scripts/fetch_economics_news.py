@@ -32,12 +32,20 @@ RETRIES = 2
 # Publisher RSS/Atom endpoints. BIS and BOJ URLs are linked from their official
 # RSS pages. NBER provides a specialist economics working-paper feed.
 FEEDS = [
-    {"name": "Federal Reserve", "url": "https://www.federalreserve.gov/feeds/press_all.xml"},
-    {"name": "European Central Bank", "url": "https://www.ecb.europa.eu/rss/press.html"},
-    {"name": "Bank for International Settlements", "url": "https://www.bis.org/doclist/all_pressrels.rss"},
-    {"name": "Bank of Japan", "url": "https://www.boj.or.jp/en/rss/whatsnew.xml"},
-    {"name": "International Monetary Fund", "url": "https://www.imf.org/en/News/rss?language=eng"},
-    {"name": "NBER Working Papers", "url": "https://back.nber.org/rss/newefg.xml"},
+    # Pakistan publishers — high-volume business and national reporting.
+    {"name": "Dawn Business", "url": "https://www.dawn.com/feeds/business", "region": "Pakistan", "default_category": "Business & Corporate", "business_feed": True},
+    {"name": "Dawn Pakistan", "url": "https://www.dawn.com/feeds/pakistan/", "region": "Pakistan", "default_category": "Pakistan Economy", "business_feed": False},
+    {"name": "Business Recorder", "url": "https://www.brecorder.com/feeds/latest-news", "region": "Pakistan", "default_category": "Business & Corporate", "business_feed": True},
+    {"name": "Express Tribune Business", "url": "https://tribune.com.pk/feed/business", "region": "Pakistan", "default_category": "Business & Corporate", "business_feed": True},
+    {"name": "Express Tribune Pakistan", "url": "https://tribune.com.pk/feed/pakistan", "region": "Pakistan", "default_category": "Pakistan Economy", "business_feed": False},
+
+    # International institutions and research publishers.
+    {"name": "Federal Reserve", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "region": "Global"},
+    {"name": "European Central Bank", "url": "https://www.ecb.europa.eu/rss/press.html", "region": "Global"},
+    {"name": "Bank for International Settlements", "url": "https://www.bis.org/doclist/all_pressrels.rss", "region": "Global"},
+    {"name": "Bank of Japan", "url": "https://www.boj.or.jp/en/rss/whatsnew.xml", "region": "Global"},
+    {"name": "International Monetary Fund", "url": "https://www.imf.org/en/News/rss?language=eng", "region": "Global"},
+    {"name": "NBER Working Papers", "url": "https://back.nber.org/rss/newefg.xml", "region": "Global"},
 ]
 
 HEADERS = {
@@ -113,29 +121,90 @@ def normalize_link(link: str) -> str | None:
     return urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, parsed.query, ""))
 
 
-def classify(title: str, summary: str) -> str:
+def classify(title: str, summary: str, default_category: str = "Global Economy") -> str:
     text = f"{title} {summary}".lower()
+
+    rules = [
+        ("Financial Markets", (
+            "stock market", "stock exchange", "psx", "kse-100", "shares", "equities",
+            "bond yield", "capital market", "market rally", "market slump", "market trading",
+            "gold price", "currency market", "forex market",
+        )),
+        ("Taxation & Fiscal Policy", (
+            "fbr", "tax revenue", "taxation", "income tax", "sales tax", "federal budget",
+            "fiscal policy", "government spending", "budget deficit", "tax target",
+            "customs duty", "withholding tax",
+        )),
+        ("Banking & Finance", (
+            "commercial bank", "banking sector", "bank deposits", "bank lending",
+            "microfinance", "financial institution", "loan scheme", "credit facility",
+            "islamic banking", "bank of pakistan",
+        )),
+        ("Monetary Policy", (
+            "monetary policy", "interest rate", "policy rate", "central bank",
+            "federal funds rate", "fomc", "quantitative easing", "money supply",
+            "monetary policy committee",
+        )),
+        ("Inflation & Prices", (
+            "inflation", "consumer price", "consumer prices", "cpi", "sensitive price",
+            "price index", "cost of living", "food prices", "producer price",
+        )),
+        ("Energy & Commodities", (
+            "petrol", "diesel", "oil price", "crude oil", "natural gas", "electricity tariff",
+            "power sector", "circular debt", "lpg", "coal", "energy",
+        )),
+        ("Agriculture & Food", (
+            "agriculture", "farmer", "farmers", "wheat", "cotton", "rice crop",
+            "sugarcane", "livestock", "fertilizer", "food security", "crop",
+        )),
+        ("Technology & Startups", (
+            "startup", "start-up", "technology exports", "it exports", "freelancer",
+            "fintech", "digital payments", "venture capital", "software exports",
+            "information technology",
+        )),
+        ("Trade & Exports", (
+            "trade", "export", "exports", "import", "imports", "tariff",
+            "customs", "trade agreement", "current account", "trade deficit",
+            "textile exports", "port", "shipping",
+        )),
+        ("Business & Corporate", (
+            "company", "companies", "corporate", "business", "industry", "industrial",
+            "investment", "investor", "privatisation", "privatization", "merger",
+            "acquisition", "profit", "revenue", "factory", "manufacturing",
+            "real estate", "cement", "automobile",
+        )),
+    ]
+
+    for category, keywords in rules:
+        if any(keyword in text for keyword in keywords):
+            return category
+
     if any(term in text for term in (
-        "pakistan", "state bank of pakistan", "sbp", "pakistani rupee",
-        "remittance", "pakistan's economy", "pakistan economy",
+        "pakistan", "pakistani", "state bank of pakistan", "sbp", "rupee",
+        "remittance", "islamabad", "karachi", "lahore", "peshawar", "quetta",
     )):
         return "Pakistan Economy"
-    if any(term in text for term in (
-        "inflation", "consumer price", "consumer prices", "cpi",
-        "producer price", "cost of living",
-    )):
-        return "Inflation"
-    if any(term in text for term in (
-        "monetary policy", "interest rate", "policy rate", "central bank",
-        "federal funds rate", "fomc", "quantitative easing", "money supply",
-    )):
-        return "Monetary Policy"
-    if any(term in text for term in (
-        "trade", "export", "exports", "import", "imports", "tariff",
-        "customs", "trade agreement", "current account",
-    )):
-        return "Trade"
-    return "Global Economy"
+
+    return default_category
+
+
+PAKISTAN_ECONOMY_KEYWORDS = (
+    "econom", "business", "market", "stock", "psx", "kse", "bank", "finance",
+    "tax", "fbr", "budget", "revenue", "inflation", "price", "rupee", "currency",
+    "dollar", "remittance", "export", "import", "trade", "industry", "industrial",
+    "company", "corporate", "investment", "investor", "energy", "power", "petrol",
+    "diesel", "oil", "gas", "electricity", "agriculture", "wheat", "cotton",
+    "rice", "fertilizer", "startup", "technology", "it export", "port", "shipping",
+    "gdp", "growth", "debt", "imf", "state bank", "sbp", "fiscal", "monetary",
+    "employment", "jobs", "poverty", "development", "industry", "manufacturing",
+)
+
+
+def is_economics_relevant(title: str, summary: str, feed: dict) -> bool:
+    if feed.get("business_feed"):
+        return True
+    text = f"{title} {summary}".lower()
+    return any(keyword in text for keyword in PAKISTAN_ECONOMY_KEYWORDS)
 
 
 def fetch(url: str) -> bytes:
@@ -192,6 +261,8 @@ def parse_feed(feed: dict) -> list[dict]:
         published = parse_date(published_raw)
         if not title or not link:
             continue
+        if not is_economics_relevant(title, summary, feed):
+            continue
         results.append({
             "id": link,
             "title": title,
@@ -199,7 +270,8 @@ def parse_feed(feed: dict) -> list[dict]:
             "link": link,
             "source": feed["name"],
             "publishedAt": published,
-            "category": classify(title, summary),
+            "category": classify(title, summary, feed.get("default_category", "Global Economy")),
+            "region": feed.get("region", "Global"),
         })
 
     if not results:
@@ -240,6 +312,14 @@ def main() -> int:
                 saved = dict(article)
                 saved["link"] = normalized
                 saved["id"] = normalized
+                if not saved.get("region"):
+                    saved["region"] = "Pakistan" if saved.get("category") == "Pakistan Economy" else "Global"
+                # Normalize old category names into the expanded taxonomy.
+                legacy_categories = {
+                    "Inflation": "Inflation & Prices",
+                    "Trade": "Trade & Exports",
+                }
+                saved["category"] = legacy_categories.get(saved.get("category"), saved.get("category", "Global Economy"))
                 merged[normalized] = saved
 
     source_status: list[dict] = []

@@ -53,3 +53,49 @@ python -m unittest scripts.test_fetch_economics_news -v
 
 The feed parser uses only Python's standard library; no paid API or external
 news aggregation service is used.
+
+
+## Pakistan coverage and expanded topics
+
+Pakistan-focused publisher feeds are now included alongside international
+institutional feeds:
+
+- Dawn Business — `https://www.dawn.com/feeds/business`
+- Dawn Pakistan — `https://www.dawn.com/feeds/pakistan/`
+- Business Recorder — `https://www.brecorder.com/feeds/latest-news`
+- Express Tribune Business — `https://tribune.com.pk/feed/business`
+- Express Tribune Pakistan — `https://tribune.com.pk/feed/pakistan`
+
+The Express Tribune RSS directory links its Business and Pakistan feeds.
+Dawn Business and Business Recorder feeds are independently listed as active
+RSS sources by feed directories. RSS availability can change; the workflow
+records source-level success/failure on every run.
+
+Broad Pakistan feeds are keyword-filtered so unrelated sports/entertainment
+stories are not added. Dedicated business feeds are included as business
+coverage. Each article now stores a `region` (`Pakistan` or `Global`) and one
+topic category.
+
+The expanded topic taxonomy is:
+
+- Pakistan Economy
+- Business & Corporate
+- Financial Markets
+- Banking & Finance
+- Taxation & Fiscal Policy
+- Trade & Exports
+- Energy & Commodities
+- Agriculture & Food
+- Technology & Startups
+- Inflation & Prices
+- Monetary Policy
+- Global Economy
+
+The frontend has separate Region and Topic filters. Legacy `Inflation` and
+`Trade` category labels are normalized for display, so existing articles remain
+filterable after this update.
+
+Government sources such as SBP, PBS, FBR and the Ministry of Finance should be
+added only when a stable public RSS/Atom endpoint or documented machine-readable
+feed is verified. Their official press-release pages remain useful reference
+sources, but this release does not pretend an unverified page is an RSS feed.
