@@ -82,6 +82,15 @@ export default function SiteHeader() {
           </NavLink>
 
           <NavLink
+            to="/econometrics-lab"
+            className="nav-link"
+            onClick={closeMenu}
+          >
+            <ChartNoAxesCombined size={17} />
+            <span>Econometrics Lab</span>
+          </NavLink>
+
+          <NavLink
             to="/practice"
             className="nav-link"
             onClick={closeMenu}
@@ -97,15 +106,6 @@ export default function SiteHeader() {
           >
             <Wrench size={17} />
             <span>Study Tools</span>
-          </NavLink>
-
-          <NavLink
-            to="/econometrics-lab"
-            className="nav-link"
-            onClick={closeMenu}
-          >
-            <ChartNoAxesCombined size={17} />
-            <span>Econometrics Lab</span>
           </NavLink>
 
           <NavLink
