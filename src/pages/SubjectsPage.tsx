@@ -1,7 +1,7 @@
 
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Search } from "lucide-react";
+import { Search, ChevronDown } from "lucide-react";
 
 import { economicsSemesters } from "../data/economicsCurriculum";
 import { economicsCourseDetails } from "../data/economicsCourseDetails";
@@ -186,6 +186,7 @@ function SubjectsCatalogue() {
 
 export default function SubjectsPage() {
   const { subjectId } = useParams();
+  const [isCourseOverviewOpen, setIsCourseOverviewOpen] = useState(false);
 
   
   const semesterCourse = economicsSemesters
@@ -303,28 +304,50 @@ export default function SubjectsPage() {
       {/* COURSE INFORMATION */}
 
       {details && (
-        <section className="course-content-section">
+        <section className="course-content-section course-overview-section">
+          <button
+            type="button"
+            className="course-overview-toggle"
+            aria-expanded={isCourseOverviewOpen}
+            aria-controls="course-overview-content"
+            onClick={() => setIsCourseOverviewOpen((open) => !open)}
+          >
+            <span className="course-overview-toggle-copy">
+              <span className="course-overview-eyebrow">COURSE INFORMATION</span>
+              <span className="course-overview-title">Course Overview</span>
+              <span className="course-overview-subtitle">
+                Description, objectives and learning outcomes
+              </span>
+            </span>
+            <span
+              className={`course-overview-chevron${isCourseOverviewOpen ? " is-open" : ""}`}
+              aria-hidden="true"
+            >
+              <ChevronDown size={18} strokeWidth={2.2} />
+            </span>
+          </button>
 
-          <h2>Course Overview</h2>
+          <div
+            id="course-overview-content"
+            className={`course-overview-content${isCourseOverviewOpen ? " is-open" : ""}`}
+            hidden={!isCourseOverviewOpen}
+          >
+            <p>{details.description}</p>
 
-          <p>{details.description}</p>
+            <h3>Course Objectives</h3>
+            <ul>
+              {details.objectives.map((objective, index) => (
+                <li key={index}>{objective}</li>
+              ))}
+            </ul>
 
-          <h3>Course Objectives</h3>
-
-          <ul>
-            {details.objectives.map((objective, index) => (
-              <li key={index}>{objective}</li>
-            ))}
-          </ul>
-
-          <h3>Course Learning Outcomes</h3>
-
-          <ul>
-            {details.learningOutcomes.map((outcome, index) => (
-              <li key={index}>{outcome}</li>
-            ))}
-          </ul>
-
+            <h3>Course Learning Outcomes</h3>
+            <ul>
+              {details.learningOutcomes.map((outcome, index) => (
+                <li key={index}>{outcome}</li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 

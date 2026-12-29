@@ -1012,3 +1012,154 @@
 .premium-curriculum-page {
   overflow-wrap: anywhere;
 }
+
+/* =========================================
+   COURSE OVERVIEW — COLLAPSIBLE SECTION
+========================================= */
+
+.course-overview-section {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.course-overview-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  padding: 20px 24px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--text-primary, var(--text));
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.course-overview-toggle:hover {
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
+}
+
+.course-overview-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -3px;
+}
+
+.course-overview-toggle-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.course-overview-eyebrow {
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.course-overview-title {
+  color: var(--text-primary, var(--text));
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.course-overview-subtitle {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.course-overview-chevron {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--primary);
+  background: var(--surface-secondary);
+  transition: transform .22s ease, background .2s ease, border-color .2s ease;
+
+}
+
+.course-overview-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.course-overview-content {
+  padding: 0 24px 22px;
+  border-top: 1px solid var(--border);
+  color: var(--text-primary, var(--text));
+}
+
+.course-overview-content[hidden] {
+  display: none !important;
+}
+
+.course-overview-content > p {
+  margin: 18px 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.course-overview-content h3 {
+  margin: 20px 0 8px;
+  color: var(--text-primary, var(--text));
+  font-size: 14px;
+}
+
+.course-overview-content ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.course-overview-content li {
+  margin: 7px 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+@media (max-width: 600px) {
+  .course-overview-toggle {
+    padding: 17px 16px;
+  }
+
+  .course-overview-title {
+    font-size: 18px;
+  }
+
+  .course-overview-content {
+    padding: 0 16px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-overview-toggle,
+  .course-overview-chevron {
+    transition: none;
+  }
+}
+
+
+/* Course overview toggle — refined chevron control */
+.course-overview-chevron {
+  color: var(--text-secondary);
+}
+
+.course-overview-toggle:hover .course-overview-chevron {
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface-secondary));
+}
+
+.course-overview-chevron svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}

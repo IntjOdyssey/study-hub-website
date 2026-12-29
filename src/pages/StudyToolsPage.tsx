@@ -1810,7 +1810,7 @@ function ResearchNotes() {
 
 export default function StudyToolsPage() {
   const [activeTab, setActiveTab] =
-    useState<ToolTab>("economics");
+    useState<ToolTab>("gpa");
 
   const tabs = [
     {

@@ -1398,7 +1398,7 @@ export default function CurriculumChapterPage() {
                 ← Back to Chapter Topics
               </Link>
             )}
-            {displayedContent ? (
+            {topicSlug && displayedContent ? (
               <ReactMarkdown
                 remarkPlugins={[
                   remarkGfm,
@@ -1474,12 +1474,6 @@ export default function CurriculumChapterPage() {
               <div className="chapter-reading-empty">
                 {topicSlug ? (
                   <>
-                    <Link
-                      to={`${chapterBasePath}/${currentNumber}`}
-                      className="chapter-topic-back-link"
-                    >
-                      ← Back to Chapter Topics
-                    </Link>
                     <div className="chapter-empty-icon" aria-hidden="true">⌁</div>
                     <span className="chapter-empty-eyebrow">TOPIC READING</span>
                     <h2>{selectedTopic ?? "Topic not found"}</h2>
