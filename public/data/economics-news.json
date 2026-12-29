@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-29T19:04:42.243714+00:00",
-  "latestArticleAt": "2026-12-29T19:00:00+00:00",
+  "fetchedAt": "2026-12-29T19:42:54.864035+00:00",
+  "latestArticleAt": "2026-12-29T19:17:15+00:00",
   "feedStatus": {
     "configured": 11,
     "successful": 10,
@@ -12,81 +12,91 @@
         "name": "Dawn Business",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2026-12-29T17:54:59+00:00",
-        "checkedAt": "2026-12-29T19:04:35.320015+00:00"
+        "newestArticleAt": "2026-12-29T19:17:15+00:00",
+        "checkedAt": "2026-12-29T19:42:47.716483+00:00"
       },
       {
         "name": "Dawn Pakistan",
         "status": "ok",
         "articleCount": 13,
         "newestArticleAt": "2026-12-29T16:02:10+00:00",
-        "checkedAt": "2026-12-29T19:04:35.420323+00:00"
+        "checkedAt": "2026-12-29T19:42:47.915064+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
         "newestArticleAt": "2026-12-29T18:48:37+00:00",
-        "checkedAt": "2026-12-29T19:04:35.467832+00:00"
+        "checkedAt": "2026-12-29T19:42:48.012522+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 23,
-        "newestArticleAt": "2026-12-29T12:51:45+00:00",
-        "checkedAt": "2026-12-29T19:04:35.582563+00:00"
+        "newestArticleAt": "2026-12-29T13:25:06+00:00",
+        "checkedAt": "2026-12-29T19:42:48.174280+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-29T09:10:51+00:00",
-        "checkedAt": "2026-12-29T19:04:35.888798+00:00"
+        "checkedAt": "2026-12-29T19:42:48.294172+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-29T19:00:00+00:00",
-        "checkedAt": "2026-12-29T19:04:36.030316+00:00"
+        "checkedAt": "2026-12-29T19:42:48.393466+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2026-12-29T19:04:36.086818+00:00"
+        "checkedAt": "2026-12-29T19:42:48.484789+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-29T19:04:36.616227+00:00"
+        "checkedAt": "2026-12-29T19:42:48.933239+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 33,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-29T19:04:36.999078+00:00"
+        "checkedAt": "2026-12-29T19:42:49.395577+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2026-12-29T19:04:37.236510+00:00"
+        "checkedAt": "2026-12-29T19:42:49.702298+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-29T19:04:41.982411+00:00"
+        "checkedAt": "2026-12-29T19:42:54.603178+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.dawn.com/news/2054604/banks-cyberattack-reports-state-minister-says-deposits-secure-govt-working-on-issue",
+      "title": "Banks cyberattack reports: State minister says deposits secure, govt 'working' on issue",
+      "summary": "State Minister for Finance Bilal Azhar Kiani on Tuesday said the government was “working” on reports of cyberattacks against some banking services, assuring the public that their deposits were secure. His remarks followed reports that many digital banking services, including the digital wallets Easypaisa and JazzCash, faced disruptions for unknown reasons, inconveniencing customers. Easypaisa Digital Bank said its ap",
+      "link": "https://www.dawn.com/news/2054604/banks-cyberattack-reports-state-minister-says-deposits-secure-govt-working-on-issue",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-29T19:17:15+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
     {
       "id": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
       "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
@@ -358,6 +368,16 @@
       "region": "Pakistan"
     },
     {
+      "id": "https://tribune.com.pk/story/2648022/saudi-cabinet-authorises-signing-of-pakistan-gcc-free-trade-agreement",
+      "title": "Saudi cabinet authorises signing of draft Pakistan-GCC free trade agreement",
+      "summary": "SIFC says this marks a significant step towards strengthening trade ties, advancing regional economic integration",
+      "link": "https://tribune.com.pk/story/2648022/saudi-cabinet-authorises-signing-of-pakistan-gcc-free-trade-agreement",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-29T13:25:06+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
       "id": "https://www.brecorder.com/news/40455851/deaths-in-bangladesh-from-unrest-over-hasina-rise-to-17-ex-cricket-captain-held",
       "title": "Deaths in Bangladesh from unrest over Hasina rise to 17, ex-cricket captain held",
       "summary": "DHAKA: The death toll from violence around ousted Bangladeshi Prime Minister Sheikh Hasina’s failed return from India has risen to at least 17 people, police and doctors said on Tuesday. Among scores of arrests over Monday’s trouble was former national cricket captain Mashrafe Bin Mortaza, who had been a lawmaker for Hasina’s party, over an alleged crude bomb attack on police, lawyers said. The unrest, which spread a",
@@ -370,11 +390,11 @@
     {
       "id": "https://tribune.com.pk/story/2648021/banking-payment-apps-face-reported-disruptions-in-pakistan-as-cyber-threats-affect-banks-worldwide",
       "title": "Banking, payment apps face reported disruptions in Pakistan as cyber threats affect banks worldwide",
-      "summary": "Digital payment services face outages in Pakistan as cybersecurity incidents affect financial institutions worldwide",
+      "summary": "Easypaisa Digital Bank says application has been temporarily taken offline for system maintenance",
       "link": "https://tribune.com.pk/story/2648021/banking-payment-apps-face-reported-disruptions-in-pakistan-as-cyber-threats-affect-banks-worldwide",
       "source": "Express Tribune Business",
       "publishedAt": "2026-12-29T12:51:45+00:00",
-      "category": "Banking & Finance",
+      "category": "Trade & Exports",
       "region": "Pakistan"
     },
     {
@@ -1565,26 +1585,6 @@
       "source": "Business Recorder",
       "publishedAt": "2026-12-28T11:19:26+00:00",
       "category": "Technology & Startups",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455647/kpt-approves-digital-traffic-system-500-truck-holding-area",
-      "title": "KPT approves digital traffic system, 500-truck holding area",
-      "summary": "The Karachi Port Trust (KPT) has approved a series of measures to ease persistent traffic congestion around Karachi Port, including a digital pre-entry traffic management system, round-the-clock customs examination and a dedicated holding area for 400 to 500 trucks, following an urgent intervention by the SITE Association of Industry (SAI). The decisions were taken at a high-level meeting chaired by KPT Chairman Rear",
-      "link": "https://www.brecorder.com/news/40455647/kpt-approves-digital-traffic-system-500-truck-holding-area",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-28T11:14:55+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455646/at-least-three-terrorists-killed-in-hangu-operation-state-media",
-      "title": "At least three terrorists killed in Hangu operation: state media",
-      "summary": "At least three terrorists have been killed and several others injured during an intelligence-based operation by security forces in Ghalochina village of Hangu district, Khyber Pakhtunkhwa, state media Radio Pakistan reported on Monday citing security sources. According to the security sources, during the relentless counter-terrorism campaign under the vision “Azm-e-Istehkam,” terrorists belonging to Fitna al-Khwarij ",
-      "link": "https://www.brecorder.com/news/40455646/at-least-three-terrorists-killed-in-hangu-operation-state-media",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-28T11:09:10+00:00",
-      "category": "Trade & Exports",
       "region": "Pakistan"
     }
   ]
