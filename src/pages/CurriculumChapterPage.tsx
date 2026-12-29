@@ -1008,8 +1008,8 @@ export default function CurriculumChapterPage() {
         focusMode ? "chapter-focus-mode" : ""
       }`}
     >
-      {/* Reading Progress Bar */}
-      <div
+      {/* Reading Progress Bar — only meaningful when study material exists */}
+      {chapterContent && <div
         className="chapter-reading-progress"
         role="progressbar"
         aria-label="Chapter reading progress"
@@ -1021,7 +1021,7 @@ export default function CurriculumChapterPage() {
           className="chapter-reading-progress-fill"
           style={{ width: `${readingProgress}%` }}
         />
-      </div>
+      </div>}
 
       {/* Back navigation */}
       <Link
@@ -1362,12 +1362,48 @@ export default function CurriculumChapterPage() {
               </ReactMarkdown>
             ) : (
               <div className="chapter-reading-empty">
-                <h2>Study Material Coming Soon</h2>
+                <div className="chapter-empty-icon" aria-hidden="true">⌁</div>
+                <span className="chapter-empty-eyebrow">CHAPTER LEARNING ROADMAP</span>
+                <h2>Study material is being prepared</h2>
 
-                <p>
-                  Detailed notes, explanations, examples and learning
-                  activities for this chapter have not been added yet.
+                <p className="chapter-empty-description">
+                  The syllabus outline below is available for planning.
+                  Detailed notes and learning activities have not been added yet.
                 </p>
+
+                <section className="chapter-roadmap" aria-labelledby="chapter-roadmap-title">
+                  <div className="chapter-roadmap-heading">
+                    <div>
+                      <span>SYLLABUS OUTLINE</span>
+                      <h3 id="chapter-roadmap-title">Topics in this chapter</h3>
+                    </div>
+                    <span className="chapter-roadmap-count">
+                      {chapter.topics.length} {chapter.topics.length === 1 ? "topic" : "topics"}
+                    </span>
+                  </div>
+
+                  {chapter.topics.length > 0 ? (
+                    <ol className="chapter-roadmap-list">
+                      {chapter.topics.map((topic, index) => (
+                        <li key={`${index}-${topic}`}>
+                          <span className="chapter-roadmap-number">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="chapter-roadmap-empty">
+                      No syllabus topics have been listed for this chapter yet.
+                    </p>
+                  )}
+                </section>
+
+                <div className="chapter-content-status-note">
+                  <span className="chapter-content-status-dot" />
+                  <span>This is a syllabus outline, not completed study material.</span>
+                </div>
               </div>
             )}
           </article>

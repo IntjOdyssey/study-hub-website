@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { economicsSemesters } from "../data/economicsCurriculum";
 import { economicsCourseDetails } from "../data/economicsCourseDetails";
+import { getCourseChapterContent } from "../data/chapterContentRegistry";
 
 import {
   monetaryEconomicsChapters,
@@ -160,8 +161,21 @@ export default function CourseCurriculumPage() {
                   <h3>{chapter.title}</h3>
 
                   <p>
-                    {chapter.topics.length} topics covered
+                    {chapter.topics.length} syllabus topics
                   </p>
+
+                  <span
+                    className={`premium-chapter-material-status ${
+                      getCourseChapterContent(subjectId ?? "", chapter.number)
+                        ? "is-available"
+                        : "is-outline"
+                    }`}
+                  >
+                    <span aria-hidden="true" />
+                    {getCourseChapterContent(subjectId ?? "", chapter.number)
+                      ? "Study material available"
+                      : "Syllabus outline available"}
+                  </span>
 
                 </div>
 
