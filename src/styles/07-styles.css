@@ -1504,3 +1504,236 @@
   color: #3548b5 !important;
   opacity: 1;
 }
+
+
+/* =========================================
+   PHASE 1 — TOPIC COMPLETION & CHAPTER PROGRESS
+========================================= */
+
+.chapter-topic-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.chapter-topic-actions .chapter-topic-back-link {
+  margin: 0;
+}
+
+.topic-completion-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-primary, var(--text));
+  background: var(--surface-secondary);
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.topic-completion-button:hover {
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+  background: color-mix(in srgb, var(--primary) 7%, var(--surface-secondary));
+}
+
+.topic-completion-button > span {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.topic-completion-button.is-completed {
+  border-color: rgba(22, 163, 74, .35);
+  color: #15803d;
+  background: rgba(22, 163, 74, .09);
+}
+
+.chapter-topic-progress-summary {
+  margin: 15px 0 17px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-secondary);
+}
+
+.chapter-topic-progress-meta,
+.course-learning-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chapter-topic-progress-meta strong,
+.course-learning-progress-meta strong {
+  color: var(--text-primary, var(--text));
+  font-size: 12px;
+}
+
+.chapter-topic-progress-meta > span,
+.course-learning-progress-meta > div > span {
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.chapter-topic-progress-track,
+.course-learning-progress-track,
+.course-chapter-progress-track {
+  display: block;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.chapter-topic-progress-track {
+  margin-top: 9px;
+}
+
+.chapter-topic-progress-track > span,
+.course-learning-progress-track > span,
+.course-chapter-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #16a34a;
+  transition: width .25s ease;
+}
+
+.chapter-roadmap-completed {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  color: #fff;
+  background: #16a34a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media (max-width: 560px) {
+  .chapter-topic-actions {
+    align-items: flex-start;
+  }
+
+  .topic-completion-button {
+    width: 100%;
+  }
+
+  .chapter-topic-progress-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+
+/* Course-level and chapter-level learning progress */
+.course-learning-progress {
+  margin: 0 0 20px;
+  padding: 15px 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-secondary);
+}
+
+.course-learning-progress-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.course-learning-progress-meta > strong {
+  color: var(--primary);
+  font-size: 17px;
+}
+
+.course-learning-progress-track {
+  margin-top: 10px;
+}
+
+.course-chapter-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.course-chapter-progress > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.course-chapter-progress > div > span {
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.course-chapter-progress > div > strong {
+  color: var(--primary);
+  font-size: 10px;
+}
+
+.course-chapter-progress-track {
+  height: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-topic-progress-track > span,
+  .course-learning-progress-track > span,
+  .course-chapter-progress-track > span,
+  .topic-completion-button {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   CHAPTER READER — PROGRESS UI SURFACE MATCH
+   Keep progress controls visually integrated
+   with the chapter reading panel.
+========================================= */
+
+.chapter-topic-progress-summary {
+  background: #17243a !important;
+  border-color: rgba(130, 165, 255, 0.16) !important;
+  color: #dce6f7;
+}
+
+.chapter-topic-progress-meta strong {
+  color: #edf3ff !important;
+}
+
+.chapter-topic-progress-meta > span {
+  color: #9eafca !important;
+}
+
+.topic-completion-button {
+  background: #17243a !important;
+  border-color: rgba(130, 165, 255, 0.2) !important;
+  color: #dce6f7 !important;
+}
+
+.topic-completion-button:hover {
+  background: #1d2d48 !important;
+  border-color: rgba(130, 165, 255, 0.38) !important;
+  color: #f1f5ff !important;
+}
+
+.topic-completion-button.is-completed {
+  background: rgba(22, 163, 74, 0.14) !important;
+  border-color: rgba(22, 163, 74, 0.42) !important;
+  color: #86efac !important;
+}

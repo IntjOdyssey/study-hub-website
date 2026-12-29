@@ -32,6 +32,12 @@ import {
   economicsCourseDetails,
 } from "../data/economicsCourseDetails";
 
+import {
+  getChapterTopicProgress,
+  isTopicCompleted,
+  setTopicCompleted,
+} from "../data/topicProgress";
+
 /* Clean Markdown heading text */
 function cleanHeadingText(text: string): string {
   return text
@@ -817,6 +823,25 @@ export default function CurriculumChapterPage() {
       ? null
       : chapterContent;
 
+  const chapterProgress = chapter
+    ? getChapterTopicProgress(subjectId ?? "", currentNumber, chapter.topics)
+    : { completed: 0, total: 0, percentage: 0 };
+  const topicCompleted = selectedTopic
+    ? isTopicCompleted(subjectId ?? "", currentNumber, selectedTopic)
+    : false;
+  const [, setProgressRevision] = useState(0);
+
+  const toggleTopicCompletion = () => {
+    if (!selectedTopic) return;
+    setTopicCompleted(
+      subjectId ?? "",
+      currentNumber,
+      selectedTopic,
+      !topicCompleted
+    );
+    setProgressRevision((revision) => revision + 1);
+  };
+
   /* Table of Contents headings */
   const headings = useMemo(
     () =>
@@ -1391,12 +1416,25 @@ export default function CurriculumChapterPage() {
             }}
           >
             {topicSlug && (
-              <Link
-                to={`${chapterBasePath}/${currentNumber}`}
-                className="chapter-topic-back-link"
-              >
-                ← Back to Chapter Topics
-              </Link>
+              <div className="chapter-topic-actions">
+                <Link
+                  to={`${chapterBasePath}/${currentNumber}`}
+                  className="chapter-topic-back-link"
+                >
+                  ← Back to Chapter Topics
+                </Link>
+                {selectedTopic && displayedContent && (
+                  <button
+                    type="button"
+                    className={`topic-completion-button${topicCompleted ? " is-completed" : ""}`}
+                    onClick={toggleTopicCompletion}
+                    aria-pressed={topicCompleted}
+                  >
+                    <span aria-hidden="true">{topicCompleted ? "✓" : "○"}</span>
+                    {topicCompleted ? "Completed" : "Mark as Completed"}
+                  </button>
+                )}
+              </div>
             )}
             {topicSlug && displayedContent ? (
               <ReactMarkdown
@@ -1506,6 +1544,23 @@ export default function CurriculumChapterPage() {
                     </span>
                   </div>
 
+                  <div className="chapter-topic-progress-summary">
+                    <div className="chapter-topic-progress-meta">
+                      <strong>Chapter Progress</strong>
+                      <span>{chapterProgress.completed} of {chapterProgress.total} completed · {chapterProgress.percentage}%</span>
+                    </div>
+                    <div
+                      className="chapter-topic-progress-track"
+                      role="progressbar"
+                      aria-label="Chapter topic completion"
+                      aria-valuemin={0}
+                      aria-valuemax={chapterProgress.total}
+                      aria-valuenow={chapterProgress.completed}
+                    >
+                      <span style={{ width: `${chapterProgress.percentage}%` }} />
+                    </div>
+                  </div>
+
                   {chapter.topics.length > 0 ? (
                     <ol className="chapter-roadmap-list">
                       {chapter.topics.map((topic, index) => (
@@ -1518,6 +1573,9 @@ export default function CurriculumChapterPage() {
                               {String(index + 1).padStart(2, "0")}
                             </span>
                             <span>{topic}</span>
+                            {isTopicCompleted(subjectId ?? "", currentNumber, topic) && (
+                              <span className="chapter-roadmap-completed" aria-label="Completed">✓</span>
+                            )}
                             <span className="chapter-roadmap-topic-arrow" aria-hidden="true">↗</span>
                           </Link>
                         </li>

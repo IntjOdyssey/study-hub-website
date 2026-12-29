@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { economicsSemesters } from "../data/economicsCurriculum";
@@ -10,6 +11,12 @@ import {
   monetaryEconomicsStudyPlan,
 } from "../data/monetaryEconomicsCurriculum";
 
+import {
+  getChapterTopicProgress,
+  getCourseTopicProgress,
+  subscribeToTopicProgress,
+} from "../data/topicProgress";
+
 function createCourseSlug(title: string): string {
   return title
     .toLowerCase()
@@ -19,6 +26,12 @@ function createCourseSlug(title: string): string {
 
 export default function CourseCurriculumPage() {
   const { subjectId } = useParams();
+  const [, setProgressRevision] = useState(0);
+
+  useEffect(
+    () => subscribeToTopicProgress(() => setProgressRevision((revision) => revision + 1)),
+    []
+  );
 
   const allCourses = economicsSemesters.flatMap(
     (semester) => semester.courses
@@ -37,6 +50,8 @@ export default function CourseCurriculumPage() {
   const chapters = isMonetaryEconomics
     ? monetaryEconomicsChapters
     : details?.chapters ?? [];
+
+  const courseProgress = getCourseTopicProgress(subjectId ?? "", chapters);
 
   if (!course) {
     return (
@@ -124,6 +139,28 @@ export default function CourseCurriculumPage() {
 
         </div>
 
+        {courseProgress.total > 0 && (
+          <div className="course-learning-progress">
+            <div className="course-learning-progress-meta">
+              <div>
+                <strong>Overall Course Progress</strong>
+                <span>{courseProgress.completed} of {courseProgress.total} topics completed</span>
+              </div>
+              <strong>{courseProgress.percentage}%</strong>
+            </div>
+            <div
+              className="course-learning-progress-track"
+              role="progressbar"
+              aria-label="Overall course topic completion"
+              aria-valuemin={0}
+              aria-valuemax={courseProgress.total}
+              aria-valuenow={courseProgress.completed}
+            >
+              <span style={{ width: `${courseProgress.percentage}%` }} />
+            </div>
+          </div>
+        )}
+
         {chapters.length > 0 ? (
 
           <div className="premium-chapters-grid">
@@ -163,6 +200,25 @@ export default function CourseCurriculumPage() {
                   <p>
                     {chapter.topics.length} syllabus topics
                   </p>
+
+                  {(() => {
+                    const progress = getChapterTopicProgress(
+                      subjectId ?? "",
+                      chapter.number,
+                      chapter.topics
+                    );
+                    return (
+                      <div className="course-chapter-progress">
+                        <div>
+                          <span>{progress.completed}/{progress.total} topics</span>
+                          <strong>{progress.percentage}%</strong>
+                        </div>
+                        <span className="course-chapter-progress-track">
+                          <span style={{ width: `${progress.percentage}%` }} />
+                        </span>
+                      </div>
+                    );
+                  })()}
 
                   <span
                     className={`premium-chapter-material-status ${
