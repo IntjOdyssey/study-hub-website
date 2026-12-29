@@ -1,92 +1,142 @@
 {
-  "fetchedAt": "2026-12-29T15:04:17.485970+00:00",
-  "latestArticleAt": "2026-12-29T14:59:26+00:00",
+  "fetchedAt": "2026-12-29T15:52:59.437737+00:00",
+  "latestArticleAt": "2026-12-29T15:50:21+00:00",
   "feedStatus": {
     "configured": 11,
-    "successful": 10,
+    "successful": 8,
     "failed": [
+      "Dawn Business",
+      "Dawn Pakistan",
       "International Monetary Fund"
     ],
     "sources": [
       {
         "name": "Dawn Business",
-        "status": "ok",
-        "articleCount": 30,
-        "newestArticleAt": "2026-12-29T14:59:26+00:00",
-        "checkedAt": "2026-12-29T15:04:10.688205+00:00"
+        "status": "failed",
+        "error": "HTTP Error 403: Forbidden",
+        "checkedAt": "2026-12-29T15:52:44.320928+00:00"
       },
       {
         "name": "Dawn Pakistan",
-        "status": "ok",
-        "articleCount": 13,
-        "newestArticleAt": "2026-12-29T14:59:26+00:00",
-        "checkedAt": "2026-12-29T15:04:10.787348+00:00"
+        "status": "failed",
+        "error": "HTTP Error 403: Forbidden",
+        "checkedAt": "2026-12-29T15:52:48.962947+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2026-12-29T14:54:15+00:00",
-        "checkedAt": "2026-12-29T15:04:10.844795+00:00"
+        "newestArticleAt": "2026-12-29T15:50:21+00:00",
+        "checkedAt": "2026-12-29T15:52:53.530618+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 23,
         "newestArticleAt": "2026-12-29T07:26:21+00:00",
-        "checkedAt": "2026-12-29T15:04:10.923482+00:00"
+        "checkedAt": "2026-12-29T15:52:53.577349+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-23T17:09:34+00:00",
-        "checkedAt": "2026-12-29T15:04:11.047240+00:00"
+        "checkedAt": "2026-12-29T15:52:53.604686+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-21T21:00:00+00:00",
-        "checkedAt": "2026-12-29T15:04:11.099744+00:00"
+        "checkedAt": "2026-12-29T15:52:53.629860+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2026-12-29T15:04:11.134376+00:00"
+        "checkedAt": "2026-12-29T15:52:53.662078+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-29T15:04:11.570331+00:00"
+        "checkedAt": "2026-12-29T15:52:53.954541+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 33,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-29T15:04:11.956163+00:00"
+        "checkedAt": "2026-12-29T15:52:54.282107+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
-        "error": "HTTP Error 429: Too Many Requests",
-        "checkedAt": "2026-12-29T15:04:12.190625+00:00"
+        "error": "HTTP Error 404: Not Found",
+        "checkedAt": "2026-12-29T15:52:54.494268+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-29T15:04:17.235766+00:00"
+        "checkedAt": "2026-12-29T15:52:59.275618+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.brecorder.com/news/40455863/trump-confirms-exchange-of-1400-prisoners-in-russia-ukraine-war",
+      "title": "Trump confirms exchange of 1,400 prisoners in Russia-Ukraine war",
+      "summary": "WEST PALM BEACH: US President Donald Trump said Tuesday that Russia and Ukraine will exchange a total of 1,400 prisoners of war this week, adding that the swap will happen in Belarus. The move comes after a US-brokered deal, Trump said on his Truth Social platform. He added that the prisoners will be exchanged and freed “on December 30th and 31st, and are expected to be HOME in time for the New Year.” But news of the",
+      "link": "https://www.brecorder.com/news/40455863/trump-confirms-exchange-of-1400-prisoners-in-russia-ukraine-war",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-29T15:50:21+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455843/intra-day-update-rupee-records-gain-against-us-dollar",
+      "title": "Rupee registers gain against US dollar",
+      "summary": "PKR vs USD Exchange Rate Chart @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'); #pkr-chart-embed { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; max-width: 1000px; width: 100%; margin: 24px auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 10px ",
+      "link": "https://www.brecorder.com/news/40455843/intra-day-update-rupee-records-gain-against-us-dollar",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-29T15:35:48+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455845/pakistan-to-cut-industrial-power-tariff-to-rs2520-per-unit-from-january",
+      "title": "Pakistan to cut industrial power tariff to Rs25.20 per unit from January",
+      "summary": "Pakistan will reduce electricity tariffs for industrial consumers to 9 cents, or Rs25.20 per unit, from January 2027, Prime Minister Shehbaz Sharif said on Tuesday, as the government seeks to lower production costs and boost exports. The industrial electricity package will take effect next month and is aimed at increasing investment, production and employment, he said, addressing a ceremony in this regard in Islamaba",
+      "link": "https://www.brecorder.com/news/40455845/pakistan-to-cut-industrial-power-tariff-to-rs2520-per-unit-from-january",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-29T15:27:54+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40454985/pakistan-in-2026-political-challenges-institutional-change-and-new-diplomatic-ground",
+      "title": "Pakistan in 2026: political challenges, institutional change, and new diplomatic ground",
+      "summary": "Pakistan’s political landscape in 2026 was shaped by a mix of confrontation, institutional transformation, and diplomatic engagement, as the government grappled with a prolonged standoff with the opposition, major changes to the country’s constitutional and military structures, and tensions within the ruling coalition. Yet, amid domestic political challenges, Islamabad also emerged on the international stage as a key",
+      "link": "https://www.brecorder.com/news/40454985/pakistan-in-2026-political-challenges-institutional-change-and-new-diplomatic-ground",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-29T15:25:37+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455862/us-stocks-flat-as-markets-little-moved-by-cuba-attack",
+      "title": "US stocks flat as markets little moved by Cuba attack",
+      "summary": "NEW YORK: Wall Street stocks were little changed early Tuesday as fallout from the US military strike of Cuba dominated headlines but didn’t significantly affect financial markets. Cuba remained defiant after US President Donald Trump ordered predawn strikes Monday, with President Miguez-Diaz telling a crowd, “Nobody here surrenders, damn it!” The UN Security Council will hold an emergency meeting later Tuesday. But ",
+      "link": "https://www.brecorder.com/news/40455862/us-stocks-flat-as-markets-little-moved-by-cuba-attack",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-29T15:19:32+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
     {
       "id": "https://www.dawn.com/news/2054565/govt-announces-power-relief-package-for-industries-in-bid-to-boost-exports",
       "title": "Govt announces power relief package for industries in bid to boost exports",
@@ -158,16 +208,6 @@
       "region": "Pakistan"
     },
     {
-      "id": "https://www.brecorder.com/news/40455843/intra-day-update-rupee-records-gain-against-us-dollar",
-      "title": "Rupee registers gain against US dollar",
-      "summary": "PKR vs USD Exchange Rate Chart @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'); #pkr-chart-embed { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; max-width: 1000px; width: 100%; margin: 24px auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 10px ",
-      "link": "https://www.brecorder.com/news/40455843/intra-day-update-rupee-records-gain-against-us-dollar",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T14:14:02+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
       "id": "https://www.brecorder.com/news/40455855/most-gulf-bourses-rise-despite-us-iran-tensions-shipping-attacks",
       "title": "Most Gulf bourses rise despite U.S.-Iran tensions, shipping attacks",
       "summary": "Most Gulf stock markets closed higher on Tuesday, despite the US-Iran standoff, renewed attacks on key shipping routes and fresh clashes between Saudi Arabia and Houthis. Iran on Monday ruled out negotiations with the US, while the US military said it had destroyed an Iranian sea drone suspected of trying to mine the Strait of Hormuz. Two tankers transiting the Strait of Hormuz were hit off Oman on Monday, the United",
@@ -205,16 +245,6 @@
       "source": "Business Recorder",
       "publishedAt": "2026-12-29T13:14:52+00:00",
       "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455845/pakistan-to-cut-industrial-power-tariff-to-rs2520-per-unit-from-january",
-      "title": "Pakistan to cut industrial power tariff to Rs25.20 per unit from January",
-      "summary": "Pakistan will reduce electricity tariffs for industrial consumers to 9 cents, or Rs25.20 per unit, from January 2027, Prime Minister Shehbaz Sharif said on Tuesday, as the government seeks to lower production costs and boost exports. The industrial electricity package will take effect next month and is aimed at increasing investment, production and employment, he said, addressing a ceremony in this regard in Islamaba",
-      "link": "https://www.brecorder.com/news/40455845/pakistan-to-cut-industrial-power-tariff-to-rs2520-per-unit-from-january",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T12:50:06+00:00",
-      "category": "Energy & Commodities",
       "region": "Pakistan"
     },
     {
@@ -1555,36 +1585,6 @@
       "source": "Dawn Business",
       "publishedAt": "2026-12-28T03:17:20+00:00",
       "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054299/kabul-hasnt-pulled-out-of-pakistan-peace-talks-says-muttaqi",
-      "title": "Kabul hasn’t pulled out of Pakistan peace talks, says Muttaqi",
-      "summary": "KARACHI: Afgha­ni­stan has not withdrawn from negotiations to end hostilities with Pakistan, but Islamabad’s demands are unacceptable and uni­mplementable, Taliban For­­eign Minister Amir Khan Muttaqi has told Al Jazeera. The two neighbours have been locked in a cycle of cross-border attacks since late last year, with the fighting killing dozens of people on both sides and disrupting trade and travel. A truce was neg",
-      "link": "https://www.dawn.com/news/2054299/kabul-hasnt-pulled-out-of-pakistan-peace-talks-says-muttaqi",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-28T02:36:32+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054316/sbp-chief-says-pakistans-economy-now-better-placed-to-sustain-growth",
-      "title": "SBP chief says Pakistan's economy now better placed to sustain growth",
-      "summary": "In this file photo, State Bank of Pakistan Governor Jameel Ahmed speaks at the Reuters NEXT Asia Conference on July 9. — Photo courtesy SBP/Facebook/File",
-      "link": "https://www.dawn.com/news/2054316/sbp-chief-says-pakistans-economy-now-better-placed-to-sustain-growth",
-      "source": "Dawn Business",
-      "publishedAt": "2026-12-28T02:25:16+00:00",
-      "category": "Banking & Finance",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2647806/brent-futures-edge-lower-as-hopes-of-us-iran-talks-offset-tanker-attacks",
-      "title": "Brent futures edge lower as hopes of US-Iran talks offset tanker attacks",
-      "summary": "Brent futures down 13 cents, or 0.14% at $90.67 a barrel at 10:10am PKT; US WTI up 12 cents, or 0.15%, at $81.04",
-      "link": "https://tribune.com.pk/story/2647806/brent-futures-edge-lower-as-hopes-of-us-iran-talks-offset-tanker-attacks",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-28T02:13:19+00:00",
-      "category": "Business & Corporate",
       "region": "Pakistan"
     }
   ]
