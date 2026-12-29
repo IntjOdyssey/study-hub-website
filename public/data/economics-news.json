@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-29T17:20:51.962562+00:00",
-  "latestArticleAt": "2026-12-29T17:13:18+00:00",
+  "fetchedAt": "2026-12-29T18:04:48.930902+00:00",
+  "latestArticleAt": "2026-12-29T17:59:57+00:00",
   "feedStatus": {
     "configured": 11,
     "successful": 10,
@@ -12,88 +12,108 @@
         "name": "Dawn Business",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2026-12-29T16:59:13+00:00",
-        "checkedAt": "2026-12-29T17:20:43.795147+00:00"
+        "newestArticleAt": "2026-12-29T17:54:59+00:00",
+        "checkedAt": "2026-12-29T18:04:40.351498+00:00"
       },
       {
         "name": "Dawn Pakistan",
         "status": "ok",
         "articleCount": 13,
         "newestArticleAt": "2026-12-29T16:02:10+00:00",
-        "checkedAt": "2026-12-29T17:20:43.941150+00:00"
+        "checkedAt": "2026-12-29T18:04:40.535158+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2026-12-29T17:13:18+00:00",
-        "checkedAt": "2026-12-29T17:20:44.022838+00:00"
+        "newestArticleAt": "2026-12-29T17:59:57+00:00",
+        "checkedAt": "2026-12-29T18:04:40.836998+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 23,
         "newestArticleAt": "2026-12-29T11:45:02+00:00",
-        "checkedAt": "2026-12-29T17:20:44.150534+00:00"
+        "checkedAt": "2026-12-29T18:04:40.994583+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-29T09:10:51+00:00",
-        "checkedAt": "2026-12-29T17:20:44.244908+00:00"
+        "checkedAt": "2026-12-29T18:04:41.178557+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-21T21:00:00+00:00",
-        "checkedAt": "2026-12-29T17:20:44.392308+00:00"
+        "checkedAt": "2026-12-29T18:04:41.316713+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2026-12-29T17:20:44.451919+00:00"
+        "checkedAt": "2026-12-29T18:04:41.394105+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-29T17:20:44.977139+00:00"
+        "checkedAt": "2026-12-29T18:04:41.871461+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 33,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-29T17:20:45.612223+00:00"
+        "checkedAt": "2026-12-29T18:04:43.392286+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2026-12-29T17:20:45.955737+00:00"
+        "checkedAt": "2026-12-29T18:04:43.712596+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-29T17:20:51.303841+00:00"
+        "checkedAt": "2026-12-29T18:04:48.632853+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.brecorder.com/news/40455871/apns-congratulates-mazhar-abbas-on-election-as-karachi-press-club-president",
+      "title": "APNS congratulates Mazhar Abbas on election as Karachi Press Club president",
+      "summary": "The All Pakistan Newspapers Society (APNS) has congratulated senior journalist Mazhar Abbas on his election as President of the Karachi Press Club (KPC). In a statement, APNS President Senator Sarmad Ali and Secretary General Mohammad Ather Kazi said Abbas and his panel had secured a thumping majority in the KPC annual elections, with the Democrats Panel achieving a clean sweep. They said Abbas’s election reflected t",
+      "link": "https://www.brecorder.com/news/40455871/apns-congratulates-mazhar-abbas-on-election-as-karachi-press-club-president",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-29T17:59:57+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054584/hafizabad-wheat-scandal-caused-a-loss-of-rs6bn-to-national-exchequer-na-panel-told",
+      "title": "Hafizabad wheat scandal caused a loss of Rs6bn to national exchequer, NA panel told",
+      "summary": "ISLAMABAD: The Hafizabad wheat scandal caused a loss of Rs6 billion to the national exchequer, the food ministry told a National Assembly panel on Tuesday. Last month, the FIA launched an inquiry after reports of the alleged theft of thousands of wheat bags from the stores of Pakistan Agricultural Storage and Services Corporation (Passco) in Hafizabad. On Tuesday, the National Assembly Standing Committee on National ",
+      "link": "https://www.dawn.com/news/2054584/hafizabad-wheat-scandal-caused-a-loss-of-rs6bn-to-national-exchequer-na-panel-told",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-29T17:54:59+00:00",
+      "category": "Agriculture & Food",
+      "region": "Pakistan"
+    },
     {
       "id": "https://www.brecorder.com/news/40455869/govt-hikes-petrol-price-by-re1-cuts-diesel-rate-by-re1-per-litre",
       "title": "Govt hikes petrol price by Re1, cuts diesel rate by Re1 per litre",
       "summary": "Pakistan government increased the price of petrol by Re1 to Rs306 per litre and decreased the diesel rate by Re1 to Rs313 per litre, effective for Wednesday, December 30, 2026. The Oil and Gas Regulatory Authority (OGRA) announced the revised prices in a press release on Tuesday, saying they were determined under the petroleum products pricing mechanism approved by the federal government. Full-Tank Calculator — Pakis",
       "link": "https://www.brecorder.com/news/40455869/govt-hikes-petrol-price-by-re1-cuts-diesel-rate-by-re1-per-litre",
       "source": "Business Recorder",
-      "publishedAt": "2026-12-29T17:13:18+00:00",
+      "publishedAt": "2026-12-29T17:20:02+00:00",
       "category": "Energy & Commodities",
       "region": "Pakistan"
     },
@@ -1565,26 +1585,6 @@
       "source": "Dawn Pakistan",
       "publishedAt": "2026-12-28T05:12:40+00:00",
       "category": "Agriculture & Food",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054213/growers-face-losses-as-dera-sugar-mills-remain-closed",
-      "title": "Growers face losses as Dera sugar mills remain closed",
-      "summary": "DERA ISMAIL KHAN: Farmers here on Sunday said that the closure of four sugar mills here was causing financial losses to them and urged the authorities to reopen the mills to resume sugarcane procurement and crushing. Talking to Dawn , Malik Iqbal Khar, a representative of the sugarcane growers, said the official sugarcane price in Punjab was fixed at Rs400 per 40kg, while sugar mills in Dera purchased the crop at Rs3",
-      "link": "https://www.dawn.com/news/2054213/growers-face-losses-as-dera-sugar-mills-remain-closed",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-28T05:10:16+00:00",
-      "category": "Agriculture & Food",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054233/chishtians-water-supply-temporarily-restored-after-protests",
-      "title": "Chishtian’s water supply temporarily restored after protests",
-      "summary": "BAHAWALNAGAR: After a four-day water supply outage, intense public pressure forced the Chishtian Municipal Committee (MC) to restore the city’s water supply by paying outstanding dues of Multan Electric Power Company (Mepco), however, this relief may be temporary as future disconnections are likely if further payments are not made next month, Dawn has learnt. Scores of residents reported that the MC had failed to pay",
-      "link": "https://www.dawn.com/news/2054233/chishtians-water-supply-temporarily-restored-after-protests",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-28T05:10:07+00:00",
-      "category": "Trade & Exports",
       "region": "Pakistan"
     }
   ]
