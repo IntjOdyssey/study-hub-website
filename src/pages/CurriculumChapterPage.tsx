@@ -11,6 +11,7 @@ import remarkGfm from "remark-gfm";
 import "katex/dist/katex.min.css";
 
 import InteractiveChart from "../components/charts/InteractiveChart";
+import LearningActivityPanel from "../components/LearningActivityPanel";
 
 import SimulationRenderer from "../components/simulations/SimulationRenderer";
 import PdfViewer from "../components/simulations/PdfViewer";
@@ -1127,51 +1128,14 @@ export default function CurriculumChapterPage() {
         </p>
       </header>
 
-      {/* Phase 1: Learning framework placeholders — no academic content added */}
-      <section
-        className="chapter-learning-framework"
-        aria-label="Chapter learning framework"
-      >
-        <div className="chapter-learning-framework-heading">
-          <div>
-            <span>CHAPTER STUDY FRAMEWORK</span>
-            <h2>Plan Your Learning</h2>
-          </div>
-          <span className="chapter-framework-status">Setup pending</span>
-        </div>
-
-        <div className="chapter-learning-framework-grid">
-          <article className="chapter-framework-card">
-            <span className="chapter-framework-icon" aria-hidden="true">◎</span>
-            <div>
-              <h3>Learning Objectives</h3>
-              <p>Specific objectives will be displayed here when they are added for this chapter.</p>
-            </div>
-            <span className="chapter-framework-card-status">Not configured</span>
-          </article>
-
-          <article className="chapter-framework-card">
-            <span className="chapter-framework-icon" aria-hidden="true">◇</span>
-            <div>
-              <h3>Expected Learning Outcomes</h3>
-              <p>Measurable learning outcomes will be listed here when verified course information is available.</p>
-            </div>
-            <span className="chapter-framework-card-status">Not configured</span>
-          </article>
-
-          <article className="chapter-framework-card">
-            <span className="chapter-framework-icon" aria-hidden="true">✓</span>
-            <div>
-              <h3>Self-Assessment</h3>
-              <p>Practice questions and knowledge checks will appear here after they are prepared.</p>
-            </div>
-            <span className="chapter-framework-card-status">Coming later</span>
-          </article>
-        </div>
-        <p className="chapter-framework-note">
-          These are learning-section placeholders only. No objectives, outcomes, or assessment questions have been added.
-        </p>
-      </section>
+      {/* Phase 1: Learning objectives and self-assessment */}
+      {!topicSlug && (
+        <LearningActivityPanel
+          subjectId={subjectId ?? ""}
+          chapterNumber={currentNumber}
+          mode="objectives"
+        />
+      )}
 
       {/* Reading controls toolbar */}
       <div
@@ -1595,6 +1559,15 @@ export default function CurriculumChapterPage() {
               </div>
             )}
           </article>
+
+          {/* Self-assessment is intentionally placed at the end of the chapter */}
+          {!topicSlug && (
+            <LearningActivityPanel
+              subjectId={subjectId ?? ""}
+              chapterNumber={currentNumber}
+              mode="assessment"
+            />
+          )}
 
           {/* Previous / Next chapter navigation */}
           <nav className="chapter-navigation" aria-label="Chapter navigation">

@@ -1,0 +1,503 @@
+/* =========================================
+   PHASE 1 — LEARNING OBJECTIVES & ASSESSMENT
+========================================= */
+
+.learning-activities-panel {
+  width: min(100%, 1180px);
+  margin: 0 auto 22px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text-primary, var(--text));
+  background: var(--surface);
+}
+
+.learning-activities-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.learning-activities-heading > div > span {
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.learning-activities-heading h2 {
+  margin: 5px 0 4px;
+  color: var(--text-primary, var(--text));
+  font-size: 19px;
+}
+
+.learning-activities-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.learning-activities-status {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: var(--surface-secondary);
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.learning-activities-status.is-demo {
+  border-color: rgba(217, 119, 6, .25);
+  color: #d97706;
+  background: rgba(217, 119, 6, .08);
+}
+
+.learning-activities-empty {
+  padding: 17px;
+  border: 1px dashed var(--border);
+  border-radius: 11px;
+  color: var(--text-secondary);
+  background: var(--surface-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.learning-objectives-block,
+.self-assessment-block {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-secondary);
+}
+
+.self-assessment-block {
+  margin-top: 13px;
+}
+
+.learning-activity-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.learning-activity-section-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
+  border-radius: 10px;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
+.learning-activity-section-heading h3 {
+  margin: 0 0 3px;
+  color: var(--text-primary, var(--text));
+  font-size: 13px;
+}
+
+.learning-activity-section-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.learning-objective-list {
+  display: grid;
+  gap: 7px;
+}
+
+.learning-objective-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-primary, var(--text));
+  background: var(--surface);
+  text-align: left;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+
+.learning-objective-item > svg {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+
+.learning-objective-item:hover {
+  border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+}
+
+.learning-objective-item.is-checked {
+  border-color: rgba(22, 163, 74, .32);
+  background: rgba(22, 163, 74, .07);
+}
+
+.learning-objective-item.is-checked > svg {
+  color: #16a34a;
+}
+
+.learning-quiz-question {
+  min-width: 0;
+  margin: 13px 0 0;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.learning-quiz-question legend {
+  max-width: 100%;
+  padding: 0 4px;
+  color: var(--text-primary, var(--text));
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.learning-quiz-question legend > span {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--primary);
+  font-size: 10px;
+  letter-spacing: .4px;
+}
+
+.learning-quiz-options {
+  display: grid;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.learning-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  background: var(--surface);
+  font-size: 11px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.learning-quiz-option input {
+  flex: 0 0 auto;
+  accent-color: var(--primary);
+}
+
+.learning-quiz-option > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.learning-quiz-option.is-selected {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  color: var(--text-primary, var(--text));
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+}
+
+.learning-quiz-option.is-correct {
+  border-color: rgba(22, 163, 74, .42);
+  color: #15803d;
+  background: rgba(22, 163, 74, .08);
+}
+
+.learning-quiz-option.is-incorrect {
+  border-color: rgba(220, 38, 38, .38);
+  color: #dc2626;
+  background: rgba(220, 38, 38, .06);
+}
+
+.learning-quiz-option > svg {
+  flex: 0 0 auto;
+  color: #16a34a;
+}
+
+.learning-quiz-explanation {
+  margin: 9px 0 0;
+  padding: 9px 10px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 7px 7px 0;
+  color: var(--text-secondary);
+  background: var(--surface);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.learning-quiz-submit-row,
+.learning-quiz-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.learning-quiz-submit-row > span {
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.learning-quiz-submit-button,
+.learning-quiz-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid var(--primary);
+  border-radius: 9px;
+  color: #fff;
+  background: var(--primary);
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.learning-quiz-submit-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.learning-quiz-secondary-button {
+  border-color: var(--border);
+  color: var(--text-primary, var(--text));
+  background: var(--surface);
+}
+
+.learning-quiz-result {
+  padding: 13px;
+  border: 1px solid rgba(22, 163, 74, .25);
+  border-radius: 10px;
+  background: rgba(22, 163, 74, .07);
+}
+
+.learning-quiz-result > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.learning-quiz-result > div > span,
+.learning-quiz-result small {
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.learning-quiz-result strong {
+  color: #16a34a;
+  font-size: 18px;
+}
+
+.learning-activities-disclaimer {
+  margin: 12px 2px 0;
+  color: var(--text-secondary);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+@media (max-width: 620px) {
+  .learning-activities-panel {
+    padding: 14px;
+  }
+
+  .learning-activities-heading {
+    flex-direction: column;
+  }
+
+  .learning-objectives-block,
+  .self-assessment-block {
+    padding: 12px;
+  }
+
+  .learning-quiz-submit-row,
+  .learning-quiz-result {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .learning-quiz-submit-button,
+  .learning-quiz-secondary-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learning-objective-item {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   COLLAPSIBLE LEARNING SECTIONS
+========================================= */
+
+.learning-activities-panel.is-collapsible {
+  padding: 0;
+  overflow: hidden;
+}
+
+.learning-activities-panel.is-assessment {
+  margin-top: 22px;
+  margin-bottom: 20px;
+}
+
+.learning-activities-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 17px 20px;
+  border: 0;
+  color: var(--text-primary, var(--text));
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.learning-activities-toggle:hover {
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+}
+
+.learning-activities-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -3px;
+}
+
+.learning-activities-toggle-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.learning-activities-toggle-copy > span {
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.learning-activities-toggle-copy > strong {
+  color: var(--text-primary, var(--text));
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.learning-activities-toggle-copy > small {
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.learning-activities-chevron {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-secondary);
+  background: var(--surface-secondary);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.learning-activities-chevron.is-open {
+  transform: rotate(180deg);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.learning-activities-toggle:hover .learning-activities-chevron {
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.learning-activities-collapsible-content {
+  padding: 0 16px 16px;
+}
+
+.learning-activities-collapsible-content .learning-objectives-block,
+.learning-activities-collapsible-content .self-assessment-block {
+  margin: 0;
+}
+
+.learning-activities-collapsible-content .learning-activities-disclaimer {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .learning-activities-toggle {
+    padding: 15px;
+  }
+
+  .learning-activities-toggle-copy > strong {
+    font-size: 14px;
+  }
+
+  .learning-activities-collapsible-content {
+    padding: 0 11px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learning-activities-toggle,
+  .learning-activities-chevron {
+    transition: none;
+  }
+}
+
+
+/* Refined toggle chevron icon */
+.learning-activities-chevron {
+  border-radius: 10px;
+  color: var(--text-secondary);
+  background: var(--surface-secondary);
+  transition:
+    transform .22s ease,
+    color .18s ease,
+    border-color .18s ease,
+    background .18s ease;
+}
+
+.learning-activities-chevron svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.learning-activities-toggle:hover .learning-activities-chevron {
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+  background: color-mix(in srgb, var(--primary) 7%, var(--surface-secondary));
+}
+
+.learning-activities-chevron.is-open {
+  transform: rotate(180deg);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+}
