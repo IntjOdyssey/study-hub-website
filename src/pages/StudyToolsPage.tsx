@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import katex from "katex";
+import "katex/dist/katex.min.css";
 import "../styles/study-tools-polish.css";
 import {
   BookOpen,
@@ -226,242 +228,218 @@ function ResultCard({
    1. ECONOMICS CALCULATOR
 ========================================= */
 
+type EconField = { key: string; label: string; initial: string };
+type EconTool = {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  formula: string;
+  fields: EconField[];
+  calculate: (v: Record<string, number>) => { value: string; detail: string };
+};
+
+const economicsTools: EconTool[] = [
+  {
+    id: "inflation", title: "Inflation Rate", category: "Macroeconomics",
+    description: "Measure the percentage change in the price index between two periods.",
+    formula: "\\text{Inflation Rate} = \\frac{\\text{Current CPI} - \\text{Previous CPI}}{\\text{Previous CPI}} \\times 100",
+    fields: [{key:"previous",label:"Previous CPI",initial:"100"},{key:"current",label:"Current CPI",initial:"115"}],
+    calculate:v=>({value:`${((v.current-v.previous)/v.previous*100).toFixed(4)}%`,detail:"Prices increased or decreased by this percentage relative to the previous period."})
+  },
+  {
+    id: "gdp", title: "GDP Growth Rate", category: "Macroeconomics",
+    description: "Calculate the percentage change in GDP between two periods.",
+    formula: "\\text{GDP Growth} = \\frac{\\text{Current GDP} - \\text{Previous GDP}}{\\text{Previous GDP}} \\times 100",
+    fields: [{key:"previous",label:"Previous GDP",initial:"250"},{key:"current",label:"Current GDP",initial:"275"}],
+    calculate:v=>({value:`${((v.current-v.previous)/v.previous*100).toFixed(4)}%`,detail:"Positive growth indicates an increase in measured output; negative growth indicates a contraction."})
+  },
+  {
+    id: "realgdp", title: "Real GDP", category: "Macroeconomics",
+    description: "Convert nominal GDP into real GDP using the GDP deflator.",
+    formula: "\\text{Real GDP} = \\frac{\\text{Nominal GDP}}{\\text{GDP Deflator}/100}",
+    fields: [{key:"nominal",label:"Nominal GDP",initial:"500"},{key:"deflator",label:"GDP Deflator",initial:"125"}],
+    calculate:v=>({value:v.nominal/(v.deflator/100)+"",detail:"Real GDP is expressed at the prices of the deflator's base year."})
+  },
+  {
+    id: "unemployment", title: "Unemployment Rate", category: "Macroeconomics",
+    description: "Calculate unemployed people as a share of the labour force.",
+    formula: "\\text{Unemployment Rate} = \\frac{\\text{Unemployed}}{\\text{Labour Force}} \\times 100",
+    fields: [{key:"unemployed",label:"Number unemployed",initial:"5"},{key:"labour",label:"Labour force",initial:"100"}],
+    calculate:v=>({value:`${v.unemployed/v.labour*100}%`,detail:"Share of the labour force that is unemployed."})
+  },
+  {
+    id: "demand", title: "Price Elasticity of Demand", category: "Microeconomics",
+    description: "Use the midpoint method to estimate quantity responsiveness to a price change.",
+    formula: "E_d = \\frac{\\%\\Delta Q_d\\;(\\text{midpoint})}{\\%\\Delta P\\;(\\text{midpoint})}",
+    fields: [{key:"q1",label:"Original quantity",initial:"100"},{key:"q2",label:"New quantity",initial:"80"},{key:"p1",label:"Original price",initial:"10"},{key:"p2",label:"New price",initial:"12"}],
+    calculate:v=>{const e=((v.q2-v.q1)/((v.q2+v.q1)/2))/((v.p2-v.p1)/((v.p2+v.p1)/2));return {value:e.toFixed(4),detail:`Absolute elasticity: ${Math.abs(e).toFixed(4)} — ${Math.abs(e)>1?"elastic":Math.abs(e)<1?"inelastic":"unit elastic"} demand.`}}
+  },
+  {
+    id: "supply", title: "Price Elasticity of Supply", category: "Microeconomics",
+    description: "Measure the responsiveness of quantity supplied to a price change.",
+    formula: "E_s = \\frac{\\%\\Delta Q_s\\;(\\text{midpoint})}{\\%\\Delta P\\;(\\text{midpoint})}",
+    fields: [{key:"q1",label:"Original quantity supplied",initial:"50"},{key:"q2",label:"New quantity supplied",initial:"70"},{key:"p1",label:"Original price",initial:"10"},{key:"p2",label:"New price",initial:"12"}],
+    calculate:v=>{const e=((v.q2-v.q1)/((v.q2+v.q1)/2))/((v.p2-v.p1)/((v.p2+v.p1)/2));return {value:e.toFixed(4),detail:`Supply is ${e>1?"elastic":e<1?"inelastic":"unit elastic"} over the measured range.`}}
+  },
+  {
+    id: "income", title: "Income Elasticity of Demand", category: "Microeconomics",
+    description: "Estimate how quantity demanded responds to a change in consumer income.",
+    formula: "E_y = \\frac{\\%\\Delta Q_d\\;(\\text{midpoint})}{\\%\\Delta Y\\;(\\text{midpoint})}",
+    fields: [{key:"q1",label:"Original quantity",initial:"100"},{key:"q2",label:"New quantity",initial:"120"},{key:"y1",label:"Original income",initial:"1000"},{key:"y2",label:"New income",initial:"1200"}],
+    calculate:v=>{const e=((v.q2-v.q1)/((v.q2+v.q1)/2))/((v.y2-v.y1)/((v.y2+v.y1)/2));return {value:e.toFixed(4),detail:e<0?"Inferior good (negative income elasticity).":e>1?"Normal luxury good (elastic to income).":e>0?"Normal necessity (positive income elasticity).":"Zero income responsiveness."}}
+  },
+  {
+    id: "cross", title: "Cross Elasticity of Demand", category: "Microeconomics",
+    description: "Measure how demand for one good responds to a price change in another good.",
+    formula: "E_{xy} = \\frac{\\%\\Delta Q_x\\;(\\text{midpoint})}{\\%\\Delta P_y\\;(\\text{midpoint})}",
+    fields: [{key:"q1",label:"Original quantity of Good X",initial:"100"},{key:"q2",label:"New quantity of Good X",initial:"120"},{key:"p1",label:"Original price of Good Y",initial:"10"},{key:"p2",label:"New price of Good Y",initial:"12"}],
+    calculate:v=>{const e=((v.q2-v.q1)/((v.q2+v.q1)/2))/((v.p2-v.p1)/((v.p2+v.p1)/2));return {value:e.toFixed(4),detail:e>0?"Positive: goods are substitutes.":e<0?"Negative: goods are complements.":"Zero cross-price responsiveness."}}
+  },
+  {
+    id: "cost", title: "Marginal Cost & Average Cost", category: "Production & Cost",
+    description: "Calculate marginal cost between two output levels and average cost at the current output.",
+    formula: "MC = \\frac{\\Delta TC}{\\Delta Q},\\qquad AC = \\frac{TC}{Q}",
+    fields: [{key:"tc1",label:"Previous total cost",initial:"500"},{key:"tc2",label:"Current total cost",initial:"650"},{key:"q1",label:"Previous output",initial:"10"},{key:"q2",label:"Current output",initial:"15"}],
+    calculate:v=>({value:`MC: ${((v.tc2-v.tc1)/(v.q2-v.q1)).toFixed(4)}  |  AC: ${(v.tc2/v.q2).toFixed(4)}`,detail:"Marginal cost is the additional cost per additional unit; average cost is total cost per current unit."})
+  },
+  {
+    id: "profit", title: "Profit & Break-even Analysis", category: "Production & Cost",
+    description: "Calculate total profit and break-even output using constant unit price and variable cost.",
+    formula: "\\pi = (P-AVC)Q-FC,\\qquad Q_{BE}=\\frac{FC}{P-AVC}",
+    fields: [{key:"price",label:"Selling price per unit",initial:"50"},{key:"variable",label:"Variable cost per unit",initial:"30"},{key:"fixed",label:"Total fixed cost",initial:"1000"},{key:"quantity",label:"Units sold",initial:"80"}],
+    calculate:v=>({value:`Profit: ${((v.price-v.variable)*v.quantity-v.fixed).toFixed(2)}  |  Break-even: ${(v.fixed/(v.price-v.variable)).toFixed(2)} units`,detail:"Assumes constant selling price and variable cost per unit, with no capacity constraints."})
+  },
+  {
+    id: "cobb", title: "Cobb-Douglas Production Function", category: "Production & Cost",
+    description: "Estimate output from a Cobb-Douglas production function.",
+    formula: "Q = A K^{\\alpha}L^{\\beta}",
+    fields: [{key:"a",label:"Technology parameter (A)",initial:"1"},{key:"k",label:"Capital (K)",initial:"100"},{key:"l",label:"Labour (L)",initial:"50"},{key:"alpha",label:"Capital elasticity (α)",initial:"0.3"},{key:"beta",label:"Labour elasticity (β)",initial:"0.7"}],
+    calculate:v=>{const q=v.a*Math.pow(v.k,v.alpha)*Math.pow(v.l,v.beta);const r=v.alpha+v.beta;return {value:q.toFixed(4),detail:`Returns to scale: ${Math.abs(r-1)<1e-8?"constant":r>1?"increasing":"decreasing"} (α + β = ${r.toFixed(4)}).`}}
+  },
+  {
+    id: "multiplier", title: "Keynesian Multiplier", category: "Macroeconomics",
+    description: "Calculate the simple expenditure multiplier from the marginal propensity to consume.",
+    formula: "k = \\frac{1}{1-MPC}",
+    fields: [{key:"mpc",label:"Marginal propensity to consume (0 to 1)",initial:"0.8"}],
+    calculate:v=>({value:(1/(1-v.mpc)).toFixed(4),detail:"A one-unit autonomous spending change produces this multiple change in equilibrium income in the simple model."})
+  },
+  {
+    id: "consumption", title: "Consumption & Saving Function", category: "Macroeconomics",
+    description: "Calculate consumption and saving from autonomous consumption, MPC and disposable income.",
+    formula: "C = a + MPC\\cdot Y_d,\\qquad S=Y_d-C",
+    fields: [{key:"a",label:"Autonomous consumption (a)",initial:"100"},{key:"mpc",label:"MPC (0 to 1)",initial:"0.8"},{key:"yd",label:"Disposable income (Yd)",initial:"1000"}],
+    calculate:v=>{const c=v.a+v.mpc*v.yd;return {value:`Consumption: ${c.toFixed(2)}  |  Saving: ${(v.yd-c).toFixed(2)}`,detail:"Saving is disposable income minus consumption; it may be negative if consumption exceeds income."}}
+  },
+  {
+    id: "percapita", title: "GDP per Capita", category: "Macroeconomics",
+    description: "Calculate average GDP per person.",
+    formula: "\\text{GDP per capita}=\\frac{GDP}{\\text{Population}}",
+    fields: [{key:"gdp",label:"GDP",initial:"1000000"},{key:"population",label:"Population",initial:"50000"}],
+    calculate:v=>({value:(v.gdp/v.population).toFixed(4),detail:"An average output measure; it does not show how income is distributed."})
+  },
+  {
+    id: "national", title: "National Income (NNP at Factor Cost)", category: "Macroeconomics",
+    description: "Estimate national income from GDP using net factor income, depreciation and net indirect taxes.",
+    formula: "NNP_{FC}=GDP+NFIA- D-NIT",
+    fields: [{key:"gdp",label:"GDP at market prices",initial:"10000"},{key:"nfia",label:"Net factor income from abroad (NFIA)",initial:"200"},{key:"dep",label:"Depreciation",initial:"500"},{key:"nit",label:"Net indirect taxes",initial:"300"}],
+    calculate:v=>({value:(v.gdp+v.nfia-v.dep-v.nit).toFixed(4),detail:"Net indirect taxes = indirect taxes minus subsidies. Check that all inputs use the same currency and period."})
+  },
+  {
+    id: "tot", title: "Terms of Trade", category: "International Economics",
+    description: "Calculate the net barter terms of trade from export and import price indices.",
+    formula: "ToT=\\frac{\\text{Export Price Index}}{\\text{Import Price Index}}\\times 100",
+    fields: [{key:"export",label:"Export price index",initial:"120"},{key:"import",label:"Import price index",initial:"100"}],
+    calculate:v=>({value:`${(v.export/v.import*100).toFixed(4)}`,detail:"Above 100 means export prices have risen relative to import prices compared with the index base."})
+  },
+  {
+    id: "comparative", title: "Comparative Advantage", category: "International Economics",
+    description: "Compare opportunity costs using output per worker-hour for two goods in two countries.",
+    formula: "OC_X=\\frac{\\text{Productivity of }Y}{\\text{Productivity of }X}",
+    fields: [{key:"ax",label:"Country A: units of Good X per hour",initial:"10"},{key:"ay",label:"Country A: units of Good Y per hour",initial:"20"},{key:"bx",label:"Country B: units of Good X per hour",initial:"6"},{key:"by",label:"Country B: units of Good Y per hour",initial:"18"}],
+    calculate:v=>{const a=v.ay/v.ax,b=v.by/v.bx;return {value:`Good X: ${a<b?"Country A":"Country B"}  |  Good Y: ${a<b?"Country B":"Country A"}`,detail:`Opportunity cost of X: Country A ${a.toFixed(4)} Y; Country B ${b.toFixed(4)} Y per unit of X.`}}
+  },
+];
+
 function EconomicsCalculator() {
   const [mode, setMode] = useState("inflation");
-
-  const [values, setValues] = useState<Record<string, string>>({
-    previous: "100",
-    current: "115",
-    oldGdp: "250",
-    newGdp: "275",
-    nominal: "500",
-    deflator: "125",
-    unemployed: "5",
-    laborForce: "100",
-    oldQuantity: "100",
-    newQuantity: "80",
-    oldPrice: "10",
-    newPrice: "12",
-  });
-
-  const update = (key: string, value: string) => {
-    setValues((current) => ({ ...current, [key]: value }));
-  };
-
-  const n = (key: string) => Number(values[key]);
-
-  const valid = (...keys: string[]) =>
-    keys.every(
-      (key) =>
-        values[key].trim() !== "" &&
-        Number.isFinite(n(key))
-    );
-
-  let result: number | null = null;
-  let formula = "";
+  const active = economicsTools.find((tool) => tool.id === mode) ?? economicsTools[0];
+  const [values, setValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries(economicsTools.flatMap((tool) => tool.fields.map((field) => [field.key, field.initial])))
+  );
+  const update = (key: string, value: string) => setValues((current) => ({ ...current, [key]: value }));
+  const numbers = Object.fromEntries(active.fields.map((field) => [field.key, Number(values[field.key])])) as Record<string, number>;
+  const empty = active.fields.some((field) => values[field.key]?.trim() === "");
+  const invalid = active.fields.some((field) => !Number.isFinite(numbers[field.key]));
+  const invalidDomain =
+    (["inflation","gdp"].includes(mode) && numbers.previous <= 0) ||
+    (mode === "realgdp" && numbers.deflator <= 0) ||
+    (mode === "unemployment" && (numbers.labour <= 0 || numbers.unemployed < 0 || numbers.unemployed > numbers.labour)) ||
+    (["demand","supply","income","cross"].includes(mode) && (numbers.q1 + numbers.q2 <= 0 || numbers.p1 + numbers.p2 <= 0 || numbers.p1 === numbers.p2 || (mode === "income" && numbers.y1 + numbers.y2 <= 0) || (mode === "demand" && numbers.q1 + numbers.q2 <= 0))) ||
+    (mode === "cost" && (numbers.q2 <= numbers.q1 || numbers.q2 <= 0)) ||
+    (mode === "profit" && (numbers.price <= numbers.variable || numbers.fixed < 0 || numbers.quantity < 0)) ||
+    (mode === "cobb" && (numbers.a <= 0 || numbers.k <= 0 || numbers.l <= 0 || numbers.alpha < 0 || numbers.beta < 0)) ||
+    (["multiplier","consumption"].includes(mode) && (numbers.mpc < 0 || numbers.mpc >= 1)) ||
+    (mode === "percapita" && numbers.population <= 0) ||
+    (mode === "tot" && (numbers.import <= 0 || numbers.export < 0)) ||
+    (mode === "comparative" && Object.values(numbers).some((value) => value <= 0));
+  let result: { value: string; detail: string } | null = null;
   let error = "";
-
-  if (mode === "inflation") {
-    formula =
-      "((Current CPI − Previous CPI) ÷ Previous CPI) × 100";
-
-    if (valid("previous", "current") && n("previous") > 0) {
-      result =
-        ((n("current") - n("previous")) / n("previous")) * 100;
-    } else {
-      error = "Previous CPI must be greater than zero.";
-    }
-  } else if (mode === "gdp") {
-    formula =
-      "((New GDP − Old GDP) ÷ Old GDP) × 100";
-
-    if (valid("oldGdp", "newGdp") && n("oldGdp") > 0) {
-      result =
-        ((n("newGdp") - n("oldGdp")) / n("oldGdp")) * 100;
-    } else {
-      error = "Old GDP must be greater than zero.";
-    }
-  } else if (mode === "realgdp") {
-    formula = "Nominal GDP ÷ (GDP Deflator ÷ 100)";
-
-    if (valid("nominal", "deflator") && n("deflator") > 0) {
-      result = n("nominal") / (n("deflator") / 100);
-    } else {
-      error = "GDP deflator must be greater than zero.";
-    }
-  } else if (mode === "unemployment") {
-    formula = "(Unemployed ÷ Labour Force) × 100";
-
-    if (
-      valid("unemployed", "laborForce") &&
-      n("laborForce") > 0 &&
-      n("unemployed") >= 0 &&
-      n("unemployed") <= n("laborForce")
-    ) {
-      result = (n("unemployed") / n("laborForce")) * 100;
-    } else {
-      error = "Enter a valid labour force and unemployed value.";
-    }
-  } else {
-    formula =
-      "Midpoint % change in quantity ÷ Midpoint % change in price";
-
-    if (
-      valid(
-        "oldQuantity",
-        "newQuantity",
-        "oldPrice",
-        "newPrice"
-      ) &&
-      n("oldQuantity") + n("newQuantity") !== 0 &&
-      n("oldPrice") + n("newPrice") !== 0 &&
-      n("oldPrice") !== n("newPrice")
-    ) {
-      const qChange =
-        (n("newQuantity") - n("oldQuantity")) /
-        ((n("newQuantity") + n("oldQuantity")) / 2);
-
-      const pChange =
-        (n("newPrice") - n("oldPrice")) /
-        ((n("newPrice") + n("oldPrice")) / 2);
-
-      result = qChange / pChange;
-    } else {
-      error = "Enter valid quantity and price values.";
-    }
+  if (!empty && !invalid && !invalidDomain) {
+    try { result = active.calculate(numbers); } catch { error = "These values could not be calculated. Check the inputs."; }
+  } else if (invalidDomain) {
+    error = "Please check the input constraints: denominators and quantities must be valid, and MPC must be between 0 and 1.";
+  } else if (invalid) {
+    error = "Enter valid numeric values in all fields.";
   }
 
-  const configs: Record<
-    string,
-    { title: string; fields: [string, string][] }
-  > = {
-    inflation: {
-      title: "Inflation Rate",
-      fields: [
-        ["previous", "Previous CPI"],
-        ["current", "Current CPI"],
-      ],
-    },
-    gdp: {
-      title: "GDP Growth Rate",
-      fields: [
-        ["oldGdp", "Previous GDP"],
-        ["newGdp", "Current GDP"],
-      ],
-    },
-    realgdp: {
-      title: "Real GDP",
-      fields: [
-        ["nominal", "Nominal GDP"],
-        ["deflator", "GDP Deflator"],
-      ],
-    },
-    unemployment: {
-      title: "Unemployment Rate",
-      fields: [
-        ["unemployed", "Number unemployed"],
-        ["laborForce", "Labour force"],
-      ],
-    },
-    elasticity: {
-      title: "Price Elasticity of Demand",
-      fields: [
-        ["oldQuantity", "Original quantity"],
-        ["newQuantity", "New quantity"],
-        ["oldPrice", "Original price"],
-        ["newPrice", "New price"],
-      ],
-    },
-  };
-
-  const config = configs[mode];
-
+  const categories = [...new Set(economicsTools.map((tool) => tool.category))];
   return (
     <section>
       <SectionIntro
         title="Economics Calculator"
-        description="Calculate common macroeconomic indicators and demand elasticity using standard economic formulas."
+        description="A collection of economics formulas for macroeconomics, microeconomics, production, and international trade. Select a tool to see its inputs, formula, and worked result."
       />
-
       <div style={panelStyle}>
-        <label style={{ display: "block", maxWidth: 420, marginBottom: 20 }}>
-          <span style={labelStyle}>Select calculation</span>
-
-          <select
-            value={mode}
-            onChange={(e) => setMode(e.target.value)}
-            style={inputStyle}
-          >
-            <option value="inflation">Inflation Rate</option>
-            <option value="gdp">GDP Growth Rate</option>
-            <option value="realgdp">Real GDP</option>
-            <option value="unemployment">Unemployment Rate</option>
-            <option value="elasticity">Price Elasticity of Demand</option>
+        <label style={{ display: "block", maxWidth: 520, marginBottom: 20 }}>
+          <span style={labelStyle}>Select calculator</span>
+          <select value={mode} onChange={(e) => setMode(e.target.value)} style={inputStyle}>
+            {categories.map((category) => (
+              <optgroup key={category} label={category}>
+                {economicsTools.filter((tool) => tool.category === category).map((tool) => (
+                  <option key={tool.id} value={tool.id}>{tool.title}</option>
+                ))}
+              </optgroup>
+            ))}
           </select>
         </label>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns:
-              "repeat(auto-fit, minmax(min(100%, 210px), 1fr))",
-            gap: 14,
-          }}
-        >
-          {config.fields.map(([key, label]) => (
-            <Field
-              key={key}
-              label={label}
-              value={values[key]}
-              onChange={(v) => update(key, v)}
-            />
+        <div style={{ color: "var(--text-secondary)", fontSize: 12, lineHeight: 1.6, marginBottom: 16 }}>
+          {active.description}
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 14 }}>
+          {active.fields.map((field) => (
+            <Field key={`${mode}-${field.key}`} label={field.label} value={values[field.key] ?? field.initial} onChange={(value) => update(field.key, value)} />
           ))}
         </div>
-
-        <div
-          style={{
-            marginTop: 22,
-            padding: 15,
-            borderRadius: 10,
-            background: "var(--surface-secondary)",
-          }}
-        >
+        <div style={{ marginTop: 22, padding: 15, borderRadius: 10, background: "var(--surface-secondary)" }}>
+          <div style={{ fontSize: 11, color: "var(--text-secondary)", fontWeight: 700, marginBottom: 6 }}>FORMULA</div>
           <div
-            style={{
-              fontSize: 11,
-              color: "var(--text-secondary)",
-              fontWeight: 700,
-              marginBottom: 6,
+            className="economics-formula-display"
+            dangerouslySetInnerHTML={{
+              __html: katex.renderToString(active.formula, {
+                throwOnError: false,
+                displayMode: true,
+                strict: "ignore",
+              }),
             }}
-          >
-            FORMULA
-          </div>
-          <div style={{ fontSize: 13, lineHeight: 1.6 }}>
-            {formula}
-          </div>
+          />
         </div>
-
         <div style={{ marginTop: 16 }}>
-          {result !== null && Number.isFinite(result) ? (
-            <ResultCard
-              label={config.title}
-              value={`${result.toLocaleString(undefined, {
-                maximumFractionDigits: 4,
-              })}${
-                mode === "realgdp" || mode === "elasticity" ? "" : "%"
-              }`}
-              detail={
-                mode === "elasticity"
-                  ? `Absolute value: ${Math.abs(result).toFixed(4)}`
-                  : "Calculated result"
-              }
-            />
-          ) : (
-            <p style={{ color: "#d97706", fontSize: 13 }}>
-              {error}
-            </p>
-          )}
+          {result ? <ResultCard label={active.title} value={result.value} detail={result.detail} /> : <p style={{ color: "#d97706", fontSize: 13 }}>{error || "Enter values to calculate the result."}</p>}
         </div>
+        <button type="button" onClick={() => setValues((current) => ({ ...current, ...Object.fromEntries(active.fields.map((field) => [field.key, field.initial])) }))} style={{ ...secondaryButton, marginTop: 14 }}>
+          <RotateCcw size={14} /> Reset inputs
+        </button>
       </div>
     </section>
   );
@@ -1836,6 +1814,11 @@ export default function StudyToolsPage() {
 
   const tabs = [
     {
+      id: "gpa" as const,
+      label: "GPA / CGPA",
+      icon: GraduationCap,
+    },
+    {
       id: "economics" as const,
       label: "Economics Calculator",
       icon: Calculator,
@@ -1844,11 +1827,6 @@ export default function StudyToolsPage() {
       id: "research" as const,
       label: "Research Calculator",
       icon: ChartNoAxesCombined,
-    },
-    {
-      id: "gpa" as const,
-      label: "GPA / CGPA",
-      icon: GraduationCap,
     },
     {
       id: "text" as const,

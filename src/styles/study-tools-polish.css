@@ -158,3 +158,26 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Economics calculator: properly typeset formula panel */
+.economics-formula-display {
+  min-width: 0;
+  overflow-x: auto;
+  padding: 10px 4px;
+  color: var(--text-primary);
+  font-size: 1.08rem;
+  line-height: 1.8;
+  text-align: center;
+}
+.economics-formula-display .katex-display {
+  margin: 0.35em 0;
+}
+.economics-formula-display .katex {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .economics-formula-display {
+    font-size: 0.94rem;
+    text-align: left;
+  }
+}
