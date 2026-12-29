@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-29T19:42:54.864035+00:00",
-  "latestArticleAt": "2026-12-29T19:17:15+00:00",
+  "fetchedAt": "2026-12-29T19:56:40.890275+00:00",
+  "latestArticleAt": "2026-12-29T19:49:07+00:00",
   "feedStatus": {
     "configured": 11,
     "successful": 10,
@@ -12,81 +12,91 @@
         "name": "Dawn Business",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2026-12-29T19:17:15+00:00",
-        "checkedAt": "2026-12-29T19:42:47.716483+00:00"
+        "newestArticleAt": "2026-12-29T19:49:07+00:00",
+        "checkedAt": "2026-12-29T19:56:32.701842+00:00"
       },
       {
         "name": "Dawn Pakistan",
         "status": "ok",
         "articleCount": 13,
         "newestArticleAt": "2026-12-29T16:02:10+00:00",
-        "checkedAt": "2026-12-29T19:42:47.915064+00:00"
+        "checkedAt": "2026-12-29T19:56:33.051858+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
         "newestArticleAt": "2026-12-29T18:48:37+00:00",
-        "checkedAt": "2026-12-29T19:42:48.012522+00:00"
+        "checkedAt": "2026-12-29T19:56:33.253583+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 23,
         "newestArticleAt": "2026-12-29T13:25:06+00:00",
-        "checkedAt": "2026-12-29T19:42:48.174280+00:00"
+        "checkedAt": "2026-12-29T19:56:33.484574+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-29T09:10:51+00:00",
-        "checkedAt": "2026-12-29T19:42:48.294172+00:00"
+        "checkedAt": "2026-12-29T19:56:33.633644+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-29T19:00:00+00:00",
-        "checkedAt": "2026-12-29T19:42:48.393466+00:00"
+        "checkedAt": "2026-12-29T19:56:33.709297+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2026-12-29T19:42:48.484789+00:00"
+        "checkedAt": "2026-12-29T19:56:33.758415+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-29T19:42:48.933239+00:00"
+        "checkedAt": "2026-12-29T19:56:34.355906+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 33,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-29T19:42:49.395577+00:00"
+        "checkedAt": "2026-12-29T19:56:35.440465+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2026-12-29T19:42:49.702298+00:00"
+        "checkedAt": "2026-12-29T19:56:35.861176+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-29T19:42:54.603178+00:00"
+        "checkedAt": "2026-12-29T19:56:40.615548+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.dawn.com/news/2054604/state-minister-assures-bank-deposits-secure-amid-cyberattack-reports-digital-wallet-disruptions",
+      "title": "State minister assures bank deposits secure amid cyberattack reports, digital wallet disruptions",
+      "summary": "State Minister for Finance Bilal Azhar Kayani on Tuesday said the government was “working” on reports of cyberattacks against some banking services, assuring the public that their deposits were secure. His remarks followed reports that many digital banking services, including the digital wallets Easypaisa and JazzCash, faced disruptions for unknown reasons, inconveniencing customers. Easypaisa Digital Bank said its a",
+      "link": "https://www.dawn.com/news/2054604/state-minister-assures-bank-deposits-secure-amid-cyberattack-reports-digital-wallet-disruptions",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-29T19:49:07+00:00",
+      "category": "Banking & Finance",
+      "region": "Pakistan"
+    },
     {
       "id": "https://www.dawn.com/news/2054604/banks-cyberattack-reports-state-minister-says-deposits-secure-govt-working-on-issue",
       "title": "Banks cyberattack reports: State minister says deposits secure, govt 'working' on issue",
@@ -1575,16 +1585,6 @@
       "source": "Express Tribune Business",
       "publishedAt": "2026-12-28T11:55:17+00:00",
       "category": "Energy & Commodities",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455648/icma-pakistan-and-meezan-bank-sign-mou-and-launch-center-for-islamic-finance-fintech-amp-entrepreneurship",
-      "title": "ICMA Pakistan and Meezan Bank sign MoU and launch Center for Islamic Finance, FinTech & Entrepreneurship",
-      "summary": "Mr. Muhammad Yasin, FCMA, President, ICMA Pakistan, and Mr. Irfan Siddiqui, Founder and former President & CEO, Meezan Bank Limited, signed a Memorandum of Understanding (MoU) on behalf of their respective institutions for the establishment of the Center for Islamic Finance, FinTech & Entrepreneurship. The signing and launch ceremony was held at ICMA Pakistan’s Head Office, Karachi, with Mr. Saleem Ullah, Deputy Gove",
-      "link": "https://www.brecorder.com/news/40455648/icma-pakistan-and-meezan-bank-sign-mou-and-launch-center-for-islamic-finance-fintech-amp-entrepreneurship",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-28T11:19:26+00:00",
-      "category": "Technology & Startups",
       "region": "Pakistan"
     }
   ]
