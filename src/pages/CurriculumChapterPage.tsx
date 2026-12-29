@@ -746,9 +746,57 @@ function getCourseReaderData(subjectId: string, chapterNumber: number) {
   };
 }
 
+/* Extract one topic section from a Markdown chapter.
+   A section starts at an exact H2/H3 title match and ends at the next
+   heading of the same or higher level. */
+function extractTopicSection(content: string, topicTitle: string): string | null {
+  const lines = content.split("\n");
+  let insideFence = false;
+  let fenceChar = "";
+  let start = -1;
+  let startLevel = 0;
+
+  const normalize = (value: string) =>
+    cleanHeadingText(value)
+      .toLowerCase()
+      .replace(/[\s\-–—:]+/g, " ")
+      .trim();
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    const fence = line.match(/^\s*(`{3,}|~{3,})/);
+    if (fence) {
+      if (!insideFence) {
+        insideFence = true;
+        fenceChar = fence[1][0];
+      } else if (fence[1][0] === fenceChar) {
+        insideFence = false;
+        fenceChar = "";
+      }
+      continue;
+    }
+    if (insideFence) continue;
+
+    const heading = line.match(/^(#{2,3})\s+(.+?)\s*#*\s*$/);
+    if (!heading) continue;
+
+    if (start === -1 && normalize(heading[2]) === normalize(topicTitle)) {
+      start = index;
+      startLevel = heading[1].length;
+      continue;
+    }
+
+    if (start !== -1 && heading[1].length <= startLevel) {
+      return lines.slice(start, index).join("\n").trim();
+    }
+  }
+
+  return start === -1 ? null : lines.slice(start).join("\n").trim();
+}
+
 /* Main chapter reading page */
 export default function CurriculumChapterPage() {
-  const { subjectId, chapterNumber } = useParams();
+  const { subjectId, chapterNumber, topicSlug } = useParams();
   const location = useLocation();
 
   const currentNumber = Number(chapterNumber);
@@ -760,14 +808,22 @@ export default function CurriculumChapterPage() {
 
   const chapter = readerData.chapter;
   const chapterContent = readerData.content;
+  const selectedTopic = chapter?.topics.find(
+    (topic) => createCourseSlug(topic) === topicSlug
+  ) ?? null;
+  const displayedContent = topicSlug && selectedTopic && chapterContent
+    ? extractTopicSection(chapterContent, selectedTopic)
+    : topicSlug
+      ? null
+      : chapterContent;
 
   /* Table of Contents headings */
   const headings = useMemo(
     () =>
-      chapterContent
-        ? extractChapterHeadings(chapterContent)
+      displayedContent
+        ? extractChapterHeadings(displayedContent)
         : [],
-    [chapterContent]
+    [displayedContent]
   );
 
   /* Reading progress */
@@ -1046,6 +1102,52 @@ export default function CurriculumChapterPage() {
         </p>
       </header>
 
+      {/* Phase 1: Learning framework placeholders — no academic content added */}
+      <section
+        className="chapter-learning-framework"
+        aria-label="Chapter learning framework"
+      >
+        <div className="chapter-learning-framework-heading">
+          <div>
+            <span>CHAPTER STUDY FRAMEWORK</span>
+            <h2>Plan Your Learning</h2>
+          </div>
+          <span className="chapter-framework-status">Setup pending</span>
+        </div>
+
+        <div className="chapter-learning-framework-grid">
+          <article className="chapter-framework-card">
+            <span className="chapter-framework-icon" aria-hidden="true">◎</span>
+            <div>
+              <h3>Learning Objectives</h3>
+              <p>Specific objectives will be displayed here when they are added for this chapter.</p>
+            </div>
+            <span className="chapter-framework-card-status">Not configured</span>
+          </article>
+
+          <article className="chapter-framework-card">
+            <span className="chapter-framework-icon" aria-hidden="true">◇</span>
+            <div>
+              <h3>Expected Learning Outcomes</h3>
+              <p>Measurable learning outcomes will be listed here when verified course information is available.</p>
+            </div>
+            <span className="chapter-framework-card-status">Not configured</span>
+          </article>
+
+          <article className="chapter-framework-card">
+            <span className="chapter-framework-icon" aria-hidden="true">✓</span>
+            <div>
+              <h3>Self-Assessment</h3>
+              <p>Practice questions and knowledge checks will appear here after they are prepared.</p>
+            </div>
+            <span className="chapter-framework-card-status">Coming later</span>
+          </article>
+        </div>
+        <p className="chapter-framework-note">
+          These are learning-section placeholders only. No objectives, outcomes, or assessment questions have been added.
+        </p>
+      </section>
+
       {/* Reading controls toolbar */}
       <div
         className={`chapter-reading-toolbar ${
@@ -1288,7 +1390,15 @@ export default function CurriculumChapterPage() {
               fontSize: `${fontSize}px`,
             }}
           >
-            {chapterContent ? (
+            {topicSlug && (
+              <Link
+                to={`${chapterBasePath}/${currentNumber}`}
+                className="chapter-topic-back-link"
+              >
+                ← Back to Chapter Topics
+              </Link>
+            )}
+            {displayedContent ? (
               <ReactMarkdown
                 remarkPlugins={[
                   remarkGfm,
@@ -1358,20 +1468,40 @@ export default function CurriculumChapterPage() {
                   ),
                 }}
               >
-                {chapterContent}
+                {displayedContent}
               </ReactMarkdown>
             ) : (
               <div className="chapter-reading-empty">
-                <div className="chapter-empty-icon" aria-hidden="true">⌁</div>
-                <span className="chapter-empty-eyebrow">CHAPTER LEARNING ROADMAP</span>
-                <h2>Study material is being prepared</h2>
+                {topicSlug ? (
+                  <>
+                    <Link
+                      to={`${chapterBasePath}/${currentNumber}`}
+                      className="chapter-topic-back-link"
+                    >
+                      ← Back to Chapter Topics
+                    </Link>
+                    <div className="chapter-empty-icon" aria-hidden="true">⌁</div>
+                    <span className="chapter-empty-eyebrow">TOPIC READING</span>
+                    <h2>{selectedTopic ?? "Topic not found"}</h2>
+                    <p className="chapter-empty-description">
+                      {selectedTopic
+                        ? "A matching section for this topic has not been added to the chapter Markdown file yet."
+                        : "This topic is not listed in the chapter syllabus."}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <div className="chapter-empty-icon" aria-hidden="true">⌁</div>
+                    <span className="chapter-empty-eyebrow">CHAPTER LEARNING ROADMAP</span>
+                    <h2>Study material is being prepared</h2>
+                    <p className="chapter-empty-description">
+                      The syllabus outline below is available for planning.
+                      Detailed notes and learning activities have not been added yet.
+                    </p>
+                  </>
+                )}
 
-                <p className="chapter-empty-description">
-                  The syllabus outline below is available for planning.
-                  Detailed notes and learning activities have not been added yet.
-                </p>
-
-                <section className="chapter-roadmap" aria-labelledby="chapter-roadmap-title">
+                {!topicSlug && <section className="chapter-roadmap" aria-labelledby="chapter-roadmap-title">
                   <div className="chapter-roadmap-heading">
                     <div>
                       <span>SYLLABUS OUTLINE</span>
@@ -1386,10 +1516,16 @@ export default function CurriculumChapterPage() {
                     <ol className="chapter-roadmap-list">
                       {chapter.topics.map((topic, index) => (
                         <li key={`${index}-${topic}`}>
-                          <span className="chapter-roadmap-number">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span>{topic}</span>
+                          <Link
+                            to={`${chapterBasePath}/${currentNumber}/topics/${createCourseSlug(topic)}`}
+                            className="chapter-roadmap-topic-link"
+                          >
+                            <span className="chapter-roadmap-number">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <span>{topic}</span>
+                            <span className="chapter-roadmap-topic-arrow" aria-hidden="true">↗</span>
+                          </Link>
                         </li>
                       ))}
                     </ol>
@@ -1398,12 +1534,12 @@ export default function CurriculumChapterPage() {
                       No syllabus topics have been listed for this chapter yet.
                     </p>
                   )}
-                </section>
+                </section>}
 
-                <div className="chapter-content-status-note">
+                {!topicSlug && <div className="chapter-content-status-note">
                   <span className="chapter-content-status-dot" />
                   <span>This is a syllabus outline, not completed study material.</span>
-                </div>
+                </div>}
               </div>
             )}
           </article>

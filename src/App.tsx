@@ -92,6 +92,16 @@ export default function App() {
               element={<CurriculumChapterPage />}
             />
 
+            <Route
+              path="/subjects/:subjectId/curriculum/chapters/:chapterNumber/topics/:topicSlug"
+              element={<CurriculumChapterPage />}
+            />
+
+            <Route
+              path="/subjects/:subjectId/chapters/:chapterNumber/topics/:topicSlug"
+              element={<CurriculumChapterPage />}
+            />
+
             {/* 404 */}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
