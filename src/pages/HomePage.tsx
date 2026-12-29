@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { economicsSemesters } from "../data/economicsCurriculum";
+import { getCourseContentStats } from "../data/courseContentProgress";
 import { libraryResources } from "../data/libraryResources";
 import "../styles/home.css";
 import "../styles/home/hero.css";
@@ -15,6 +16,7 @@ import "../styles/home/cta.css";
 import "../styles/home/responsive.css";
 import "../styles/home/live-dashboard.css";
 import "../styles/home/home-visual-polish.css";
+import "../styles/subjects/subjects-catalogue.css";
 
 type NewsArticle = {
   id: string; title: string; summary?: string; link: string;
@@ -352,25 +354,40 @@ export default function HomePage() {
                       key={`${semester.number}-${course.code ?? course.title}-${index}`}
                     >
 
-                      <div>
-
-                        <strong>{course.title}</strong>
-
-                        {course.code && (
-                          <small>{course.code}</small>
-                        )}
-
-                        <span className="economics-course-type">
-                          {course.type}
-                        </span>
-
+                      <div className="home-course-main">
+                        {(() => {
+                          const content = getCourseContentStats(course.title);
+                          return (
+                            <>
+                              <div className="home-course-content-meta">
+                                <span className={`home-course-content-state ${content.total > 0 && content.available === content.total ? "complete" : content.available > 0 ? "progress" : "pending"}`}>
+                                  {content.total === 0 ? "Outline pending" : content.available === content.total ? "Content complete" : content.available > 0 ? "In progress" : "Coming soon"}
+                                </span>
+                                <span>{content.total > 0 ? `${content.available}/${content.total} chapters` : "No chapter outline"}</span>
+                                <span className="economics-course-type">{course.type}</span>
+                              </div>
+                              <div className="economics-course-title-row">
+                                <strong>{course.title}</strong>
+                                <span className={`course-code-badge${course.code ? "" : " missing"}`}>
+                                  {course.code || "CODE N/A"}
+                                </span>
+                                {course.creditHours !== undefined && (
+                                  <span className="course-credit-hours-badge">{course.creditHours} CH</span>
+                                )}
+                              </div>
+                              {content.total > 0 && (
+                                <>
+                                  <div className="home-course-progress-track" role="progressbar" aria-label={`${course.title} content availability`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={content.progress}>
+                                    <span style={{ width: `${content.progress}%` }} />
+                                  </div>
+                                  <small className="home-course-content-detail">{content.available} with content · {content.empty} empty</small>
+                                </>
+                              )}
+                            </>
+                          );
+                        })()}
                       </div>
 
-                      {course.creditHours !== undefined && (
-                        <span className="course-credit-hours">
-                          {course.creditHours} CH
-                        </span>
-                      )}
 
                     </Link>
 

@@ -519,7 +519,7 @@ export default function EconomicsUpdatesPage() {
                   aria-pressed={active}
                   style={{
                     ...buttonBase,
-                    color: active ? "#c7d2fe" : "var(--text-secondary)",
+                    color: active ? "var(--filter-active-text)" : "var(--text-secondary)",
                     borderColor: active ? "rgba(99, 102, 241, .55)" : "var(--border)",
                     background: active ? "rgba(99, 102, 241, .14)" : "var(--surface)",
                   }}
@@ -552,7 +552,7 @@ export default function EconomicsUpdatesPage() {
                 aria-pressed={active}
                 style={{
                   ...buttonBase,
-                  color: active ? "#c7d2fe" : "var(--text-secondary)",
+                  color: active ? "var(--filter-active-text)" : "var(--text-secondary)",
                   borderColor: active
                     ? "rgba(99, 102, 241, .55)"
                     : "var(--border)",

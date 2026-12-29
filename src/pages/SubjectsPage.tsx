@@ -8,6 +8,9 @@ import { economicsCourseDetails } from "../data/economicsCourseDetails";
 import {
   monetaryEconomicsChapters,
 } from "../data/monetaryEconomicsCurriculum";
+
+import { getCourseContentStats } from "../data/courseContentProgress";
+
 import "../styles/subjects/course-detail.css";
 import "../styles/subjects/subjects-catalogue.css";
 
@@ -100,22 +103,69 @@ function SubjectsCatalogue() {
                 </div>
 
                 <div className="economics-course-list">
-                  {semester.courses.map((item, index) => (
+                  {semester.courses.map((item, index) => {
+                    const content = getCourseContentStats(item.title);
+                    const status = content.total === 0
+                      ? "Outline Pending"
+                      : content.available === content.total
+                        ? "Content Complete"
+                        : content.available > 0
+                          ? "In Progress"
+                          : "Coming Soon";
+                    const statusClass = content.total === 0
+                      ? "pending"
+                      : content.available === content.total
+                        ? "complete"
+                        : content.available > 0
+                          ? "progress"
+                          : "empty";
+
+                    return (
                     <Link
                       key={`${semester.number}-${item.code ?? item.title}-${index}`}
                       to={`/subjects/${createSlug(item.title)}`}
                       className="economics-course-item"
                     >
-                      <div>
-                        <strong>{item.title}</strong>
-                        {item.code && <small>{item.code}</small>}
-                        <span className="economics-course-type">{item.type}</span>
+                      <div className="economics-course-main">
+                        <div className="economics-course-labels">
+                          <span className={`course-content-status ${statusClass}`}>{status}</span>
+                          <span className="course-content-coverage">
+                            {content.total > 0
+                              ? `${content.available}/${content.total} chapters`
+                              : "Content outline pending"}
+                          </span>
+                          <span className="economics-course-type">{item.type}</span>
+                        </div>
+                        <div className="economics-course-title-row">
+                          <strong>{item.title}</strong>
+                          <span className={`course-code-badge${item.code ? "" : " missing"}`}>
+                            {item.code || "CODE N/A"}
+                          </span>
+                          {item.creditHours !== undefined && (
+                            <span className="course-credit-hours-badge">{item.creditHours} CH</span>
+                          )}
+                        </div>
+                        {content.total > 0 && (
+                          <>
+                            <div
+                              className="course-content-progress"
+                              role="progressbar"
+                              aria-label={`${item.title} content availability`}
+                              aria-valuemin={0}
+                              aria-valuemax={100}
+                              aria-valuenow={content.progress}
+                            >
+                              <span style={{ width: `${content.progress}%` }} />
+                            </div>
+                            <span className="course-content-detail">
+                              {content.available} with content · {content.empty} empty
+                            </span>
+                          </>
+                        )}
                       </div>
-                      {item.creditHours !== undefined && (
-                        <span className="course-credit-hours">{item.creditHours} CH</span>
-                      )}
                     </Link>
-                  ))}
+                    );
+                  })}
                 </div>
               </article>
             ))}

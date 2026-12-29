@@ -814,3 +814,325 @@
   color: var(--text-secondary);
   opacity: 1;
 }
+
+
+/* =========================================
+   COURSE CONTENT COVERAGE LABELS
+========================================= */
+
+.economics-course-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.economics-course-labels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.course-content-status,
+.course-content-coverage {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  line-height: 1.2;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.course-content-status.progress {
+  color: #087a50;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.course-content-status.complete {
+  color: #166534;
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.course-content-status.empty {
+  color: #9a6508;
+  background: rgba(234, 179, 8, 0.14);
+}
+
+.course-content-status.pending {
+  color: var(--text-secondary);
+  background: var(--surface-secondary);
+}
+
+.course-content-coverage {
+  color: var(--text-secondary);
+  background: var(--surface-secondary);
+  font-weight: 650;
+}
+
+.economics-course-labels .course-credit-hours {
+  margin-left: auto;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  font-size: 9px;
+}
+
+.course-content-progress {
+  width: min(100%, 260px);
+  height: 5px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-secondary);
+}
+
+.course-content-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  transition: width 0.45s ease;
+}
+
+.course-content-detail {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.economics-course-item {
+  align-items: flex-start;
+}
+
+@media (max-width: 700px) {
+  .economics-course-labels {
+    gap: 5px;
+  }
+
+  .course-content-status,
+  .course-content-coverage {
+    font-size: 8px;
+    padding: 4px 6px;
+  }
+
+  .course-content-progress {
+    width: 100%;
+  }
+}
+
+/* Shared course-content progress treatment on Subjects and Home */
+.home-course-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-course-content-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 7px;
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.home-course-content-state {
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.home-course-content-state.progress {
+  color: #087a50;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.home-course-content-state.complete {
+  color: #166534;
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.home-course-progress-track {
+  width: 100%;
+  height: 6px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-secondary);
+}
+
+.home-course-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  transition: width 0.5s ease;
+}
+
+.home-course-content-detail {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 9px;
+}
+
+
+
+/* =========================================
+   MODERN COURSE TITLE + BADGES
+   Shared by Home and Subjects
+========================================= */
+
+.economics-course-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.economics-course-title-row > strong {
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.course-code-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 25px;
+  padding: 4px 10px;
+  border: 1px solid rgba(101, 120, 237, 0.28);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(101, 120, 237, 0.16), rgba(139, 112, 239, 0.10));
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.course-code-badge.missing {
+  border-color: var(--border);
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.economics-course-item:hover .course-code-badge:not(.missing) {
+  transform: translateY(-1px);
+  border-color: rgba(101, 120, 237, 0.55);
+  box-shadow: 0 4px 12px rgba(101, 120, 237, 0.14);
+}
+
+.economics-course-submeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.course-credit-hours-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 21px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.economics-course-item:hover .course-credit-hours-badge {
+  color: var(--primary);
+  border-color: rgba(101, 120, 237, 0.30);
+  background: rgba(101, 120, 237, 0.08);
+}
+
+.economics-course-item .home-course-main,
+.economics-course-item .economics-course-main {
+  gap: 7px;
+}
+
+@media (max-width: 700px) {
+  .economics-course-title-row {
+    gap: 6px;
+  }
+
+  .course-code-badge {
+    min-height: 23px;
+    padding: 4px 8px;
+    font-size: 8px;
+  }
+
+  .course-credit-hours-badge {
+    min-height: 20px;
+    padding: 3px 7px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-code-badge,
+  .course-credit-hours-badge {
+    transition: none !important;
+  }
+}
+
+
+/* Course type sits beside chapter availability on the top metadata line */
+.economics-course-labels .economics-course-type,
+.home-course-content-meta .economics-course-type {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.economics-course-title-row .course-credit-hours-badge {
+  min-height: 25px;
+  padding: 4px 9px;
+  font-size: 9px;
+}
+
+@media (max-width: 700px) {
+  .economics-course-labels .economics-course-type,
+  .home-course-content-meta .economics-course-type {
+    padding: 4px 6px;
+    font-size: 8px;
+  }
+
+  .economics-course-title-row .course-credit-hours-badge {
+    min-height: 23px;
+    padding: 4px 8px;
+    font-size: 8px;
+  }
+}

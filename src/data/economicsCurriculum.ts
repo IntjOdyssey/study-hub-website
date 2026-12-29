@@ -19,12 +19,12 @@ export const economicsSemesters: EconomicsSemester[] = [
     name: "Semester 1",
     season: "Fall",
     courses: [
-      { title: "English I", creditHours: 3, type: "Compulsory" },
+      { code: "ENG 101", title: "English I", creditHours: 3, type: "Compulsory" },
       { code: "ECON 101", title: "Principles of Microeconomics", creditHours: 3, type: "Economics" },
-      { title: "Islamic Studies / Ethics", creditHours: 2, type: "Compulsory" },
-      { title: "Basic Mathematics", creditHours: 3, type: "Compulsory" },
-      { title: "Diversification I", creditHours: 3, type: "Diversification" },
-      { title: "Diversification II", creditHours: 3, type: "Diversification" }
+      { code: "N/A", title: "Islamic Studies / Ethics", creditHours: 2, type: "Compulsory" },
+      { code: "ECON 141", title: "Basic Mathematics", creditHours: 3, type: "Compulsory" },
+      { code: "N/A", title: "Introduction to Law", creditHours: 3, type: "Diversification" },
+      { code: "N/A", title: "Introduction to Geography", creditHours: 3, type: "Diversification" }
     ]
   },
   {
@@ -32,12 +32,12 @@ export const economicsSemesters: EconomicsSemester[] = [
     name: "Semester 2",
     season: "Spring",
     courses: [
-      { title: "English II", creditHours: 3, type: "Compulsory" },
-      { title: "Pakistan Studies", creditHours: 2, type: "Compulsory" },
+      { code: "ENG 102", title: "English II", creditHours: 3, type: "Compulsory" },
+      { code: "PAK 101", title: "Pakistan Studies", creditHours: 2, type: "Compulsory" },
       { code: "ECON 111", title: "Principles of Macroeconomics", creditHours: 3, type: "Economics" },
       { code: "ECON 121", title: "Statistics I", creditHours: 3, type: "Economics" },
-      { title: "Diversification III", creditHours: 3, type: "Diversification" },
-      { title: "Diversification IV", creditHours: 3, type: "Diversification" }
+      { code: "N/A", title: "Diversification III", creditHours: 3, type: "Diversification" },
+      { code: "N/A", title: "Diversification IV", creditHours: 3, type: "Diversification" }
     ]
   },
   {
@@ -45,12 +45,12 @@ export const economicsSemesters: EconomicsSemester[] = [
     name: "Semester 3",
     season: "Fall",
     courses: [
-      { title: "English III", creditHours: 3, type: "Compulsory" },
+      { code: "ENG 103", title: "English III", creditHours: 3, type: "Compulsory" },
       { code: "ECON 201", title: "Intermediate Microeconomics", creditHours: 3, type: "Economics" },
-      { title: "Introduction to Computer", creditHours: 3, type: "Compulsory" },
-      { title: "Intermediate Mathematics", creditHours: 3, type: "Compulsory" },
-      { title: "Diversification V", creditHours: 3, type: "Diversification" },
-      { title: "Diversification VI", creditHours: 3, type: "Diversification" }
+      { code: "COMP 101", title: "Introduction to Computer", creditHours: 3, type: "Compulsory" },
+      { code: "MATH 201", title: "Intermediate Mathematics", creditHours: 3, type: "Compulsory" },
+      { code: "N/A", title: "Principles of Psychology", creditHours: 3, type: "Diversification" },
+      { code: "N/A", title: "Introduction to Commerce", creditHours: 3, type: "Diversification" }
     ]
   },
   {
@@ -58,12 +58,12 @@ export const economicsSemesters: EconomicsSemester[] = [
     name: "Semester 4",
     season: "Spring",
     courses: [
-      { title: "English IV", creditHours: 3, type: "Compulsory" },
+      { code: "ENG 104", title: "English IV", creditHours: 3, type: "Compulsory" },
       { code: "ECON 211", title: "Intermediate Macroeconomics", creditHours: 3, type: "Economics" },
       { code: "ECON 221", title: "Statistics II", creditHours: 3, type: "Economics" },
       { code: "ECON 231", title: "Issues in World Economy", creditHours: 3, type: "Economics" },
-      { title: "Diversification VII", creditHours: 3, type: "Diversification" },
-      { title: "Diversification VIII", creditHours: 3, type: "Diversification" }
+      { code: "N/A", title: "Diversification VII", creditHours: 3, type: "Diversification" },
+      { code: "N/A", title: "Diversification VIII", creditHours: 3, type: "Diversification" }
     ]
   },
   {
@@ -98,8 +98,8 @@ export const economicsSemesters: EconomicsSemester[] = [
       { code: "ECON 421", title: "Time Series and Panel Data Econometrics", creditHours: 3, type: "Economics" },
       { code: "ECON 441", title: "Dynamic Optimization", creditHours: 3, type: "Economics" },
       { code: "ECON 491", title: "Islamic Economics", creditHours: 3, type: "Economics" },
-      { title: "Optional I", creditHours: 3, type: "Optional" },
-      { title: "Optional II", creditHours: 3, type: "Optional" }
+      { code: "N/A", title: "Comparative Economic System", creditHours: 3, type: "Optional" },
+      { code: "N/A", title: "History of Economic Thought", creditHours: 3, type: "Optional" }
     ]
   },
   {
@@ -110,8 +110,8 @@ export const economicsSemesters: EconomicsSemester[] = [
       { code: "ECON 401", title: "General Equilibrium & Welfare Economics", creditHours: 3, type: "Economics" },
       { code: "ECON 461", title: "Economic Growth", creditHours: 3, type: "Economics" },
       { code: "ECON 462", title: "Issues in Pakistan Economy", creditHours: 3, type: "Economics" },
-      { title: "Optional III", creditHours: 3, type: "Optional" },
-      { title: "Optional IV", creditHours: 3, type: "Optional" }
+      { code: "N/A", title: "Optional III", creditHours: 3, type: "Optional" },
+      { code: "N/A", title: "Optional IV", creditHours: 3, type: "Optional" }
     ]
   }
 ];
