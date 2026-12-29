@@ -359,11 +359,13 @@ export default function HomePage() {
                           const content = getCourseContentStats(course.title);
                           return (
                             <>
-                              <div className="home-course-content-meta">
-                                <span className={`home-course-content-state ${content.total > 0 && content.available === content.total ? "complete" : content.available > 0 ? "progress" : "pending"}`}>
-                                  {content.total === 0 ? "Outline pending" : content.available === content.total ? "Content complete" : content.available > 0 ? "In progress" : "Coming soon"}
+                              <div className="economics-course-labels">
+                                <span className={`course-content-status ${content.total === 0 ? "pending" : content.available === content.total ? "complete" : content.available > 0 ? "progress" : "empty"}`}>
+                                  {content.total === 0 ? "Outline Pending" : content.available === content.total ? "Content Complete" : content.available > 0 ? "In Progress" : "Coming Soon"}
                                 </span>
-                                <span>{content.total > 0 ? `${content.available}/${content.total} chapters` : "No chapter outline"}</span>
+                                <span className="course-content-coverage">
+                                  {content.total > 0 ? `${content.available}/${content.total} chapters` : "Content outline pending"}
+                                </span>
                                 <span className="economics-course-type">{course.type}</span>
                               </div>
                               <div className="economics-course-title-row">
@@ -377,10 +379,10 @@ export default function HomePage() {
                               </div>
                               {content.total > 0 && (
                                 <>
-                                  <div className="home-course-progress-track" role="progressbar" aria-label={`${course.title} content availability`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={content.progress}>
+                                  <div className="course-content-progress" role="progressbar" aria-label={`${course.title} content availability`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={content.progress}>
                                     <span style={{ width: `${content.progress}%` }} />
                                   </div>
-                                  <small className="home-course-content-detail">{content.available} with content · {content.empty} empty</small>
+                                  <span className="course-content-detail">{content.available} with content · {content.empty} empty</span>
                                 </>
                               )}
                             </>
