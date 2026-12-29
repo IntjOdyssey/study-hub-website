@@ -1,92 +1,152 @@
 {
-  "fetchedAt": "2026-12-29T15:52:59.437737+00:00",
-  "latestArticleAt": "2026-12-29T15:50:21+00:00",
+  "fetchedAt": "2026-12-29T17:20:51.962562+00:00",
+  "latestArticleAt": "2026-12-29T17:13:18+00:00",
   "feedStatus": {
     "configured": 11,
-    "successful": 8,
+    "successful": 10,
     "failed": [
-      "Dawn Business",
-      "Dawn Pakistan",
       "International Monetary Fund"
     ],
     "sources": [
       {
         "name": "Dawn Business",
-        "status": "failed",
-        "error": "HTTP Error 403: Forbidden",
-        "checkedAt": "2026-12-29T15:52:44.320928+00:00"
+        "status": "ok",
+        "articleCount": 30,
+        "newestArticleAt": "2026-12-29T16:59:13+00:00",
+        "checkedAt": "2026-12-29T17:20:43.795147+00:00"
       },
       {
         "name": "Dawn Pakistan",
-        "status": "failed",
-        "error": "HTTP Error 403: Forbidden",
-        "checkedAt": "2026-12-29T15:52:48.962947+00:00"
+        "status": "ok",
+        "articleCount": 13,
+        "newestArticleAt": "2026-12-29T16:02:10+00:00",
+        "checkedAt": "2026-12-29T17:20:43.941150+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2026-12-29T15:50:21+00:00",
-        "checkedAt": "2026-12-29T15:52:53.530618+00:00"
+        "newestArticleAt": "2026-12-29T17:13:18+00:00",
+        "checkedAt": "2026-12-29T17:20:44.022838+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 23,
-        "newestArticleAt": "2026-12-29T07:26:21+00:00",
-        "checkedAt": "2026-12-29T15:52:53.577349+00:00"
+        "newestArticleAt": "2026-12-29T11:45:02+00:00",
+        "checkedAt": "2026-12-29T17:20:44.150534+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
         "articleCount": 6,
-        "newestArticleAt": "2026-12-23T17:09:34+00:00",
-        "checkedAt": "2026-12-29T15:52:53.604686+00:00"
+        "newestArticleAt": "2026-12-29T09:10:51+00:00",
+        "checkedAt": "2026-12-29T17:20:44.244908+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-21T21:00:00+00:00",
-        "checkedAt": "2026-12-29T15:52:53.629860+00:00"
+        "checkedAt": "2026-12-29T17:20:44.392308+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2026-12-29T15:52:53.662078+00:00"
+        "checkedAt": "2026-12-29T17:20:44.451919+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-29T15:52:53.954541+00:00"
+        "checkedAt": "2026-12-29T17:20:44.977139+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 33,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-29T15:52:54.282107+00:00"
+        "checkedAt": "2026-12-29T17:20:45.612223+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2026-12-29T15:52:54.494268+00:00"
+        "checkedAt": "2026-12-29T17:20:45.955737+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-29T15:52:59.275618+00:00"
+        "checkedAt": "2026-12-29T17:20:51.303841+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.brecorder.com/news/40455869/govt-hikes-petrol-price-by-re1-cuts-diesel-rate-by-re1-per-litre",
+      "title": "Govt hikes petrol price by Re1, cuts diesel rate by Re1 per litre",
+      "summary": "Pakistan government increased the price of petrol by Re1 to Rs306 per litre and decreased the diesel rate by Re1 to Rs313 per litre, effective for Wednesday, December 30, 2026. The Oil and Gas Regulatory Authority (OGRA) announced the revised prices in a press release on Tuesday, saying they were determined under the petroleum products pricing mechanism approved by the federal government. Full-Tank Calculator — Pakis",
+      "link": "https://www.brecorder.com/news/40455869/govt-hikes-petrol-price-by-re1-cuts-diesel-rate-by-re1-per-litre",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-29T17:13:18+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054587/govt-raises-petrol-price-lowers-diesel-rate-by-re1",
+      "title": "Govt raises petrol price, lowers diesel rate by Re1",
+      "summary": "Pakistan fuel prices, 2026 Official ex-depot prices (PKR/litre) — OGRA & Ministry of Energy notifications Petrol (MS-92) Diesel (HSD) Pre-crisis baseline Source: OGRA / Ministry of Energy (Petroleum Division); Dawn.com · .fpw-root { --fpw-navy: #0a2240; --fpw-red: #b5341a; --fpw-grey: #888888; --fpw-border: #e0e0e0; --fpw-bg: #ffffff; --fpw-text: #1a1a1a; --fpw-muted: #666666; --fpw-insight-bg: #f0f4f8; font-family: ",
+      "link": "https://www.dawn.com/news/2054587/govt-raises-petrol-price-lowers-diesel-rate-by-re1",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-29T16:59:13+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455868/pakistan-adb-sign-165mn-loan-agreements",
+      "title": "Pakistan, ADB sign $165mn loan agreements",
+      "summary": "Pakistan and the Asian Development Bank (ADB) on Tuesday signed two loan agreements worth USD 165 million to improve water supply, sanitation services and urban infrastructure in Sindh. The agreements include a USD 150 million concessional loan for Phase-I of the Sindh Transformational Accelerated Rural Water Supply, Sanitation and Hygiene Services Project (STAR WASH) and a USD 15 million Project Readiness Financing ",
+      "link": "https://www.brecorder.com/news/40455868/pakistan-adb-sign-165mn-loan-agreements",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-29T16:31:19+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455866/un-chief-urges-end-to-military-action-in-cuba-after-us-strikes",
+      "title": "UN chief urges end to military action in Cuba after US strikes",
+      "summary": "UNITED NATIONS: UN Secretary-General Antonio Guterres called Tuesday for halting any further military conflict in Cuba after US strikes in the island, speaking at an emergency meeting of the Security Council. “All concerned must step back from further military action, exercise maximum restraint, and act with the utmost care to avoid miscalculation,” Guterres said. He added that at a time of growing division and dange",
+      "link": "https://www.brecorder.com/news/40455866/un-chief-urges-end-to-military-action-in-cuba-after-us-strikes",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-29T16:19:35+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2054580/ihc-directs-verification-of-imran-and-bushras-13-powers-of-attorney",
+      "title": "IHC directs verification of Imran and Bushra's 13 powers of attorney",
+      "summary": "ISLAMABAD: The Islamabad High Court (IHC) has directed the jail authorities to complete the verification of 13 powers of attorney for incarcerated PTI founder Imran Khan and his wife Bushra Bibi and hand them over to their counsel without delay. The couple is serving prison sentences in the £190 million corruption case, also known as the Al-Qadir Trust case. On Jan 17, 2025, an accountability court in Islamabad sente",
+      "link": "https://www.dawn.com/news/2054580/ihc-directs-verification-of-imran-and-bushras-13-powers-of-attorney",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-29T16:02:10+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455864/zelensky-warns-russia-planning-massive-attack-before-new-year-ceasefire",
+      "title": "Zelensky warns Russia planning massive attack before New Year ceasefire",
+      "summary": "KYIV: Ukrainian President Volodymyr Zelensky warned on Tuesday Russia was planning a massive missile attack on Ukraine before a New Year truce starts Wednesday evening – similar to a 24-hour long attack that preceded a Christmas ceasefire. “Russia is preparing another massive strike against our cities and communities – just ahead of the New Year and the second phase of the ceasefire,” Zelensky said on social media. I",
+      "link": "https://www.brecorder.com/news/40455864/zelensky-warns-russia-planning-massive-attack-before-new-year-ceasefire",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-29T15:52:20+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
     {
       "id": "https://www.brecorder.com/news/40455863/trump-confirms-exchange-of-1400-prisoners-in-russia-ukraine-war",
       "title": "Trump confirms exchange of 1,400 prisoners in Russia-Ukraine war",
@@ -318,6 +378,16 @@
       "region": "Pakistan"
     },
     {
+      "id": "https://tribune.com.pk/story/2648019/government-raises-petrol-price-cuts-hsd-rate-by-re1-per-litre-for-dec-30",
+      "title": "Government raises petrol price, cuts HSD rate by Re1 per litre for Dec 30",
+      "summary": "Petrol price increases to Rs306 per litre, while HSD will cost Rs313 per litre",
+      "link": "https://tribune.com.pk/story/2648019/government-raises-petrol-price-cuts-hsd-rate-by-re1-per-litre-for-dec-30",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-29T11:45:02+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
       "id": "https://www.brecorder.com/news/40455842/state-owned-ariana-afghan-airlines-buys-three-cargo-planes-from-china",
       "title": "State-owned Ariana Afghan Airlines buys three cargo planes from China",
       "summary": "KABUL: State-owned Ariana Afghan Airlines has bought three Boeing 737-300F cargo aircraft from China, Hamdullah Fitrat, the deputy spokesman for the Taliban administration, said on Tuesday, as the mountainous nation moves to expand air freight capacity. Afghanistan’s reliance on air cargo has grown since tension with neighbouring Pakistan prompted the closure of major border crossings, disrupting key trade routes. Th",
@@ -445,6 +515,16 @@
       "source": "Dawn Business",
       "publishedAt": "2026-12-29T09:44:36+00:00",
       "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648010/pakistan-records-3801-fatalities-in-deadliest-year-since-2015-report",
+      "title": "Pakistan records 3,801 fatalities in deadliest year since 2015: report",
+      "summary": "Violence increased by more than 11 per cent compared to 2025, marking sixth consecutive year of escalation since 2021",
+      "link": "https://tribune.com.pk/story/2648010/pakistan-records-3801-fatalities-in-deadliest-year-since-2015-report",
+      "source": "Express Tribune Pakistan",
+      "publishedAt": "2026-12-29T09:10:51+00:00",
+      "category": "Trade & Exports",
       "region": "Pakistan"
     },
     {
@@ -1504,86 +1584,6 @@
       "link": "https://www.dawn.com/news/2054233/chishtians-water-supply-temporarily-restored-after-protests",
       "source": "Dawn Pakistan",
       "publishedAt": "2026-12-28T05:10:07+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054218/khyber-admin-deports-21-undocumented-afghans",
-      "title": "Khyber admin deports 21 undocumented Afghans",
-      "summary": "KHYBER: Police in Jamrud have arrested and deported over 20 undocumented Afghan nationals during the last 24 hours. Officials said that a crackdown had been launched on the Afghan nationals who had been illegally residing in different parts of Jamrud. They said that all 21 undocumented Afghans were sent to Torkham under police escort and were deported to Afghanistan after completion of the necessary legal procedure. ",
-      "link": "https://www.dawn.com/news/2054218/khyber-admin-deports-21-undocumented-afghans",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-28T05:04:25+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054224/sindh-has-stronger-lg-system-than-other-provinces-says-sharjeel",
-      "title": "Sindh has ‘stronger’ LG system than other provinces, says Sharjeel",
-      "summary": "SUKKUR: Sindh Senior Minister Sharjeel Inam Memon has said compared to the other three provinces, Sindh has a stronger local government system. “If a strong local government system exists anywhere in Pakistan today, it is in Sindh,” he said while talking to the media at Sukkur airport on Sunday. Responding to a question about the 28th Constitutional Amendment, he said that he had no information in this regard. Speaki",
-      "link": "https://www.dawn.com/news/2054224/sindh-has-stronger-lg-system-than-other-provinces-says-sharjeel",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-28T04:59:48+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054285/govt-eyes-vaccine-self-reliance-amid-supply-concerns",
-      "title": "Govt eyes vaccine self-reliance amid supply concerns",
-      "summary": "• Cabinet committee on local vaccine production to meet this week • Annual vaccine imports projected to surge from $340m to $1.2bn by 2030 • Pharma industry seeks binding 10-year procurement contracts ISLAMABAD: Pakistan is stepping up efforts to become self-reliant in vaccine production amid rising import costs and concerns over supply disruptions, with the Cabinet Committee on Indigenous Vaccine Manufacturing, head",
-      "link": "https://www.dawn.com/news/2054285/govt-eyes-vaccine-self-reliance-amid-supply-concerns",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-28T04:10:39+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2647816/psx-turns-volatile-sheds-118-points",
-      "title": "PSX sheds 487 points amid subdued trading",
-      "summary": "KSE-100 settles at 166,739 points after early gains fade as lack of fresh triggers keeps investors cautious",
-      "link": "https://tribune.com.pk/story/2647816/psx-turns-volatile-sheds-118-points",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-28T03:58:27+00:00",
-      "category": "Financial Markets",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054284/the-imf-love-affair-till-debt-do-us-part",
-      "title": "The IMF love affair — till debt do us part",
-      "summary": "The Pakistan-IMF relationship remains a vexatious issue in our national economic dialogue. Both parties have come together 24 times since 1965. Till debt do us part. Our economists have said enough about the technical aspects—fiscal and trade deficits, interest and exchange rates, GDP growth, tax reforms etc. Let us take a citizens’ view, a non-technical view. But let us also take a hard-headed view. Firstly, let us ",
-      "link": "https://www.dawn.com/news/2054284/the-imf-love-affair-till-debt-do-us-part",
-      "source": "Dawn Business",
-      "publishedAt": "2026-12-28T03:42:52+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054272/daytime-power-issue-solved-what-about-the-nights",
-      "title": "Daytime power issue solved, what about the nights?",
-      "summary": "That a conflict elsewhere can decide whether the country keeps its gas on is the lesson Pakistan’s energy planners learnt in 2026, something they should have learnt in 2022. Pakistan wasn’t alone in this. When the Iran war choked off the Strait of Hormuz earlier this year, energy importers across Asia felt the shock. Before the war, roughly a quarter of global seaborne oil and a fifth of LNG shipments passed through ",
-      "link": "https://www.dawn.com/news/2054272/daytime-power-issue-solved-what-about-the-nights",
-      "source": "Dawn Business",
-      "publishedAt": "2026-12-28T03:32:01+00:00",
-      "category": "Energy & Commodities",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054086/us-squeeze-on-iran-puts-pakistan-in-a-bind",
-      "title": "US squeeze on Iran puts Pakistan in a bind",
-      "summary": "After failing in his war bid to annihilate Iran and its regime, US President Donald Trump has now taken a detour, striving to strangle Iran economically and financially. On August 24, the US Treasury Secretary Scott Bessent announced the launch of ‘Operation Economic Outcast’ against Iran, extending sanctions to shipping, gold, aviation, digital and other assets linked to Iranian trade. On December 18, the United Sta",
-      "link": "https://www.dawn.com/news/2054086/us-squeeze-on-iran-puts-pakistan-in-a-bind",
-      "source": "Dawn Business",
-      "publishedAt": "2026-12-28T03:18:25+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054290/traders-urge-govt-to-refine-renegotiate-several-free-trade-agreements",
-      "title": "Traders urge govt to refine, renegotiate several free-trade agreements",
-      "summary": "LAHORE: The Federation of Pakistan Chambers of Commerce and Industry (FPCCI) has urged the government to review and renegotiate various free-trade agreements (FTAs), saying several of them were not negotiated properly and needed to be improved in the national interest. Speaking to the media at the FPCCI regional office here on Sunday, the newly elected president of the FPCCI, S.M. Tanveer, called for a long-term indu",
-      "link": "https://www.dawn.com/news/2054290/traders-urge-govt-to-refine-renegotiate-several-free-trade-agreements",
-      "source": "Dawn Business",
-      "publishedAt": "2026-12-28T03:17:20+00:00",
       "category": "Trade & Exports",
       "region": "Pakistan"
     }
