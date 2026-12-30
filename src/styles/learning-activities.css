@@ -690,3 +690,59 @@
     font-size: 9px;
   }
 }
+
+/* Phase 2: timed assessment and per-attempt answer review */
+.learning-quiz-timer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-secondary);
+  background: var(--surface);
+  font-size: 11px;
+}
+.learning-quiz-timer strong { color: var(--text-primary, var(--text)); font-variant-numeric: tabular-nums; }
+.learning-quiz-timer small { margin-left: auto; font-size: 9px; }
+.learning-attempt-review + .learning-attempt-review { border-top: 1px solid var(--border); }
+.learning-attempt-review .learning-attempt-row { width: 100%; border: 0; text-align: left; cursor: pointer; }
+.learning-attempt-answers { display: grid; gap: 10px; padding: 10px 12px 13px; }
+.learning-attempt-answer { display: grid; gap: 5px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 10px; line-height: 1.5; }
+.learning-attempt-answer strong { color: var(--text-primary, var(--text)); }
+.learning-attempt-answer .is-right { color: #15803d; }
+.learning-attempt-answer .is-wrong { color: #dc2626; }
+.learning-attempt-answer small { color: var(--text-secondary); }
+
+
+/* Topic-level performance insights and revision recommendations */
+.learning-topic-insights { margin: 16px 0; padding: 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface, transparent); }
+.learning-topic-insights-heading { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 12px; }
+.learning-topic-insights-heading > svg { flex: 0 0 auto; margin-top: 2px; color: var(--accent, var(--text-primary)); }
+.learning-topic-insights-heading h3 { margin: 0; color: var(--text-primary, var(--text)); font-size: 13px; }
+.learning-topic-insights-heading p { margin: 3px 0 0; color: var(--text-secondary); font-size: 10px; }
+.learning-topic-recommendation { display: grid; gap: 3px; padding: 9px 10px; border-radius: 7px; background: var(--surface-muted, rgba(127,127,127,.08)); margin-bottom: 10px; }
+.learning-topic-recommendation strong { font-size: 11px; color: var(--text-primary, var(--text)); }
+.learning-topic-recommendation span, .learning-topic-strength { margin: 0; color: var(--text-secondary); font-size: 10px; line-height: 1.5; }
+.learning-topic-insights-list { display: grid; gap: 10px; }
+.learning-topic-insight { display: grid; gap: 6px; }
+.learning-topic-insight > div:first-child { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.learning-topic-insight strong { color: var(--text-primary, var(--text)); font-size: 11px; }
+.learning-topic-insight span { color: var(--text-secondary); font-size: 10px; }
+.learning-topic-progress { height: 6px; overflow: hidden; border-radius: 99px; background: var(--border); }
+.learning-topic-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--accent, #64748b); }
+@media (max-width: 600px) { .learning-topic-insights { padding: 11px; } .learning-topic-insight > div:first-child { align-items: flex-start; flex-direction: column; gap: 2px; } }
+
+
+/* Phase 2: study consistency and streak */
+.learning-consistency-card { margin: 0 0 12px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface, transparent); }
+.learning-consistency-heading { display: flex; align-items: center; gap: 9px; }
+.learning-consistency-icon { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto; border-radius: 8px; color: var(--primary); background: var(--surface-secondary); }
+.learning-consistency-heading > div { display: grid; gap: 2px; min-width: 0; }
+.learning-consistency-heading strong { color: var(--text-primary, var(--text)); font-size: 11px; }
+.learning-consistency-heading small { color: var(--text-secondary); font-size: 9px; line-height: 1.4; }
+.learning-consistency-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 9px; }
+.learning-consistency-stats > div { display: flex; align-items: baseline; gap: 6px; padding: 7px 9px; border-radius: 7px; background: var(--surface-secondary); }
+.learning-consistency-stats strong { color: var(--text-primary, var(--text)); font-size: 16px; font-variant-numeric: tabular-nums; }
+.learning-consistency-stats span { color: var(--text-secondary); font-size: 9px; }

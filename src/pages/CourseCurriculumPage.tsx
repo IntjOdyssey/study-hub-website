@@ -14,6 +14,7 @@ import {
 import {
   getChapterTopicProgress,
   getCourseTopicProgress,
+  getCourseLearningAnalytics,
   subscribeToTopicProgress,
 } from "../data/topicProgress";
 
@@ -27,6 +28,7 @@ function createCourseSlug(title: string): string {
 export default function CourseCurriculumPage() {
   const { subjectId } = useParams();
   const [, setProgressRevision] = useState(0);
+  const [showChapterAnalytics, setShowChapterAnalytics] = useState(false);
 
   useEffect(
     () => subscribeToTopicProgress(() => setProgressRevision((revision) => revision + 1)),
@@ -52,6 +54,7 @@ export default function CourseCurriculumPage() {
     : details?.chapters ?? [];
 
   const courseProgress = getCourseTopicProgress(subjectId ?? "", chapters);
+  const learningAnalytics = getCourseLearningAnalytics(subjectId ?? "", chapters);
 
   if (!course) {
     return (
@@ -159,6 +162,79 @@ export default function CourseCurriculumPage() {
               <span style={{ width: `${courseProgress.percentage}%` }} />
             </div>
           </div>
+        )}
+
+        {chapters.length > 0 && (
+          <section className="course-analytics-panel" aria-label="Course learning analytics">
+            <div className="course-analytics-heading">
+              <div>
+                <span>LEARNING ANALYTICS</span>
+                <h3>Course Performance</h3>
+                <p>Progress and assessment results saved on this device.</p>
+              </div>
+              <span className="course-analytics-chip">{learningAnalytics.totalAttempts} {learningAnalytics.totalAttempts === 1 ? "attempt" : "attempts"}</span>
+            </div>
+
+            <div className="course-analytics-metrics">
+              <div><span>Topics completed</span><strong>{learningAnalytics.completedTopics}/{learningAnalytics.totalTopics}</strong></div>
+              <div><span>Course progress</span><strong>{learningAnalytics.completionPercentage}%</strong></div>
+              <div><span>Average best quiz</span><strong>{learningAnalytics.averageQuizPercentage === null ? "—" : `${learningAnalytics.averageQuizPercentage}%`}</strong></div>
+              <div><span>Chapters assessed</span><strong>{learningAnalytics.assessedChapterCount}/{chapters.length}</strong></div>
+            </div>
+
+            <div className="course-analytics-recommendations">
+              <strong>Smart Revision</strong>
+              {learningAnalytics.weakChapters.length === 0 && learningAnalytics.incompleteChapters.length === 0 ? (
+                <p>All listed topics are complete and no low-scoring quiz is recorded.</p>
+              ) : (
+                <ul>
+                  {learningAnalytics.weakChapters.map((item) => {
+                    const chapter = chapters.find((entry) => entry.number === item.number);
+                    return <li key={`weak-${item.number}`}>
+                      <Link to={isMonetaryEconomics ? `/subjects/${subjectId}/curriculum/chapters/${item.number}` : `/subjects/${subjectId}/chapters/${item.number}`}>
+                        Review Chapter {item.number}: {chapter?.title ?? "Chapter"}
+                      </Link>
+                      <small>Best quiz {item.bestQuizPercentage}% — below 70%</small>
+                    </li>;
+                  })}
+                  {learningAnalytics.incompleteChapters.slice(0, 3).map((item) => {
+                    const chapter = chapters.find((entry) => entry.number === item.number);
+                    return <li key={`incomplete-${item.number}`}>
+                      <Link to={isMonetaryEconomics ? `/subjects/${subjectId}/curriculum/chapters/${item.number}` : `/subjects/${subjectId}/chapters/${item.number}`}>
+                        Continue Chapter {item.number}: {chapter?.title ?? "Chapter"}
+                      </Link>
+                      <small>{item.completedTopics} of {item.totalTopics} topics completed</small>
+                    </li>;
+                  })}
+                </ul>
+              )}
+            </div>
+
+            <button type="button" className="course-analytics-details-toggle"
+              onClick={() => setShowChapterAnalytics((open) => !open)} aria-expanded={showChapterAnalytics}>
+              {showChapterAnalytics ? "Hide" : "View"} chapter performance
+              <span className={showChapterAnalytics ? "is-open" : ""}>⌄</span>
+            </button>
+
+            {showChapterAnalytics && (
+              <div className="course-analytics-chapter-list">
+                {learningAnalytics.chapters.map((item) => {
+                  const chapter = chapters.find((entry) => entry.number === item.number);
+                  const chapterPath = isMonetaryEconomics
+                    ? `/subjects/${subjectId}/curriculum/chapters/${item.number}`
+                    : `/subjects/${subjectId}/chapters/${item.number}`;
+                  return <Link to={chapterPath} className="course-analytics-chapter-row" key={item.number}>
+                    <span className="course-analytics-chapter-title"><strong>CH {item.number}</strong><span>{chapter?.title ?? "Chapter"}</span></span>
+                    <span className="course-analytics-chapter-progress">
+                      <span>{item.completedTopics}/{item.totalTopics} topics</span>
+                      <strong>{item.bestQuizPercentage === null ? "No quiz" : `Quiz ${item.bestQuizPercentage}%`}</strong>
+                    </span>
+                    <span className="course-analytics-mini-track"><span style={{ width: `${item.progressPercentage}%` }} /></span>
+                  </Link>;
+                })}
+              </div>
+            )}
+          </section>
         )}
 
         {chapters.length > 0 ? (
