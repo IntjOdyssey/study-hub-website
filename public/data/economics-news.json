@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-30T06:22:31.387523+00:00",
-  "latestArticleAt": "2026-12-30T06:19:38+00:00",
+  "fetchedAt": "2026-12-30T06:39:28.847815+00:00",
+  "latestArticleAt": "2026-12-30T06:37:20+00:00",
   "feedStatus": {
     "configured": 11,
     "successful": 10,
@@ -13,80 +13,110 @@
         "status": "ok",
         "articleCount": 30,
         "newestArticleAt": "2026-12-30T05:00:45+00:00",
-        "checkedAt": "2026-12-30T06:22:23.787801+00:00"
+        "checkedAt": "2026-12-30T06:39:22.313366+00:00"
       },
       {
         "name": "Dawn Pakistan",
         "status": "ok",
         "articleCount": 11,
         "newestArticleAt": "2026-12-30T06:08:24+00:00",
-        "checkedAt": "2026-12-30T06:22:23.893621+00:00"
+        "checkedAt": "2026-12-30T06:39:22.432512+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2026-12-30T06:19:38+00:00",
-        "checkedAt": "2026-12-30T06:22:24.155417+00:00"
+        "newestArticleAt": "2026-12-30T06:37:20+00:00",
+        "checkedAt": "2026-12-30T06:39:22.469424+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 25,
         "newestArticleAt": "2026-12-29T15:53:05+00:00",
-        "checkedAt": "2026-12-30T06:22:24.268102+00:00"
+        "checkedAt": "2026-12-30T06:39:22.512589+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
         "articleCount": 7,
-        "newestArticleAt": "2026-12-29T18:41:17+00:00",
-        "checkedAt": "2026-12-30T06:22:24.496944+00:00"
+        "newestArticleAt": "2026-12-30T00:54:17+00:00",
+        "checkedAt": "2026-12-30T06:39:22.542707+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-29T19:00:00+00:00",
-        "checkedAt": "2026-12-30T06:22:24.596516+00:00"
+        "checkedAt": "2026-12-30T06:39:22.594218+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2026-12-30T06:22:24.733039+00:00"
+        "checkedAt": "2026-12-30T06:39:22.626811+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-30T06:22:25.522451+00:00"
+        "checkedAt": "2026-12-30T06:39:23.206920+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 32,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-30T06:22:25.973110+00:00"
+        "checkedAt": "2026-12-30T06:39:23.582863+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2026-12-30T06:22:26.087760+00:00"
+        "checkedAt": "2026-12-30T06:39:23.934369+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-30T06:22:31.053902+00:00"
+        "checkedAt": "2026-12-30T06:39:28.637687+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.brecorder.com/news/40456001/palm-oil-flat-as-firmer-rival-oils-offset-weaker-crude",
+      "title": "Palm oil flat as firmer rival oils offset weaker crude",
+      "summary": "KUALA LUMPUR: Malaysian palm oil futures traded in a tight range on Wednesday after three straight sessions of gains, as firmer rival edible oils offset pressure from weaker crude oil prices. The benchmark palm oil contract for March delivery on the Bursa Malaysia Derivatives Exchange slid 1 ringgit, or 0.02%, to 4,772 ringgit ($1,147.94) a metric ton in early trade.",
+      "link": "https://www.brecorder.com/news/40456001/palm-oil-flat-as-firmer-rival-oils-offset-weaker-crude",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T06:37:20+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456000/china-says-taiwan-independence-is-a-dead-end",
+      "title": "China says Taiwan independence is a 'dead end'",
+      "summary": "HONG KONG: Any push for Taiwan’s independence is at a “dead end”, China’s Taiwan Affairs Office said on Wednesday, accusing the island’s ruling party of disregarding historical and legal facts that it forms part of China. The comments at a regular news briefing came after Taiwan’s ruling Democratic Progressive Party dismissed as false US President Donald Trump’s remarks that Taiwan is regarded as part of China. Trump",
+      "link": "https://www.brecorder.com/news/40456000/china-says-taiwan-independence-is-a-dead-end",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T06:33:47+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40455998/santos-goalkeeper-diogenes-missing-after-speedboat-accident",
+      "title": "Santos goalkeeper Diogenes missing after speedboat accident",
+      "summary": "Santos goalkeeper Diogenes Vinicius is missing following a boating accident, the Brazilian Serie A club said in a statement on Tuesday. Local authorities in the coastal resort municipality of Buzios confirmed the deaths of two women and a baby in the incident, adding that search and rescue efforts were underway. “According to preliminary information, the vessel did not sink, but it listed due to the force of the wave",
+      "link": "https://www.brecorder.com/news/40455998/santos-goalkeeper-diogenes-missing-after-speedboat-accident",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T06:25:49+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
     {
       "id": "https://www.brecorder.com/news/40455997/soybeans-slip-as-cuba-strikes-china-trade-worries-weigh",
       "title": "Soybeans slip as Cuba strikes, China trade worries weigh",
@@ -375,6 +405,16 @@
       "source": "Dawn Pakistan",
       "publishedAt": "2026-12-30T03:07:08+00:00",
       "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648099/five-killed-14-injured-as-roof-collapses-at-sheikhupura-workshop",
+      "title": "Five killed, 14 injured as roof collapses at Sheikhupura workshop",
+      "summary": "Rescuers searching for another person reportedly trapped beneath debris",
+      "link": "https://tribune.com.pk/story/2648099/five-killed-14-injured-as-roof-collapses-at-sheikhupura-workshop",
+      "source": "Express Tribune Pakistan",
+      "publishedAt": "2026-12-30T00:54:17+00:00",
+      "category": "Trade & Exports",
       "region": "Pakistan"
     },
     {
@@ -1545,46 +1585,6 @@
       "source": "Dawn Pakistan",
       "publishedAt": "2026-12-29T04:43:15+00:00",
       "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455792/houthi-run-saba-says-at-least-15-killed-in-saudi-strike-on-yemens-mocha",
-      "title": "Houthi-run Saba says at least 15 killed in Saudi strike on Yemen's Mocha",
-      "summary": "At least 15 people were ​killed and others wounded, including children, ‌in what Yemen’s Houthi-run Saba news agency described as a Saudi attack on the ​Red Sea port city of Mocha ​near the Bab el-Mandeb Strait , the ⁠agency reported on Monday. Saba said the ​toll was preliminary and could rise. ​ It said the attack directly targeted workers on the Mocha coast and later struck rescuers ​as they attempted to reach the",
-      "link": "https://www.brecorder.com/news/40455792/houthi-run-saba-says-at-least-15-killed-in-saudi-strike-on-yemens-mocha",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T04:36:33+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455791/trumps-cuba-strikes-defy-voters-midterm-rebuke",
-      "title": "Trump's Cuba strikes defy voters' midterm rebuke",
-      "summary": "PALM BEACH: President Donald Trump’s decision to bomb Cuba on Monday has offered a decisive answer to the question of whether his party’s crushing midterm defeat would curb his appetite for military intervention abroad. Just a month after voters handed Democrats overwhelming congressional majorities amid frustration ​with Trump’s foreign wars and related economic impacts such as rising inflation, the US president has",
-      "link": "https://www.brecorder.com/news/40455791/trumps-cuba-strikes-defy-voters-midterm-rebuke",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T04:31:08+00:00",
-      "category": "Inflation & Prices",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455790/australia-91-1-at-lunch-trail-new-zealand-by-55-runs-in-third-test",
-      "title": "Australia 91-1 at lunch, trail New Zealand by 55 runs in third Test",
-      "summary": "MELBOURNE: Australia were 91 for one at lunch on day four of the third Test ​on Tuesday, having cut New Zealand’s lead to ‌55 runs on a scorching day at the Melbourne Cricket Ground. Opener Travis Head was 38 not out on his 33rd birthday, ​with number three Jack Clayton on 25, ​the pair having built an 45-run partnership in ⁠34 degrees Celsius (93 Fahrenheit) heat. Kyle Jamieson grabbed the only ​Australian wicket of",
-      "link": "https://www.brecorder.com/news/40455790/australia-91-1-at-lunch-trail-new-zealand-by-55-runs-in-third-test",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T04:24:34+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455789/malaysias-anwar-drops-ahmad-zahid-as-deputy-pm-offers-him-new-role",
-      "title": "Malaysia's Anwar drops Ahmad Zahid as deputy PM, offers him new role",
-      "summary": "KUALA LUMPUR: Malaysian Prime Minister Anwar Ibrahim offered Barisan Nasional chairman Ahmad Zahid Hamidi ​a new cabinet post on Tuesday but removed him as ‌deputy prime minister, following a week of political turmoil that threatened the stability of his coalition government. The move could help ​Anwar retain the support of BN, a key ruling ​alliance partner led by the powerful United Malays ⁠National Organisation, w",
-      "link": "https://www.brecorder.com/news/40455789/malaysias-anwar-drops-ahmad-zahid-as-deputy-pm-offers-him-new-role",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T04:19:25+00:00",
-      "category": "Energy & Commodities",
       "region": "Pakistan"
     }
   ]
