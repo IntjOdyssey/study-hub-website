@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-30T10:44:43.255074+00:00",
-  "latestArticleAt": "2026-12-30T10:34:35+00:00",
+  "fetchedAt": "2026-12-30T11:59:42.836139+00:00",
+  "latestArticleAt": "2026-12-30T11:49:05+00:00",
   "feedStatus": {
     "configured": 11,
     "successful": 10,
@@ -13,80 +13,180 @@
         "status": "ok",
         "articleCount": 30,
         "newestArticleAt": "2026-12-30T10:31:58+00:00",
-        "checkedAt": "2026-12-30T10:44:35.607944+00:00"
+        "checkedAt": "2026-12-30T11:59:35.431351+00:00"
       },
       {
         "name": "Dawn Pakistan",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-30T10:34:35+00:00",
-        "checkedAt": "2026-12-30T10:44:35.797422+00:00"
+        "checkedAt": "2026-12-30T11:59:35.576715+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2026-12-30T10:32:45+00:00",
-        "checkedAt": "2026-12-30T10:44:35.935980+00:00"
+        "newestArticleAt": "2026-12-30T11:49:05+00:00",
+        "checkedAt": "2026-12-30T11:59:35.868807+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 25,
         "newestArticleAt": "2026-12-30T04:37:18+00:00",
-        "checkedAt": "2026-12-30T10:44:36.147105+00:00"
+        "checkedAt": "2026-12-30T11:59:35.962695+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
         "articleCount": 9,
         "newestArticleAt": "2026-12-30T03:51:51+00:00",
-        "checkedAt": "2026-12-30T10:44:36.293598+00:00"
+        "checkedAt": "2026-12-30T11:59:36.066676+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-29T19:00:00+00:00",
-        "checkedAt": "2026-12-30T10:44:36.548634+00:00"
+        "checkedAt": "2026-12-30T11:59:36.387127+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2026-12-30T10:44:36.644488+00:00"
+        "checkedAt": "2026-12-30T11:59:36.495143+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-30T10:44:37.183090+00:00"
+        "checkedAt": "2026-12-30T11:59:36.937716+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 32,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-30T10:44:37.652234+00:00"
+        "checkedAt": "2026-12-30T11:59:37.373929+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2026-12-30T10:44:38.031718+00:00"
+        "checkedAt": "2026-12-30T11:59:37.741801+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-30T10:44:42.971768+00:00"
+        "checkedAt": "2026-12-30T11:59:42.658908+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.brecorder.com/news/40455999/intra-day-update-rupee-records-gain-against-us-dollar",
+      "title": "Rupee registers gain against US dollar",
+      "summary": "The Pakistani rupee strengthened against the US dollar in the inter-bank market on Wednesday. At close, the local currency settled at 276.06, a gain of Re0.01, against the greenback. On Tuesday , the local unit closed at 276.07. Internationally, the US dollar held near a 22-month high on Wednesday, set for its biggest annual gain in over ​a decade as traders braced for minutes of the Federal Reserve’s last meeting, w",
+      "link": "https://www.brecorder.com/news/40455999/intra-day-update-rupee-records-gain-against-us-dollar",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T11:49:05+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456028/india-central-bank-report-sees-banks-bad-loans-stable-flags-stress-in-consumer-gold-loans",
+      "title": "India central bank report sees banks' bad loans stable, flags stress in consumer, gold loans",
+      "summary": "BENGALURU: Bad loans at Indian banks are expected to stay low through March 2028, the Reserve Bank of India said on Wednesday, though it flagged signs of stress and overleverage in consumption and gold loans The stress, the central bank said, is not a systemic risk but “warrants attention”. Gross bad loans at Indian banks are expected to remain steady at 1.6% of total loans through March 2028, under a baseline scenar",
+      "link": "https://www.brecorder.com/news/40456028/india-central-bank-report-sees-banks-bad-loans-stable-flags-stress-in-consumer-gold-loans",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T11:24:02+00:00",
+      "category": "Monetary Policy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456027/uae-orders-trial-of-flydubai-co-pilot-over-suicide-crash-plan-in-israel",
+      "title": "UAE orders trial of flydubai co-pilot over suicide crash plan in Israel",
+      "summary": "DUBAI: The United Arab Emirates has ordered the trial of an Omani flydubai co-pilot accused of an attempted suicide attack against Israel’s main airport in September, the attorney general’s office said on Wednesday. The aborted plan to crash a flight from Dubai to Tel Aviv into a terminal at the Ben Gurion Airport was ⁠inspired by the September 11, 2001, attacks on the US, UAE prosecutors believe. The man is to face ",
+      "link": "https://www.brecorder.com/news/40456027/uae-orders-trial-of-flydubai-co-pilot-over-suicide-crash-plan-in-israel",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T11:18:59+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456026/us-iran-trade-accusations-over-thailand-tourists",
+      "title": "US, Iran trade accusations over Thailand tourists",
+      "summary": "BANGKOK: Dozens of Iranian passengers stranded in Thailand over Christmas became the focus of a US-Iran spat on Wednesday, cast by the warring nations as either Revolutionary Guards or hostages. US Treasury Secretary Scott Bessent posted footage online of an angry crowd at Phuket airport, whose flights he said were grounded by Thai officials working with the United States. He said the footage showed members of Iran’s",
+      "link": "https://www.brecorder.com/news/40456026/us-iran-trade-accusations-over-thailand-tourists",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T11:15:36+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456025/message-from-the-chinese-consul-general",
+      "title": "Message from the Chinese Consul General",
+      "summary": "I am deeply honored to be the 18th Consul General of China in Karachi. The consular district of our Consulate General covers Sindh and Balochistan provinces of Pakistan. Sindh is a major industrial and agricultural base of Pakistan, with its economic strength consistently among the top in the country. Its capital, Karachi, is Pakistan’s largest city as well as economic, financial, trade center and shipping hub. Accou",
+      "link": "https://www.brecorder.com/news/40456025/message-from-the-chinese-consul-general",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T11:13:16+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456024/palm-extends-gains-to-fourth-session-on-dalian-olein-support",
+      "title": "Palm extends gains to fourth session on Dalian olein support",
+      "summary": "KUALA LUMPUR: Malaysian palm oil futures pared early losses to close slightly higher on Wednesday, a fourth consecutive gain, as Dalian palm olein strength offset profit-taking. The benchmark palm oil contract for March delivery on the Bursa Malaysia Derivatives Exchange gained 7 ringgit, or 0.15%, to 4,780ringgit ($1,146.56) a metric ton at the close. The market traded higher following gains in Dalian palm olein fut",
+      "link": "https://www.brecorder.com/news/40456024/palm-extends-gains-to-fourth-session-on-dalian-olein-support",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T11:09:06+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456023/indian-rupee-lingers-near-one-month-low-as-dollar-climbs-oil-firms-step-up-bids",
+      "title": "Indian rupee lingers near one-month low as dollar climbs, oil firms step up bids",
+      "summary": "MUMBAI: The Indian rupee ended weaker on Wednesday, lingering near its weakest level in over a month, as the dollar marched higher and demand for the greenback picked up as state-run oil firms stepped up purchases. The Indian rupee closed at 93.6750 per dollar, down 0.1% from its previous closing level. India’s central bank has allowed state-run oil refiners to meet most of their dollar needs in the open market, Reut",
+      "link": "https://www.brecorder.com/news/40456023/indian-rupee-lingers-near-one-month-low-as-dollar-climbs-oil-firms-step-up-bids",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T11:04:22+00:00",
+      "category": "Monetary Policy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456022/financials-drag-indian-shares-down-as-cybersecurity-concerns-outweigh-easing-oil",
+      "title": "Financials drag Indian shares down as cybersecurity concerns outweigh easing oil",
+      "summary": "Indian shares reversed course to end lower on Wednesday, as early gains from easing crude prices faded amid persistent weakness in financials, cybersecurity concerns and broader risk aversion in thin year-end trade. The Nifty 50 and Sensex rose about 0.9% each in early trade as Brent crude fell 2.5% to about $87 a barrel following data showing a build in U.S. crude inventories. However, the benchmarks surrendered tho",
+      "link": "https://www.brecorder.com/news/40456022/financials-drag-indian-shares-down-as-cybersecurity-concerns-outweigh-easing-oil",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T11:00:53+00:00",
+      "category": "Financial Markets",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456021/sahibzada-farhan-rises-to-no-1-in-t20i-rankings",
+      "title": "Sahibzada Farhan rises to No. 1 in T20I rankings",
+      "summary": "Pakistan opener Sahibzada Farhan has climbed to the top of the ICC men’s T20I batting rankings, sharing the No. 1 position with India’s Abhishek Sharma in the latest rankings released on Wednesday. Farhan moved up one spot to join Sharma at the summit, with both batters on 883 rating points. At the summit 🏔️ @RealSahibzada becomes the world No. 1 T20I batter for the first time! 🌟🥇 #PakistanCricket | #ICCRankings pic.",
+      "link": "https://www.brecorder.com/news/40456021/sahibzada-farhan-rises-to-no-1-in-t20i-rankings",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T10:54:00+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456020/zelensky-says-russia-fired-over-50-missiles-at-ukraine-warns-of-more-attacks",
+      "title": "Zelensky says Russia fired over 50 missiles at Ukraine, warns of more attacks",
+      "summary": "KYIV: Ukrainian President Volodymyr Zelensky said Wednesday that Russia had launched over 50 missiles and around 350 drones to pummel Ukraine’s key infrastructure hours before a New Year truce. “Russia used 15 missiles that approach their targets along a ballistic trajectory, including a Kinzhal air-launched ballistic missile, up to 40 cruise missiles, and around 350 attack drones, most of them jet-powered. The main ",
+      "link": "https://www.brecorder.com/news/40456020/zelensky-says-russia-fired-over-50-missiles-at-ukraine-warns-of-more-attacks",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-30T10:44:36+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
     {
       "id": "https://www.dawn.com/news/2054767/ihc-seeks-explanation-from-govt-over-non-functionality-of-institutions-formed-under-peca",
       "title": "IHC seeks explanation from govt over non-functionality of institutions formed under Peca",
@@ -539,7 +639,7 @@
     },
     {
       "id": "https://tribune.com.pk/story/2648126/pm-shehbaz-thanks-saudi-crown-prince-after-signing-off-pakistan-gcc-free-trade-agreement",
-      "title": "PM Shehbaz thanks Saudi crown prince after signing off Pakistan-GCC free trade agreement",
+      "title": "PM thanks Saudi crown prince for authorising signing of draft Pakistan-GCC free trade agreement",
       "summary": "In a social media post, the premier describes the development as a 'huge and proud step' for the brotherly nations",
       "link": "https://tribune.com.pk/story/2648126/pm-shehbaz-thanks-saudi-crown-prince-after-signing-off-pakistan-gcc-free-trade-agreement",
       "source": "Express Tribune Business",
@@ -1485,106 +1585,6 @@
       "source": "Express Tribune Business",
       "publishedAt": "2026-12-29T12:51:45+00:00",
       "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455850/astronauts-conduct-third-spacewalk-to-fix-international-space-station-pump",
-      "title": "Astronauts conduct third spacewalk to fix International Space Station pump",
-      "summary": "WASHINGTON: Two astronauts undertook a third spacewalk Tuesday to complete repairs on a broken cooling system aboard the International Space Station, NASA said. NASA’s Anil Menon and the Canadian Space Agency’s Joshua Kutryk ventured outside the orbiting research laboratory at about 12:10 GMT, far above the Earth’s surface, live video broadcast by the US space agency showed. A pump on one of the station’s two cooling",
-      "link": "https://www.brecorder.com/news/40455850/astronauts-conduct-third-spacewalk-to-fix-international-space-station-pump",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T12:47:16+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455849/turkiye-to-sell-bangladesh-6-attack-helicopters",
-      "title": "Turkiye to sell Bangladesh 6 attack helicopters",
-      "summary": "ISTANBUL: Turkiye has signed a contract with Bangladesh to supply six T129 ATAK helicopters to its air force, Turkish Aerospace Industries (TUSAS) announced on Tuesday. “ATAK’s next destination: Bangladesh!” TUSAS said on X, calling the deal a “new chapter in defence industry cooperation between our two nations”. ATAK’s next destination: Bangladesh! 🇹🇷🇧🇩 We have signed the final contract in Dhaka to supply six T129 A",
-      "link": "https://www.brecorder.com/news/40455849/turkiye-to-sell-bangladesh-6-attack-helicopters",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T12:26:02+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455848/bilawal-vows-not-to-be-part-of-any-conspiracy-against-pm-shehbaz",
-      "title": "Bilawal vows not to be part of any conspiracy against PM Shehbaz",
-      "summary": "Pakistan Peoples Party (PPP) Chairman Bilawal Bhutto-Zardari on Tuesday reaffirmed his support for Prime Minister Shehbaz Sharif completing his constitutional term, calling for a broader political consensus to address Pakistan’s economic and security challenges. Addressing a convocation ceremony at the Shaheed Mohtarma Benazir Bhutto Medical University in Larkana, Bilawal said the economic fallout from the Middle Eas",
-      "link": "https://www.brecorder.com/news/40455848/bilawal-vows-not-to-be-part-of-any-conspiracy-against-pm-shehbaz",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T12:24:10+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455847/psl-2027-islamabad-united-retain-shadab-khan-as-captain-for-rs70mn",
-      "title": "PSL 2027: Islamabad United retain Shadab Khan as captain for Rs70mn",
-      "summary": "Islamabad United have retained all-rounder Shadab Khan for Rs70 million ahead of the 12th edition of the HBL Pakistan Super League (PSL), with the franchise confirming on Monday that he will continue as captain. Shadab, who has been associated with Islamabad United since making his PSL debut in 2017 as an Emerging category player, has been leading the three-time champions since 2020. Under his leadership, Islamabad U",
-      "link": "https://www.brecorder.com/news/40455847/psl-2027-islamabad-united-retain-shadab-khan-as-captain-for-rs70mn",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T12:16:58+00:00",
-      "category": "Pakistan Economy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455846/three-dutch-banks-limit-service-due-to-cybersecurity-threats",
-      "title": "Three Dutch banks limit service due to cybersecurity threats",
-      "summary": "AMSTERDAM: Three medium-sized Dutch banks said on Tuesday that they had closed off access to some of their online services due to cybersecurity threats. Lenders NIBC and Ayvens Bank said they had closed off access to their savings account platforms in an effort to prevent a security issue amid what they both described as heightened cyber activity. The banks each have around 300,000 clients with a savings account in t",
-      "link": "https://www.brecorder.com/news/40455846/three-dutch-banks-limit-service-due-to-cybersecurity-threats",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T12:11:40+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054555/bilawal-says-he-will-never-take-part-in-any-conspiracy-against-pm-shehbaz",
-      "title": "Bilawal says he will never take part in 'any conspiracy' against PM Shehbaz",
-      "summary": "PPP Chairman Bilawal Bhutto-Zardari on Tuesday vowed he would never participate in “any conspiracy” against Prime Minister Shehbaz Sharif. He made the comments while addressing the convocation ceremony at the Shaheed Mohtarma Benazir Bhutto Medical University in Larkana. Addressing the graduating class, Bilawal spoke of the economic difficulties arising from the conflict in the Middle East and stressed that the prime",
-      "link": "https://www.dawn.com/news/2054555/bilawal-says-he-will-never-take-part-in-any-conspiracy-against-pm-shehbaz",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-29T11:54:13+00:00",
-      "category": "Pakistan Economy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455844/pakistan-bangladesh-agree-to-develop-five-year-plan-to-boost-trade-ties-ahsan-iqbal",
-      "title": "Pakistan, Bangladesh agree to develop five-year plan to boost trade ties: Ahsan Iqbal",
-      "summary": "Federal Minister for Planning and Development Ahsan Iqbal has said Pakistan and Bangladesh have agreed to develop a five-year plan to strengthen trade and economic cooperation, while expanding collaboration in education and people-to-people exchanges. The understanding was reached during a meeting between Iqbal and Bangladesh Prime Minister Tarique Rahman in Dhaka, where the federal minister is visiting on a three-da",
-      "link": "https://www.brecorder.com/news/40455844/pakistan-bangladesh-agree-to-develop-five-year-plan-to-boost-trade-ties-ahsan-iqbal",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T11:51:04+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648019/government-raises-petrol-price-cuts-hsd-rate-by-re1-per-litre-for-dec-30",
-      "title": "Government raises petrol price, cuts HSD rate by Re1 per litre for Dec 30",
-      "summary": "Petrol price increases to Rs306 per litre, while HSD will cost Rs313 per litre",
-      "link": "https://tribune.com.pk/story/2648019/government-raises-petrol-price-cuts-hsd-rate-by-re1-per-litre-for-dec-30",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-29T11:45:02+00:00",
-      "category": "Energy & Commodities",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455842/state-owned-ariana-afghan-airlines-buys-three-cargo-planes-from-china",
-      "title": "State-owned Ariana Afghan Airlines buys three cargo planes from China",
-      "summary": "KABUL: State-owned Ariana Afghan Airlines has bought three Boeing 737-300F cargo aircraft from China, Hamdullah Fitrat, the deputy spokesman for the Taliban administration, said on Tuesday, as the mountainous nation moves to expand air freight capacity. Afghanistan’s reliance on air cargo has grown since tension with neighbouring Pakistan prompted the closure of major border crossings, disrupting key trade routes. Th",
-      "link": "https://www.brecorder.com/news/40455842/state-owned-ariana-afghan-airlines-buys-three-cargo-planes-from-china",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T11:44:50+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455841/aluminium-hits-18-month-low-as-squeeze-fades-surplus-looms",
-      "title": "Aluminium hits 18-month low as squeeze fades, surplus looms",
-      "summary": "LONDON: Aluminium prices slumped on Tuesday to their lowest levels in 18 months after the London Metal Exchange took further action in response to a squeeze amid signs the market was moving into a surplus. Three-month aluminium on the LME gave up 1% to $2,578 a metric ton by 1115 GMT after touching its weakest since June 2025 at $2,523. On Thursday afternoon, just ahead of a four-day break for the Christmas holiday, ",
-      "link": "https://www.brecorder.com/news/40455841/aluminium-hits-18-month-low-as-squeeze-fades-surplus-looms",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-29T11:37:10+00:00",
-      "category": "Business & Corporate",
       "region": "Pakistan"
     }
   ]
