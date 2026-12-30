@@ -501,3 +501,192 @@
   color: var(--primary);
   border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
 }
+
+
+/* =========================================
+   PHASE 1 — COMPACT LEARNING ANALYTICS
+   Dense desktop summary, stacked mobile rows.
+========================================= */
+
+.learning-performance-summary {
+  margin: 0 0 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-secondary);
+}
+
+.learning-performance-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 9px;
+  color: var(--text-primary, var(--text));
+  font-size: 11px;
+}
+
+.learning-performance-summary-heading svg {
+  color: var(--primary);
+}
+
+.learning-performance-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.learning-performance-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.learning-performance-stats span {
+  color: var(--text-secondary);
+  font-size: 9px;
+}
+
+.learning-performance-stats strong {
+  overflow: hidden;
+  color: var(--text-primary, var(--text));
+  font-size: 15px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+}
+
+.learning-attempt-history {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.learning-attempt-history-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 0;
+  color: var(--text-primary, var(--text));
+  background: var(--surface-secondary);
+  text-align: left;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.learning-attempt-history-toggle > span {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.learning-attempt-history-toggle > span > svg {
+  color: var(--primary);
+}
+
+.learning-attempt-history-toggle small {
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.learning-attempt-history-toggle > svg {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  transition: transform .2s ease;
+}
+
+.learning-attempt-history-toggle > svg.is-open {
+  transform: rotate(180deg);
+}
+
+.learning-attempt-history-content {
+  padding: 4px 11px;
+  background: var(--surface);
+}
+
+.learning-attempt-history-content > p {
+  margin: 8px 0;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.learning-attempt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.learning-attempt-row:last-child {
+  border-bottom: 0;
+}
+
+.learning-attempt-date,
+.learning-attempt-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 9px;
+}
+
+.learning-attempt-date {
+  color: var(--text-secondary);
+}
+
+.learning-attempt-date svg {
+  flex: 0 0 auto;
+}
+
+.learning-attempt-score {
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+@media (max-width: 620px) {
+  .learning-performance-summary {
+    padding: 9px;
+  }
+
+  .learning-performance-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .learning-performance-stats > div {
+    padding: 7px 6px;
+  }
+
+  .learning-performance-stats span {
+    font-size: 8px;
+  }
+
+  .learning-performance-stats strong {
+    font-size: 13px;
+  }
+
+  .learning-attempt-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .learning-attempt-date,
+  .learning-attempt-score {
+    font-size: 9px;
+  }
+}

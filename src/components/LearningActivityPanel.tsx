@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Circle, ClipboardCheck, ChevronDown, RotateCcw, Target } from "lucide-react";
+import { CheckCircle2, Circle, ClipboardCheck, ChevronDown, RotateCcw, Target, History, Trophy, Clock3, BookOpenCheck } from "lucide-react";
 import "../styles/learning-activities.css";
 
 type Question = {
@@ -64,11 +64,12 @@ type StoredActivityState = {
   answers: Record<string, number>;
   submitted: boolean;
   bestScore: number | null;
+  attempts: Array<{ score: number; total: number; completedAt: string }>;
 };
 
 function readState(key: string): StoredActivityState {
   if (typeof window === "undefined") {
-    return { objectives: {}, answers: {}, submitted: false, bestScore: null };
+    return { objectives: {}, answers: {}, submitted: false, bestScore: null, attempts: [] };
   }
   try {
     const parsed = JSON.parse(localStorage.getItem(key) || "null");
@@ -77,9 +78,16 @@ function readState(key: string): StoredActivityState {
       answers: parsed?.answers ?? {},
       submitted: parsed?.submitted ?? false,
       bestScore: typeof parsed?.bestScore === "number" ? parsed.bestScore : null,
+      attempts: Array.isArray(parsed?.attempts)
+        ? parsed.attempts.filter((attempt: any) =>
+            typeof attempt?.score === "number" &&
+            typeof attempt?.total === "number" &&
+            typeof attempt?.completedAt === "string"
+          )
+        : [],
     };
   } catch {
-    return { objectives: {}, answers: {}, submitted: false, bestScore: null };
+    return { objectives: {}, answers: {}, submitted: false, bestScore: null, attempts: [] };
   }
 }
 
@@ -87,15 +95,32 @@ export default function LearningActivityPanel({
   subjectId,
   chapterNumber,
   mode,
+  topics,
 }: {
   subjectId: string;
   chapterNumber: number;
   mode: "objectives" | "assessment";
+  topics: string[];
 }) {
   const isDemoChapter = subjectId === DEMO_SUBJECT && chapterNumber === DEMO_CHAPTER;
   const storageKey = `${STORAGE_KEY}:${subjectId}:${chapterNumber}:${mode}`;
   const [state, setState] = useState<StoredActivityState>(() => readState(storageKey));
   const [isOpen, setIsOpen] = useState(false);
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const assessmentState = readState(`${STORAGE_KEY}:${subjectId}:${chapterNumber}:assessment`);
+  const topicCompletedCount = useMemo(
+    () => topics.filter((topic) => {
+      try {
+        const raw = localStorage.getItem("study-hub-topic-progress-v1");
+        const progress = raw ? JSON.parse(raw) : {};
+        const slug = topic.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+        return progress[`${subjectId}::${chapterNumber}::${slug}`] === true;
+      } catch {
+        return false;
+      }
+    }).length,
+    [topics, subjectId, chapterNumber]
+  );
 
   useEffect(() => {
     localStorage.setItem(storageKey, JSON.stringify(state));
@@ -165,6 +190,10 @@ export default function LearningActivityPanel({
       ...current,
       submitted: true,
       bestScore: Math.max(current.bestScore ?? 0, score),
+      attempts: [
+        ...current.attempts,
+        { score, total: demoQuestions.length, completedAt: new Date().toISOString() },
+      ],
     }));
   };
 
@@ -184,14 +213,28 @@ export default function LearningActivityPanel({
           <span>{mode === "objectives" ? "LEARNING OBJECTIVES · DEMO" : "CHAPTER SELF-ASSESSMENT · DEMO"}</span>
           <strong>{mode === "objectives" ? "Check Your Understanding" : "Self-Assessment"}</strong>
           <small>{mode === "objectives"
-            ? `${objectivesCompleted} of ${demoObjectives.length} objectives reviewed`
-            : `${demoQuestions.length} temporary multiple-choice questions`}</small>
+            ? `${objectivesCompleted} of ${demoObjectives.length} objectives · ${topicCompletedCount}/${topics.length} topics`
+            : `${demoQuestions.length} questions · ${assessmentState.attempts.length} attempts · Latest ${assessmentState.attempts.length ? `${Math.round((assessmentState.attempts[assessmentState.attempts.length - 1].score / assessmentState.attempts[assessmentState.attempts.length - 1].total) * 100)}%` : "—"}`}</small>
         </span>
         <span className={`learning-activities-chevron${isOpen ? " is-open" : ""}`} aria-hidden="true">
             <ChevronDown size={18} strokeWidth={2.1} />
           </span>
       </button>
       {isOpen && <div className="learning-activities-collapsible-content">
+      {mode === "objectives" && (
+        <div className="learning-performance-summary" aria-label="Chapter performance summary">
+          <div className="learning-performance-summary-heading">
+            <BookOpenCheck size={15} />
+            <strong>Chapter Performance</strong>
+          </div>
+          <div className="learning-performance-stats">
+            <div><span>Topics</span><strong>{topicCompletedCount}/{topics.length}</strong></div>
+            <div><span>Objectives</span><strong>{objectivesCompleted}/{demoObjectives.length}</strong></div>
+            <div><span>Best quiz</span><strong>{assessmentState.bestScore === null ? "—" : `${Math.round(assessmentState.bestScore / demoQuestions.length * 100)}%`}</strong></div>
+            <div><span>Attempts</span><strong>{assessmentState.attempts.length}</strong></div>
+          </div>
+        </div>
+      )}
       {mode === "objectives" ? (
       <section className="learning-objectives-block">
         <div className="learning-activity-section-heading">
@@ -290,6 +333,38 @@ export default function LearningActivityPanel({
             </button>
           </div>
         )}
+
+        <div className="learning-attempt-history">
+          <button
+            type="button"
+            className="learning-attempt-history-toggle"
+            aria-expanded={isHistoryOpen}
+            onClick={() => setIsHistoryOpen((open) => !open)}
+          >
+            <span><History size={15} /> Assessment History <small>{state.attempts.length} attempts</small></span>
+            <ChevronDown size={16} className={isHistoryOpen ? "is-open" : ""} />
+          </button>
+          {isHistoryOpen && (
+            <div className="learning-attempt-history-content">
+              {state.attempts.length ? (
+                [...state.attempts].reverse().map((attempt, index) => (
+                  <div className="learning-attempt-row" key={`${attempt.completedAt}-${index}`}>
+                    <span className="learning-attempt-date">
+                      <Clock3 size={13} />
+                      {new Date(attempt.completedAt).toLocaleString()}
+                    </span>
+                    <strong className="learning-attempt-score">
+                      <Trophy size={13} />
+                      {attempt.score}/{attempt.total} · {Math.round((attempt.score / attempt.total) * 100)}%
+                    </strong>
+                  </div>
+                ))
+              ) : (
+                <p>No assessment attempts yet. Your results will appear here after submission.</p>
+              )}
+            </div>
+          )}
+        </div>
       </section>
       )}
       <p className="learning-activities-disclaimer">

@@ -1133,6 +1133,7 @@ export default function CurriculumChapterPage() {
         <LearningActivityPanel
           subjectId={subjectId ?? ""}
           chapterNumber={currentNumber}
+          topics={chapter.topics}
           mode="objectives"
         />
       )}
@@ -1565,6 +1566,7 @@ export default function CurriculumChapterPage() {
             <LearningActivityPanel
               subjectId={subjectId ?? ""}
               chapterNumber={currentNumber}
+              topics={chapter.topics}
               mode="assessment"
             />
           )}
