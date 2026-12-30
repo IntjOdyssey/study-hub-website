@@ -431,3 +431,28 @@
     padding: 7px !important;
   }
 }
+
+
+/* =========================================
+   KATEX BOXED MATH — COMPLETE BORDER FIX
+   Keep all four sides visible in chapter content.
+========================================= */
+.chapter-reading-content .katex .mord.fbox {
+  display: inline-block;
+  border: 0.04em solid currentColor !important;
+  padding: 0.2em 0.5em !important;
+  border-radius: 0.06em;
+  box-sizing: content-box;
+  overflow: visible;
+}
+
+.chapter-reading-content .katex,
+.chapter-reading-content .katex * {
+  overflow-wrap: normal;
+}
+
+.chapter-reading-content .katex-display {
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 0.45em 0.25em;
+}

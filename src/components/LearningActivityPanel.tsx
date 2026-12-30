@@ -12,6 +12,8 @@ import {
   BookOpenCheck,
 } from "lucide-react";
 import { principlesMicroLearningActivities } from "../data/principlesMicroLearningActivities";
+import { getCoreEconomicsLearningActivity, isCoreEconomicsLearningCourse } from "../data/coreEconomicsLearningActivities";
+import { getAuthoredCourseLearningActivity } from "../data/courseLearningActivities";
 import "../styles/learning-activities.css";
 
 type StoredActivityState = {
@@ -111,9 +113,11 @@ export default function LearningActivityPanel({
   mode: "objectives" | "assessment";
   topics: string[];
 }) {
+  // Priority: manually authored course/chapter content, then existing course activity.
   const activity = subjectId === "principles-of-microeconomics"
     ? principlesMicroLearningActivities[chapterNumber]
-    : undefined;
+    : getAuthoredCourseLearningActivity(subjectId, chapterNumber)
+      ?? getCoreEconomicsLearningActivity(subjectId, chapterNumber);
   const objectives = activity?.objectives ?? [];
   const questions = activity?.questions ?? [];
   const storageKey = `${STORAGE_KEY}:${subjectId}:${chapterNumber}:${mode}`;
@@ -156,11 +160,11 @@ export default function LearningActivityPanel({
           <span className="learning-activities-toggle-copy">
             <span>{mode === "objectives" ? "LEARNING OBJECTIVES" : "CHAPTER SELF-ASSESSMENT"}</span>
             <strong>{title}</strong>
-            <small>Learning activities have not been configured for this chapter yet.</small>
+            <small>{isCoreEconomicsLearningCourse(subjectId) ? "Learning objectives and syllabus focus are being prepared for this chapter." : "Learning activities have not been configured for this chapter yet."}</small>
           </span>
           <span className={`learning-activities-chevron${isOpen ? " is-open" : ""}`} aria-hidden="true"><ChevronDown size={18} strokeWidth={2.1} /></span>
         </button>
-        {isOpen && <div className="learning-activities-collapsible-content"><div className="learning-activities-empty">{mode === "objectives" ? "Learning objectives have not been configured for this chapter yet." : "Self-assessment questions have not been configured for this chapter yet."}</div></div>}
+        {isOpen && <div className="learning-activities-collapsible-content"><div className="learning-activities-empty">{mode === "objectives" && isCoreEconomicsLearningCourse(subjectId) ? "No syllabus topics are available for this chapter yet." : mode === "assessment" && isCoreEconomicsLearningCourse(subjectId) ? "Course-specific assessment questions will be added after the learning objectives are reviewed." : mode === "objectives" ? "Learning objectives have not been configured for this chapter yet." : "Self-assessment questions have not been configured for this chapter yet."}</div></div>}
       </section>
     );
   }
@@ -280,7 +284,7 @@ export default function LearningActivityPanel({
           <div className="learning-performance-stats">
             <div><span>Topics</span><strong>{topicCompletedCount}/{topics.length}</strong></div>
             <div><span>Objectives</span><strong>{objectivesCompleted}/{objectives.length}</strong></div>
-            <div><span>Best quiz</span><strong>{assessmentState.bestScore === null ? "—" : `${Math.round((assessmentState.bestScore / questions.length) * 100)}%`}</strong></div>
+            <div><span>Best quiz</span><strong>{assessmentState.bestScore === null || questions.length === 0 ? "—" : `${Math.round((assessmentState.bestScore / questions.length) * 100)}%`}</strong></div>
             <div><span>Attempts</span><strong>{assessmentState.attempts.length}</strong></div>
           </div>
         </div>}
@@ -304,7 +308,7 @@ export default function LearningActivityPanel({
             <div><h3>Self-Assessment</h3><p>{questions.length} multiple-choice questions</p></div>
           </div>
 
-          {orderedQuestions.map((question, questionIndex) => <fieldset className="learning-quiz-question" key={question.id}>
+          {questions.length === 0 ? <div className="learning-activities-empty">Assessment questions for this course are not configured yet. Your chapter learning objectives and topic progress can still be tracked above.</div> : orderedQuestions.map((question, questionIndex) => <fieldset className="learning-quiz-question" key={question.id}>
             <legend><span>Q{questionIndex + 1}</span>{question.prompt}</legend>
             <div className="learning-quiz-options">
               {question.options.map((option, optionIndex) => {
@@ -320,14 +324,14 @@ export default function LearningActivityPanel({
             {state.submitted && <p className="learning-quiz-explanation">{question.explanation}</p>}
           </fieldset>)}
 
-          {!state.submitted && <div className="learning-quiz-timer"><Clock3 size={14} /> Time remaining: <strong>{Math.floor(remainingSeconds / 60)}:{String(remainingSeconds % 60).padStart(2, "0")}</strong><small>10-minute limit</small></div>}
-          {state.submitted ? <div className="learning-quiz-result" role="status">
+          {questions.length > 0 && !state.submitted && <div className="learning-quiz-timer"><Clock3 size={14} /> Time remaining: <strong>{Math.floor(remainingSeconds / 60)}:{String(remainingSeconds % 60).padStart(2, "0")}</strong><small>10-minute limit</small></div>}
+          {questions.length > 0 && (state.submitted ? <div className="learning-quiz-result" role="status">
             <div><span>Your score</span><strong>{score} / {questions.length} ({Math.round((score / questions.length) * 100)}%)</strong>{state.bestScore !== null && <small>Best score: {state.bestScore} / {questions.length}</small>}</div>
             <button type="button" className="learning-quiz-secondary-button" onClick={retakeQuiz}><RotateCcw size={15} /> Retake assessment</button>
           </div> : <div className="learning-quiz-submit-row">
             <span>{answeredCount} of {questions.length} answered</span>
             <button type="button" className="learning-quiz-submit-button" onClick={submitQuiz} disabled={answeredCount !== questions.length}>Submit answers</button>
-          </div>}
+          </div>)}
 
           {assessmentState.attempts.length > 0 && <section className="learning-topic-insights" aria-label="Topic performance insights">
             <div className="learning-topic-insights-heading"><Target size={16} /><div><h3>Topic Performance & Revision</h3><p>Based on your saved assessment answers</p></div></div>
@@ -363,7 +367,7 @@ export default function LearningActivityPanel({
             </div>}
           </div>
         </section>}
-        <p className="learning-activities-disclaimer">Course activities are aligned with the HEC BS Economics 2018 ECON 101 syllabus.</p>
+        <p className="learning-activities-disclaimer">{subjectId === "principles-of-microeconomics" ? "Course activities are aligned with the HEC BS Economics 2018 ECON 101 syllabus." : subjectId === "public-finance" ? "Learning objectives are manually authored and aligned with this chapter's study material." : "Learning objectives follow the course chapter outline and can be replaced with manually authored, content-based objectives."}</p>
       </div>}
     </section>
   );

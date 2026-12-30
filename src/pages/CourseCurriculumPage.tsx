@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { economicsSemesters } from "../data/economicsCurriculum";
 import { economicsCourseDetails } from "../data/economicsCourseDetails";
-import { getCourseChapterContent } from "../data/chapterContentRegistry";
+import { getCourseChapterContent, getChapterTopics } from "../data/chapterContentRegistry";
 
 import {
   monetaryEconomicsChapters,
@@ -49,9 +49,18 @@ export default function CourseCurriculumPage() {
 
   const isMonetaryEconomics = subjectId === "monetary-economics";
 
-  const chapters = isMonetaryEconomics
+  const sourceChapters = isMonetaryEconomics
     ? monetaryEconomicsChapters
     : details?.chapters ?? [];
+  const chapters = sourceChapters.map((chapter) => ({
+    ...chapter,
+    topics: getChapterTopics(subjectId ?? "", chapter.number, chapter.topics),
+  }));
+  console.log("TOPIC DEBUG:", {
+    subjectId,
+    chapter: chapters[0],
+    markdown: getCourseChapterContent(subjectId ?? "", 1),
+  });
 
   const courseProgress = getCourseTopicProgress(subjectId ?? "", chapters);
   const learningAnalytics = getCourseLearningAnalytics(subjectId ?? "", chapters);
@@ -274,7 +283,7 @@ export default function CourseCurriculumPage() {
                   <h3>{chapter.title}</h3>
 
                   <p>
-                    {chapter.topics.length} syllabus topics
+                    {chapter.topics.length} topics covered
                   </p>
 
                   {(() => {

@@ -23,6 +23,7 @@ import {
 
 import {
   getCourseChapterContent,
+  getChapterTopics,
 } from "../data/chapterContentRegistry";
 
 import {
@@ -813,8 +814,14 @@ export default function CurriculumChapterPage() {
     currentNumber
   );
 
-  const chapter = readerData.chapter;
+  const sourceChapter = readerData.chapter;
   const chapterContent = readerData.content;
+  const chapter = sourceChapter
+    ? {
+        ...sourceChapter,
+        topics: getChapterTopics(subjectId ?? "", currentNumber, sourceChapter.topics),
+      }
+    : undefined;
   const selectedTopic = chapter?.topics.find(
     (topic) => createCourseSlug(topic) === topicSlug
   ) ?? null;
@@ -1401,7 +1408,7 @@ export default function CurriculumChapterPage() {
                 )}
               </div>
             )}
-            {topicSlug && displayedContent ? (
+            {topicSlug && displayedContent?.trim() ? (
               <ReactMarkdown
                 remarkPlugins={[
                   remarkGfm,
@@ -1473,90 +1480,90 @@ export default function CurriculumChapterPage() {
               >
                 {displayedContent}
               </ReactMarkdown>
-            ) : (
+            ) : topicSlug ? (
               <div className="chapter-reading-empty">
-                {topicSlug ? (
-                  <>
-                    <div className="chapter-empty-icon" aria-hidden="true">⌁</div>
-                    <span className="chapter-empty-eyebrow">TOPIC READING</span>
-                    <h2>{selectedTopic ?? "Topic not found"}</h2>
-                    <p className="chapter-empty-description">
-                      {selectedTopic
-                        ? "A matching section for this topic has not been added to the chapter Markdown file yet."
-                        : "This topic is not listed in the chapter syllabus."}
-                    </p>
-                  </>
+                <div className="chapter-empty-icon" aria-hidden="true">⌁</div>
+                <span className="chapter-empty-eyebrow">TOPIC READING</span>
+                <h2>{selectedTopic ?? "Topic not found"}</h2>
+                <p className="chapter-empty-description">
+                  {selectedTopic
+                    ? "A matching section for this topic has not been added to the chapter Markdown file yet."
+                    : "This topic is not listed in the chapter syllabus."}
+                </p>
+              </div>
+            ) : !chapterContent?.trim() ? (
+              <div className="chapter-reading-empty">
+                <div className="chapter-empty-icon" aria-hidden="true">⌁</div>
+                <span className="chapter-empty-eyebrow">CHAPTER LEARNING ROADMAP</span>
+                <h2>Study material is being prepared</h2>
+                <p className="chapter-empty-description">
+                  The syllabus outline below is available for planning.
+                  Detailed notes and learning activities have not been added yet.
+                </p>
+              </div>
+            ) : null}
+
+            {!topicSlug && (
+              <section className="chapter-roadmap" aria-labelledby="chapter-roadmap-title">
+                <div className="chapter-roadmap-heading">
+                  <div>
+                    <span>SYLLABUS OUTLINE</span>
+                    <h3 id="chapter-roadmap-title">Topics in this chapter</h3>
+                  </div>
+                  <span className="chapter-roadmap-count">
+                    {chapter.topics.length} {chapter.topics.length === 1 ? "topic" : "topics"}
+                  </span>
+                </div>
+
+                <div className="chapter-topic-progress-summary">
+                  <div className="chapter-topic-progress-meta">
+                    <strong>Chapter Progress</strong>
+                    <span>{chapterProgress.completed} of {chapterProgress.total} completed · {chapterProgress.percentage}%</span>
+                  </div>
+                  <div
+                    className="chapter-topic-progress-track"
+                    role="progressbar"
+                    aria-label="Chapter topic completion"
+                    aria-valuemin={0}
+                    aria-valuemax={chapterProgress.total}
+                    aria-valuenow={chapterProgress.completed}
+                  >
+                    <span style={{ width: `${chapterProgress.percentage}%` }} />
+                  </div>
+                </div>
+
+                {chapter.topics.length > 0 ? (
+                  <ol className="chapter-roadmap-list">
+                    {chapter.topics.map((topic, index) => (
+                      <li key={`${index}-${topic}`}>
+                        <Link
+                          to={`${chapterBasePath}/${currentNumber}/topics/${createCourseSlug(topic)}`}
+                          className="chapter-roadmap-topic-link"
+                        >
+                          <span className="chapter-roadmap-number">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <span>{topic}</span>
+                          {isTopicCompleted(subjectId ?? "", currentNumber, topic) && (
+                            <span className="chapter-roadmap-completed" aria-label="Completed">✓</span>
+                          )}
+                          <span className="chapter-roadmap-topic-arrow" aria-hidden="true">↗</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
                 ) : (
-                  <>
-                    <div className="chapter-empty-icon" aria-hidden="true">⌁</div>
-                    <span className="chapter-empty-eyebrow">CHAPTER LEARNING ROADMAP</span>
-                    <h2>Study material is being prepared</h2>
-                    <p className="chapter-empty-description">
-                      The syllabus outline below is available for planning.
-                      Detailed notes and learning activities have not been added yet.
-                    </p>
-                  </>
+                  <p className="chapter-roadmap-empty">
+                    No syllabus topics have been listed for this chapter yet.
+                  </p>
                 )}
+              </section>
+            )}
 
-                {!topicSlug && <section className="chapter-roadmap" aria-labelledby="chapter-roadmap-title">
-                  <div className="chapter-roadmap-heading">
-                    <div>
-                      <span>SYLLABUS OUTLINE</span>
-                      <h3 id="chapter-roadmap-title">Topics in this chapter</h3>
-                    </div>
-                    <span className="chapter-roadmap-count">
-                      {chapter.topics.length} {chapter.topics.length === 1 ? "topic" : "topics"}
-                    </span>
-                  </div>
-
-                  <div className="chapter-topic-progress-summary">
-                    <div className="chapter-topic-progress-meta">
-                      <strong>Chapter Progress</strong>
-                      <span>{chapterProgress.completed} of {chapterProgress.total} completed · {chapterProgress.percentage}%</span>
-                    </div>
-                    <div
-                      className="chapter-topic-progress-track"
-                      role="progressbar"
-                      aria-label="Chapter topic completion"
-                      aria-valuemin={0}
-                      aria-valuemax={chapterProgress.total}
-                      aria-valuenow={chapterProgress.completed}
-                    >
-                      <span style={{ width: `${chapterProgress.percentage}%` }} />
-                    </div>
-                  </div>
-
-                  {chapter.topics.length > 0 ? (
-                    <ol className="chapter-roadmap-list">
-                      {chapter.topics.map((topic, index) => (
-                        <li key={`${index}-${topic}`}>
-                          <Link
-                            to={`${chapterBasePath}/${currentNumber}/topics/${createCourseSlug(topic)}`}
-                            className="chapter-roadmap-topic-link"
-                          >
-                            <span className="chapter-roadmap-number">
-                              {String(index + 1).padStart(2, "0")}
-                            </span>
-                            <span>{topic}</span>
-                            {isTopicCompleted(subjectId ?? "", currentNumber, topic) && (
-                              <span className="chapter-roadmap-completed" aria-label="Completed">✓</span>
-                            )}
-                            <span className="chapter-roadmap-topic-arrow" aria-hidden="true">↗</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ol>
-                  ) : (
-                    <p className="chapter-roadmap-empty">
-                      No syllabus topics have been listed for this chapter yet.
-                    </p>
-                  )}
-                </section>}
-
-                {!topicSlug && <div className="chapter-content-status-note">
-                  <span className="chapter-content-status-dot" />
-                  <span>This is a syllabus outline, not completed study material.</span>
-                </div>}
+            {!topicSlug && !displayedContent?.trim() && (
+              <div className="chapter-content-status-note">
+                <span className="chapter-content-status-dot" />
+                <span>This is a syllabus outline, not completed study material.</span>
               </div>
             )}
           </article>
@@ -1571,28 +1578,55 @@ export default function CurriculumChapterPage() {
             />
           )}
 
-          {/* Previous / Next chapter navigation */}
-          <nav className="chapter-navigation" aria-label="Chapter navigation">
-            {previous ? (
-              <Link
-                to={`${chapterBasePath}/${previous.number}`}
-                className="chapter-nav-link"
-              >
-                ← Previous Chapter
-                <strong>{previous.title}</strong>
-              </Link>
-            ) : (
-              <span />
-            )}
+          {/* Topic navigation: advance through topics, then move to the next chapter. */}
+          <nav className="chapter-navigation" aria-label="Chapter and topic navigation">
+            {topicSlug && selectedTopic && chapter ? (
+              <>
+                {chapter.topics.indexOf(selectedTopic) > 0 ? (
+                  <Link
+                    to={`${chapterBasePath}/${currentNumber}/topics/${createCourseSlug(chapter.topics[chapter.topics.indexOf(selectedTopic) - 1])}`}
+                    className="chapter-nav-link"
+                  >
+                    ← Previous Topic
+                    <strong>{chapter.topics[chapter.topics.indexOf(selectedTopic) - 1]}</strong>
+                  </Link>
+                ) : previous ? (
+                  <Link to={`${chapterBasePath}/${previous.number}`} className="chapter-nav-link">
+                    ← Previous Chapter
+                    <strong>{previous.title}</strong>
+                  </Link>
+                ) : <span />}
 
-            {next && (
-              <Link
-                to={`${chapterBasePath}/${next.number}`}
-                className="chapter-nav-link next"
-              >
-                Next Chapter →
-                <strong>{next.title}</strong>
-              </Link>
+                {chapter.topics.indexOf(selectedTopic) < chapter.topics.length - 1 ? (
+                  <Link
+                    to={`${chapterBasePath}/${currentNumber}/topics/${createCourseSlug(chapter.topics[chapter.topics.indexOf(selectedTopic) + 1])}`}
+                    className="chapter-nav-link next"
+                  >
+                    Next Topic →
+                    <strong>{chapter.topics[chapter.topics.indexOf(selectedTopic) + 1]}</strong>
+                  </Link>
+                ) : next ? (
+                  <Link to={`${chapterBasePath}/${next.number}`} className="chapter-nav-link next">
+                    Next Chapter →
+                    <strong>{next.title}</strong>
+                  </Link>
+                ) : <span />}
+              </>
+            ) : (
+              <>
+                {previous ? (
+                  <Link to={`${chapterBasePath}/${previous.number}`} className="chapter-nav-link">
+                    ← Previous Chapter
+                    <strong>{previous.title}</strong>
+                  </Link>
+                ) : <span />}
+                {next && (
+                  <Link to={`${chapterBasePath}/${next.number}`} className="chapter-nav-link next">
+                    Next Chapter →
+                    <strong>{next.title}</strong>
+                  </Link>
+                )}
+              </>
             )}
           </nav>
         </main>

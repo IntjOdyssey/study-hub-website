@@ -10,6 +10,7 @@ import {
 } from "../data/monetaryEconomicsCurriculum";
 
 import { getCourseContentStats } from "../data/courseContentProgress";
+import { getChapterTopics } from "../data/chapterContentRegistry";
 
 import "../styles/subjects/course-detail.css";
 import "../styles/subjects/subjects-catalogue.css";
@@ -224,9 +225,20 @@ export default function SubjectsPage() {
     );
   }
 
-  const chapters = isMonetaryEconomics
+  const sourceChapters = isMonetaryEconomics
     ? monetaryEconomicsChapters
     : details?.chapters ?? [];
+
+  // Use Markdown H2 headings as the topic list across all courses.
+  // Keep curriculum topics as fallback when a chapter has no Markdown H2 headings.
+  const chapters = sourceChapters.map((chapter) => ({
+    ...chapter,
+    topics: getChapterTopics(
+      subjectId ?? "",
+      chapter.number,
+      chapter.topics
+    ),
+  }));
 
   const chapterCount = chapters.length;
 

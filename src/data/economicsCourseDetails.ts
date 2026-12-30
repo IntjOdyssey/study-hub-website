@@ -2367,18 +2367,8 @@ export const economicsCourseDetails: CourseDetails[] = [
   chapters: [
     {
       number: 1,
-      title: "Complex Numbers and Circular Functions",
-      topics: [
-        "Imaginary and Complex Numbers",
-        "Complex Roots",
-        "Circular Functions"
-      ]
-    },
-    {
-      number: 2,
-      title: "Integral Calculus",
-      topics: [
-        "Comparative Dynamics and Integration",
+      title: "Economic Dynamics and Integral Calculus",
+      topics: ["Comparative Dynamics and Integration",
         "Nature of Indefinite Integrals",
         "Rules of Integration and Operations",
         "Substitution Rule",
@@ -2391,12 +2381,11 @@ export const economicsCourseDetails: CourseDetails[] = [
         "Investment and Capital Formation",
         "Present Value of Cash Flow",
         "Present Value of a Perpetual Flow",
-        "The Domar Growth Model"
-      ]
+        "The Domar Growth Model"]
     },
     {
-      number: 3,
-      title: "First-Order Differential Equations",
+      number: 2,
+      title: "The First Order Differential Equation and Its Applications",
       topics: [
         "Meaning and Definition",
         "Homogeneous and Non-Homogeneous Cases",
@@ -2415,7 +2404,7 @@ export const economicsCourseDetails: CourseDetails[] = [
       ]
     },
     {
-      number: 4,
+      number: 3,
       title: "Higher-Order Differential Equations",
       topics: [
         "Solution and Verification of Second-Order Linear Differential Equations with Constant Coefficients and Constant Terms",
@@ -2425,7 +2414,7 @@ export const economicsCourseDetails: CourseDetails[] = [
       ]
     },
     {
-      number: 5,
+      number: 4,
       title: "First-Order Difference Equations",
       topics: [
         "Meaning and Definition",
@@ -2442,7 +2431,7 @@ export const economicsCourseDetails: CourseDetails[] = [
       ]
     },
     {
-      number: 6,
+      number: 5,
       title: "Higher-Order Difference Equations",
       topics: [
         "Solution and Verification of Second-Order Linear Difference Equations with Constant Coefficients and Constant Terms",
@@ -2457,7 +2446,7 @@ export const economicsCourseDetails: CourseDetails[] = [
       ]
     },
     {
-      number: 7,
+      number: 6,
       title: "Nonlinear Programming",
       topics: [
         "Nature of Nonlinear Programming",
@@ -2766,6 +2755,17 @@ export const economicsCourseDetails: CourseDetails[] = [
     },
     {
       number: 2,
+      title: "Islamic Economics",
+      topics: [
+        "Defining Islamic Economics",
+        "Principles of Islamic Economics",
+        "Consumer Behavior",
+        "Basic Values of the Islamic Economic System",
+        "Philanthropic and Other-Regarding Behavior"
+      ]
+    },
+    {
+      number: 3,
       title: "Islam and Other Economic Systems",
       topics: [
         "Introduction",
@@ -2774,17 +2774,6 @@ export const economicsCourseDetails: CourseDetails[] = [
         "Communism",
         "Mixed Economic System",
         "Comparison and Contrast of Economic Systems"
-      ]
-    },
-    {
-      number: 3,
-      title: "Islamic Economics",
-      topics: [
-        "Defining Islamic Economics",
-        "Principles of Islamic Economics",
-        "Consumer Behavior",
-        "Basic Values of the Islamic Economic System",
-        "Philanthropic and Other-Regarding Behavior"
       ]
     },
     {
@@ -2821,17 +2810,6 @@ export const economicsCourseDetails: CourseDetails[] = [
     },
     {
       number: 7,
-      title: "Financial System in Islamic Economy",
-      topics: [
-        "Applications of Islamic Financing",
-        "Project Financing",
-        "Working Capital Financing",
-        "Import Financing",
-        "Export Financing"
-      ]
-    },
-    {
-      number: 8,
       title: "Islamization of Economy",
       topics: [
         "Pre-Modern Muslim Thought on Economics",
@@ -2842,7 +2820,7 @@ export const economicsCourseDetails: CourseDetails[] = [
       ]
     },
     {
-      number: 9,
+      number: 8,
       title: "Case Studies",
       topics: [
         "Islamic Financial Institutions: Banks and Insurance",
@@ -2850,7 +2828,7 @@ export const economicsCourseDetails: CourseDetails[] = [
       ]
     },
     {
-      number: 10,
+      number: 9,
       title: "Emerging Trends and Recent Developments",
       topics: [
         "Emerging Trends in Islamic Economics",

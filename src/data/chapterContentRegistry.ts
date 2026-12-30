@@ -53,8 +53,62 @@ export function getCourseChapterContent(
     return null;
   }
 
-  const filePath =
-    `./courseChapterContent/${subjectId}/chapter-${chapterNumber}.md`;
+  const expectedPath =
+    `courseChapterContent/${subjectId}/chapter-${chapterNumber}.md`.toLowerCase();
 
-  return courseChapterFiles[filePath] ?? null;
+  // Vite glob keys can differ in their leading "./" or slash style.
+  // Resolve by normalized suffix instead of relying on one exact key.
+  const matchingEntry = Object.entries(courseChapterFiles).find(([path]) =>
+    path.split("\\").join("/").replace(/^\.\//, "").toLowerCase() === expectedPath
+  );
+
+  return matchingEntry?.[1] ?? null;
 }
+/** Return the chapter's Markdown H2 headings as its canonical topic list.
+ * H1 is the chapter title; H3+ remain subheadings within an H2 topic.
+ * If no H2 headings exist, retain the curriculum topics as a fallback.
+ */
+export function getChapterTopics(
+  subjectId: string,
+  chapterNumber: number,
+  fallbackTopics: string[] = []
+): string[] {
+  const content = getCourseChapterContent(subjectId, chapterNumber);
+  if (!content?.trim()) return fallbackTopics;
+
+  const topics: string[] = [];
+  const seen = new Set<string>();
+  let insideFence = false;
+  let fenceChar = "";
+
+  for (const line of content.split("\n")) {
+    const fence = line.match(/^\s*(`{3,}|~{3,})/);
+    if (fence) {
+      if (!insideFence) {
+        insideFence = true;
+        fenceChar = fence[1][0];
+      } else if (fence[1][0] === fenceChar) {
+        insideFence = false;
+        fenceChar = "";
+      }
+      continue;
+    }
+    if (insideFence) continue;
+
+    const match = line.match(/^##\s+(.+?)\s*#*\s*$/);
+    if (!match) continue;
+
+    const title = match[1]
+      .replace(/[`*_~]/g, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .trim();
+    const key = title.toLocaleLowerCase();
+    if (title && !seen.has(key)) {
+      seen.add(key);
+      topics.push(title);
+    }
+  }
+
+  return topics.length ? topics : fallbackTopics;
+}
+
