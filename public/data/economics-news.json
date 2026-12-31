@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-31T17:16:37.092082+00:00",
-  "latestArticleAt": "2026-12-31T16:50:16+00:00",
+  "fetchedAt": "2026-12-31T23:40:25.877656+00:00",
+  "latestArticleAt": "2026-12-31T21:39:36+00:00",
   "feedStatus": {
     "configured": 11,
     "successful": 10,
@@ -12,88 +12,118 @@
         "name": "Dawn Business",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2026-12-31T14:19:42+00:00",
-        "checkedAt": "2026-12-31T17:16:30.036575+00:00"
+        "newestArticleAt": "2026-12-31T21:39:36+00:00",
+        "checkedAt": "2026-12-31T23:40:19.680615+00:00"
       },
       {
         "name": "Dawn Pakistan",
         "status": "ok",
         "articleCount": 12,
-        "newestArticleAt": "2026-12-31T16:09:25+00:00",
-        "checkedAt": "2026-12-31T17:16:30.175478+00:00"
+        "newestArticleAt": "2026-12-31T19:28:40+00:00",
+        "checkedAt": "2026-12-31T23:40:19.812208+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2026-12-31T16:50:16+00:00",
-        "checkedAt": "2026-12-31T17:16:30.559927+00:00"
+        "newestArticleAt": "2026-12-31T21:26:49+00:00",
+        "checkedAt": "2026-12-31T23:40:19.849869+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 25,
-        "newestArticleAt": "2026-12-31T07:02:29+00:00",
-        "checkedAt": "2026-12-31T17:16:30.729393+00:00"
+        "newestArticleAt": "2026-12-31T14:06:51+00:00",
+        "checkedAt": "2026-12-31T23:40:19.929353+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
-        "articleCount": 9,
-        "newestArticleAt": "2026-12-31T09:09:47+00:00",
-        "checkedAt": "2026-12-31T17:16:30.840095+00:00"
+        "articleCount": 7,
+        "newestArticleAt": "2026-12-31T11:42:45+00:00",
+        "checkedAt": "2026-12-31T23:40:19.989002+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-30T19:00:00+00:00",
-        "checkedAt": "2026-12-31T17:16:30.922509+00:00"
+        "checkedAt": "2026-12-31T23:40:20.038445+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2026-12-31T17:16:30.996576+00:00"
+        "checkedAt": "2026-12-31T23:40:20.072285+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2026-12-31T17:16:31.412403+00:00"
+        "checkedAt": "2026-12-31T23:40:20.416450+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 32,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2026-12-31T17:16:31.838460+00:00"
+        "checkedAt": "2026-12-31T23:40:20.770137+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2026-12-31T17:16:32.014845+00:00"
+        "checkedAt": "2026-12-31T23:40:21.029233+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2026-12-31T17:16:36.884733+00:00"
+        "checkedAt": "2026-12-31T23:40:25.732427+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.dawn.com/news/2055008/petrol-price-raised-by-rs2-per-litre-diesel-rate-cut-by-rs2",
+      "title": "Petrol price raised by Rs2 per litre, diesel rate cut by Rs2",
+      "summary": "Pakistan fuel prices, 2026 Official ex-depot prices (PKR/litre) — OGRA & Ministry of Energy notifications Petrol (MS-92) Diesel (HSD) Pre-crisis baseline Source: OGRA / Ministry of Energy (Petroleum Division); Dawn.com · .fpw-root { --fpw-navy: #0a2240; --fpw-red: #b5341a; --fpw-grey: #888888; --fpw-border: #e0e0e0; --fpw-bg: #ffffff; --fpw-text: #1a1a1a; --fpw-muted: #666666; --fpw-insight-bg: #f0f4f8; font-family: ",
+      "link": "https://www.dawn.com/news/2055008/petrol-price-raised-by-rs2-per-litre-diesel-rate-cut-by-rs2",
+      "source": "Dawn Business",
+      "publishedAt": "2026-12-31T21:39:36+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456269/petrol-up-diesel-down-rs2-pe-litre",
+      "title": "Petrol up, diesel down Rs2 pe litre",
+      "summary": "Pakistan government increased the price of petrol by Rs2 to Rs308 per litre and decreased the diesel rate by Rs2 to Rs309 per litre, effective for Friday, January 1, 2027. The Oil and Gas Regulatory Authority (OGRA) announced the prices in a press release on Thursday, saying they were determined under the petroleum products pricing mechanism approved by the federal government. The prices will remain effective for Fri",
+      "link": "https://www.brecorder.com/news/40456269/petrol-up-diesel-down-rs2-pe-litre",
+      "source": "Business Recorder",
+      "publishedAt": "2026-12-31T21:26:49+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055013/fo-slams-indias-recurring-practice-of-implicating-pakistan-in-every-incident",
+      "title": "FO slams India's 'recurring practice of implicating Pakistan in every incident'",
+      "summary": "The Foreign Office (FO) on Thursday rejected “baseless allegations” made by India’s National Investigation Agency (NIA) in its year-end report, slamming its “recurring practice of implicating Pakistan in every incident”. In a press release , the NIA reiterated New Delhi’s allegations regarding the deadly April 2025 Pahalgam attack in occupied Kashmir, recalling it had filed a supplementary chargesheet in July against",
+      "link": "https://www.dawn.com/news/2055013/fo-slams-indias-recurring-practice-of-implicating-pakistan-in-every-incident",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2026-12-31T19:28:40+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
     {
       "id": "https://www.brecorder.com/news/40456205/pakistan-rejects-indias-nia-year-end-report",
       "title": "Pakistan rejects India’s NIA year-end report",
       "summary": "Pakistan on Thursday categorically rejected the allegations contained in India’s National Investigation Agency (NIA) year-end report, describing them as baseless and politically motivated. In a statement, the Foreign Office (FO) rejected the findings of the report, dated December 31, 2026, including references to alleged Pakistani nationals. 🔊 PR No. 4️⃣0️⃣2️⃣/2️⃣0️⃣2️⃣6️⃣ Pakistan Rejects Baseless Allegations in Ind",
       "link": "https://www.brecorder.com/news/40456205/pakistan-rejects-indias-nia-year-end-report",
       "source": "Business Recorder",
-      "publishedAt": "2026-12-31T16:50:16+00:00",
+      "publishedAt": "2026-12-31T17:27:47+00:00",
       "category": "Trade & Exports",
       "region": "Pakistan"
     },
@@ -208,6 +238,26 @@
       "region": "Pakistan"
     },
     {
+      "id": "https://tribune.com.pk/story/2648331/chinese-company-writes-to-pm-shehbaz-about-bureaucratic-obstacles-to-gwadar-exports",
+      "title": "Chinese company writes to PM Shehbaz about bureaucratic obstacles to Gwadar exports",
+      "summary": "Says it is willing to address any shortcomings, calls for fairness, transparency and evidence-based regulation",
+      "link": "https://tribune.com.pk/story/2648331/chinese-company-writes-to-pm-shehbaz-about-bureaucratic-obstacles-to-gwadar-exports",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-31T14:06:51+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648327/sbp-governor-reiterates-bank-deposits-remain-safe-despite-cyberattacks",
+      "title": "SBP governor reiterates bank deposits remain safe despite cyberattacks",
+      "summary": "Says Pakistan does not need an advisory urging customers to keep cash at hand despite recent disruptions",
+      "link": "https://tribune.com.pk/story/2648327/sbp-governor-reiterates-bank-deposits-remain-safe-despite-cyberattacks",
+      "source": "Express Tribune Business",
+      "publishedAt": "2026-12-31T13:09:26+00:00",
+      "category": "Banking & Finance",
+      "region": "Pakistan"
+    },
+    {
       "id": "https://www.brecorder.com/news/40456193/financial-stocks-lift-sri-lankan-shares-in-2026s-last-session",
       "title": "Financial stocks lift Sri Lankan shares in 2026's last session",
       "summary": "Sri Lankan shares closed higher on Thursday in the last trading session of the year, boosted by financials stocks. The CSE All-Share index settled 0.47% higher at 20,776.71 points on the day, and fell around 8% lower this year. Hatton National Bank and Sampath Bank were among the biggest boosts to the index, up 2.3% and 0.8%, respectively, on the day. Trading volume on the exchange fell to 37.4 million shares from 63",
@@ -315,6 +365,16 @@
       "source": "Business Recorder",
       "publishedAt": "2026-12-31T12:02:41+00:00",
       "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648324/pakistan-rejects-baseless-politically-motivated-accusations-made-in-indias-nia-report",
+      "title": "Pakistan rejects 'baseless, politically motivated' accusations made in India's NIA report",
+      "summary": "FO urges India to undertake 'introspection' of its own record, rather than indulging in incessant Pakistan-bashing",
+      "link": "https://tribune.com.pk/story/2648324/pakistan-rejects-baseless-politically-motivated-accusations-made-in-indias-nia-report",
+      "source": "Express Tribune Pakistan",
+      "publishedAt": "2026-12-31T11:42:45+00:00",
+      "category": "Trade & Exports",
       "region": "Pakistan"
     },
     {
@@ -1525,66 +1585,6 @@
       "source": "Business Recorder",
       "publishedAt": "2026-12-30T12:20:48+00:00",
       "category": "Financial Markets",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456029/explosions-heard-near-ethiopian-military-camp-close-to-sudanese-border-witnesses-say",
-      "title": "Explosions heard near Ethiopian military camp close to Sudanese border, witnesses say",
-      "summary": "ADDIS ABABA: Explosions were heard on Tuesday near a military camp in western Ethiopia, about 35 km (22 miles) from the Sudanese border crossing where the rival armies in Sudan’s civil war clashed last week, two local residents told Reuters . The explosions at around 10 a.m. (0700 GMT) shook the town of Genda Wuha, said the two residents, who spoke on condition of anonymity. Both said the explosions were near the mil",
-      "link": "https://www.brecorder.com/news/40456029/explosions-heard-near-ethiopian-military-camp-close-to-sudanese-border-witnesses-say",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-30T12:17:09+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456028/india-central-bank-report-sees-banks-bad-loans-stable-flags-stress-in-consumer-gold-loans",
-      "title": "India central bank report sees banks' bad loans stable, flags stress in consumer, gold loans",
-      "summary": "BENGALURU: Bad loans at Indian banks are expected to stay low through March 2028, the Reserve Bank of India said on Wednesday, though it flagged signs of stress and overleverage in consumption and gold loans The stress, the central bank said, is not a systemic risk but “warrants attention”. Gross bad loans at Indian banks are expected to remain steady at 1.6% of total loans through March 2028, under a baseline scenar",
-      "link": "https://www.brecorder.com/news/40456028/india-central-bank-report-sees-banks-bad-loans-stable-flags-stress-in-consumer-gold-loans",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-30T11:24:02+00:00",
-      "category": "Monetary Policy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456027/uae-orders-trial-of-flydubai-co-pilot-over-suicide-crash-plan-in-israel",
-      "title": "UAE orders trial of flydubai co-pilot over suicide crash plan in Israel",
-      "summary": "DUBAI: The United Arab Emirates has ordered the trial of an Omani flydubai co-pilot accused of an attempted suicide attack against Israel’s main airport in September, the attorney general’s office said on Wednesday. The aborted plan to crash a flight from Dubai to Tel Aviv into a terminal at the Ben Gurion Airport was ⁠inspired by the September 11, 2001, attacks on the US, UAE prosecutors believe. The man is to face ",
-      "link": "https://www.brecorder.com/news/40456027/uae-orders-trial-of-flydubai-co-pilot-over-suicide-crash-plan-in-israel",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-30T11:18:59+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456026/us-iran-trade-accusations-over-thailand-tourists",
-      "title": "US, Iran trade accusations over Thailand tourists",
-      "summary": "BANGKOK: Dozens of Iranian passengers stranded in Thailand over Christmas became the focus of a US-Iran spat on Wednesday, cast by the warring nations as either Revolutionary Guards or hostages. US Treasury Secretary Scott Bessent posted footage online of an angry crowd at Phuket airport, whose flights he said were grounded by Thai officials working with the United States. He said the footage showed members of Iran’s",
-      "link": "https://www.brecorder.com/news/40456026/us-iran-trade-accusations-over-thailand-tourists",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-30T11:15:36+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456025/message-from-the-chinese-consul-general",
-      "title": "Message from the Chinese Consul General",
-      "summary": "I am deeply honored to be the 18th Consul General of China in Karachi. The consular district of our Consulate General covers Sindh and Balochistan provinces of Pakistan. Sindh is a major industrial and agricultural base of Pakistan, with its economic strength consistently among the top in the country. Its capital, Karachi, is Pakistan’s largest city as well as economic, financial, trade center and shipping hub. Accou",
-      "link": "https://www.brecorder.com/news/40456025/message-from-the-chinese-consul-general",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-30T11:13:16+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456024/palm-extends-gains-to-fourth-session-on-dalian-olein-support",
-      "title": "Palm extends gains to fourth session on Dalian olein support",
-      "summary": "KUALA LUMPUR: Malaysian palm oil futures pared early losses to close slightly higher on Wednesday, a fourth consecutive gain, as Dalian palm olein strength offset profit-taking. The benchmark palm oil contract for March delivery on the Bursa Malaysia Derivatives Exchange gained 7 ringgit, or 0.15%, to 4,780ringgit ($1,146.56) a metric ton at the close. The market traded higher following gains in Dalian palm olein fut",
-      "link": "https://www.brecorder.com/news/40456024/palm-extends-gains-to-fourth-session-on-dalian-olein-support",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-30T11:09:06+00:00",
-      "category": "Trade & Exports",
       "region": "Pakistan"
     }
   ]
