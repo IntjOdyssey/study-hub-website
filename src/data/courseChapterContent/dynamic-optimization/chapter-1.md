@@ -1,477 +1,1820 @@
-## Introduction to Dynamics and Integration
+## Introduction to Dynamics
 
 ### What Does Dynamics Mean in Economics?
 
-The word **dynamics** comes from the Greek word *dynamis* meaning “force” or “movement.”
+The word *dynamics* comes from the Greek word *dynamis*, meaning "force" or "movement."
 
-In economics, **dynamics** means studying how variables **change over time**.
+In economics, **dynamics** refers to the study of how economic variables change over time and how they respond to changes in economic conditions.
 
-- **Statics** → we study the value of variables in one particular point of time.
-- **Comparative statics** → we compare two equilibria, before and after a change.
-- **Dynamics** → we study the **entire adjustment process**: how the variable moves over time, whether it stabilizes, oscillates, or diverges.
+To understand dynamics, it is useful to distinguish between three approaches to economic analysis:
 
-👉 Example 1:
+::::comparison
+:::compare{title="Statics"}
 
-- In **statics**, we say: supply = demand at price $P^*$.
-- In **dynamics**, we ask: if demand suddenly rises, how will price move over days/weeks until it reaches the new equilibrium?
+Studies the values of economic variables at a particular point in time or under a given set of conditions.
 
-👉 Example 2:
+**Example:** Determining the equilibrium price and quantity where supply equals demand.
+:::
+:::compare{title="Comparative Statics"}
 
-- In **statics**, we find the equilibrium growth rate of population.
-- In **dynamics**, we study the whole path of population over time (how it grows each year).
+Compares two equilibrium positions before and after a change in an economic variable.
+
+**Example:** Comparing the initial equilibrium price with the new equilibrium price after an increase in demand.
+:::
+:::compare{title="Dynamics"}
+
+Studies the entire adjustment process through which economic variables move over time, including whether they converge, oscillate, or diverge.
+
+**Example:** Examining how market prices adjust over several periods following an increase in demand.
+:::
+::::
+
+:::definition
+**Economic Dynamics:** Economic dynamics is the study of the time-dependent behaviour of economic variables, focusing on their rates of change, adjustment processes, and movements over time.
+:::
+
+#### Example 1: Market Price Adjustment
+
+Suppose a market initially operates at an equilibrium price $P^*$, where quantity demanded equals quantity supplied.
+
+- **Statics:** We identify the equilibrium price $P^*$.
+- **Comparative Statics:** We examine how the equilibrium price changes after an increase in demand.
+- **Dynamics:** We investigate how the actual market price adjusts over time until it approaches the new equilibrium.
+
+#### Example 2: Population Growth
+
+Consider a country whose population increases every year.
+
+- **Statics:** We examine the population at a particular point in time.
+- **Comparative Statics:** We compare population levels under two different growth conditions.
+- **Dynamics:** We study the complete population growth path over time.
+
+:::note
+The key distinction is that static analysis focuses on equilibrium values, comparative statics focuses on differences between equilibria, and dynamic analysis focuses on the process of adjustment over time.
+:::
 
 ### Why Do We Need Dynamics?
 
-Static and comparative static analysis assume that the economy **always reaches equilibrium.**
+Static and comparative static analysis are useful for understanding equilibrium conditions. However, they do not fully explain how an economy moves from one equilibrium position to another.
 
-But in real life, that’s not guaranteed.
+In reality, economic variables do not necessarily adjust instantaneously. Prices, wages, investment, employment, and production may require time to respond to changing economic conditions.
 
-Dynamic analysis asks:
+Dynamic analysis helps economists investigate the actual adjustment process.
 
-1. Will the system **actually move toward equilibrium**?
-2. If yes, what path will it follow? Straight, oscillating, or exponential?
-3. How long will it take to reach equilibrium?
+The main questions addressed by dynamic analysis include:
+
+1. **Convergence:** Will the economic system move toward equilibrium?
+2. **Adjustment Path:** Will the movement toward equilibrium be smooth, oscillatory, or exponential?
+3. **Stability:** Will the system remain close to equilibrium after a disturbance?
+4. **Adjustment Time:** How long will the system take to approach equilibrium?
+5. **Long-Run Behaviour:** What will happen to economic variables over an extended period?
+
+:::important
+An equilibrium position does not automatically guarantee that an economic system will reach or maintain that equilibrium. Dynamic analysis is necessary to understand the stability and adjustment behaviour of the system.
+:::
+
+#### Example: Adjustment of Market Price
+
+Suppose an increase in consumer demand creates excess demand in a market.
+
+The resulting adjustment may occur through successive changes in market prices.
+
+::::flowchart
+:::step
+**Initial Equilibrium**
+
+Quantity demanded equals quantity supplied.
+:::
+:::step
+**Increase in Demand**
+
+Demand shifts upward, creating excess demand at the original price.
+:::
+:::step
+**Price Adjustment**
+
+Sellers increase prices in response to excess demand.
+:::
+:::step
+**New Equilibrium**
+
+The market gradually approaches a new equilibrium position.
+:::
+::::
+
+The dynamic approach explains the adjustment process between the initial and new equilibrium positions rather than simply comparing their values.
 
 ### Time in Dynamics: Continuous vs. Discrete
 
-Dynamic analysis always includes **time**. There are two ways to think about time:
+Time is an essential element of dynamic economic analysis. Economic variables can change either continuously or at specific intervals.
 
-1. **Continuous time**: The variable changes at every instant (like water flowing). Example: Continuous compounding of interest.
-2. **Discrete time**: The variable changes at specific intervals. Example: Bank interest added every 6 months.
+There are two main approaches to representing time.
 
-Both approaches are important in economics:
+::::comparison
+:::compare{title="Continuous Time"}
 
-- Continuous models are used in growth theory, capital accumulation, optimal control.
-- Discrete models are used in macroeconomics with yearly/quarterly data.
+Time is treated as a continuous variable. Economic variables can change at every instant.
+
+**Examples:**
+- Continuous compounding of interest.
+- Continuous capital accumulation.
+- Population growth represented by differential equations.
+
+Mathematical notation:
+$$
+\frac{dK}{dt}
+$$
+:::
+:::compare{title="Discrete Time"}
+
+Time is divided into separate periods. Economic variables change or are observed at specific intervals.
+
+**Examples:**
+- Annual population growth.
+- Quarterly national income.
+- Interest credited every six months.
+
+Mathematical notation:
+
+$$
+K_t-K_{t-1}
+$$
+:::
+::::
+
+#### Comparison of Continuous and Discrete Time
+
+| Feature | Continuous Time | Discrete Time |
+|---|---|---|
+| Time | Continuous | Separate intervals |
+| Variable | $K(t)$ | $K_t$ |
+| Rate of change | Derivative | Difference |
+| Main equation | Differential equation | Difference equation |
+| Example | Continuous investment | Annual investment |
+
+:::important
+Continuous-time models are particularly useful in economic growth theory, capital accumulation, and optimal control. Discrete-time models are widely used in macroeconomic analysis involving annual or quarterly observations.
+:::
 
 ### From Static to Dynamic Models
 
-- **Static model**: Solve for equilibrium values of variables.
-    
-    👉 Example: Find $Q$ that maximizes profit $π(Q)=R(Q)−C(Q)$.
-    
-- **Dynamic model**: Solve for the **time path** of variables given how they change over time.
-    
-    👉 Example: If we know how fast population grows, find its size at each time t.
-    
+A static economic model determines equilibrium values under a given set of conditions. A dynamic economic model, in contrast, explains how economic variables evolve over time.
 
-This is where **integral calculus** enters.
+#### Static Model
 
-## Integration in Dynamics
+Consider a firm that wants to maximize its profit.
 
-In differential calculus, we move from a function to its rate of change:
+$$
+\pi(Q)=R(Q)-C(Q)
+$$
 
-- If $H(t) = 2t^{\tfrac{1}{2}} + 100$, then  $\dfrac{dH}{dt} = t^{-\frac{1}{2}}.$
+Where:
 
-In dynamics, often we know the **rate of change** $\dfrac{dH}{dt}$ but not the original function. So we must go **backward**: from derivative → to original function. This backward process is called **integration**.
+- $\pi(Q)$ = Profit
+- $R(Q)$ = Total revenue
+- $C(Q)$ = Total cost
+- $Q$ = Quantity produced
+
+The objective is to determine the quantity $Q^*$ that maximizes profit.
+
+The first-order condition is:
+
+$$
+\frac{d\pi}{dQ}=0
+$$
+
+This analysis determines the optimal production quantity without examining how production changes over time.
+
+#### Dynamic Model
+
+Now consider a population whose growth rate is known.
+
+Suppose:
+
+$$
+\frac{dH}{dt}=g(t)
+$$
+
+Where:
+
+- $H(t)$ = Population at time $t$.
+- $g(t)$ = Rate of population change.
+
+The objective is to determine the complete population path $H(t)$.
+
+This requires finding the original function from its rate of change, which introduces the concept of integration.
+
+:::definition
+**Dynamic Model:** A dynamic model describes how economic variables evolve over time by specifying their relationships with time, their rates of change, and the conditions governing their movement.
+:::
+
+### Integration in Dynamics
+
+Differentiation and integration are two closely related mathematical operations.
+
+Differentiation determines the rate of change of a function, whereas integration allows us to recover a function from its known derivative.
+
+For example, consider:
+
+$$
+H(t)=2t^{1/2}+100
+$$
+
+Differentiating with respect to time:
+
+$$
+\frac{dH}{dt}
+=2\left(\frac{1}{2}\right)t^{-1/2}
+$$
+
+Therefore:
+
+$$
+\boxed{\frac{dH}{dt}=t^{-1/2}}
+$$
+
+Suppose we know only the rate of change:
+
+$$
+\frac{dH}{dt}=t^{-1/2}
+$$
+
+We can recover the original function through integration:
+
+$$
+H(t)=\int t^{-1/2}\,dt
+$$
+
+Using the power rule:
+
+$$
+H(t)=2t^{1/2}+C
+$$
+
+Thus:
+
+$$
+\boxed{H(t)=2\sqrt{t}+C}
+$$
+
+:::important
+In dynamic economics, the rate of change of a variable is often known, but its actual time path is unknown. Integration helps recover the original function and determine how the variable evolves over time.
+:::
 
 ### Example: Population Growth
 
-Suppose the rate of change of population is given by:  $\dfrac{dH}{dt} = t^{-\tfrac{1}{2}}$
+Suppose the rate of change of population is given by:
 
-This says: at any time t, population increases at a rate proportional to $t^{-\tfrac{1}{2}}$.
+$$
+\frac{dH}{dt}=t^{-1/2}, \qquad t>0
+$$
 
-#### Step 1: Integrate
+Where $H(t)$ represents population at time $t$.
 
-$H(t) = \int t^{-1/2} dt = 2t^{1/2} + c$
+We want to determine the population function.
 
-So the general solution is:  $H(t) = 2\sqrt{t} + c$
+#### Step 1: Integrate the Rate of Change
 
-#### Step 2: Interpretation
+$$
+H(t)=\int t^{-1/2}\,dt
+$$
 
-- This gives us a **family of possible time paths**, depending on the constant ccc.
-- For example:
-    - $H(t) = 2\sqrt{t} + 50$
-    - $H(t) = 2\sqrt{t} + 100$
-    - $H(t) = 2\sqrt{t} + 200$
-        
-        All of these have the same derivative (growth rate).
-        
+Applying the power rule:
 
-#### Step 3: Use Initial Condition
+$$
+H(t)=\frac{t^{-1/2+1}}{-1/2+1}+C
+$$
 
-Suppose at t=0, the population is 100.
+Simplifying:
 
-$H(0) = 2\sqrt{0} + c = c = 100$
+$$
+H(t)=2t^{1/2}+C
+$$
 
-So the unique solution is:  $H(t) = 2\sqrt{t} + 100$
+Therefore:
 
-#### Step 4: Interpretation
+$$
+\boxed{H(t)=2\sqrt{t}+C}
+$$
 
-- At t=0, population = 100.
-- At t=1, population = $2(1)^{1/2} + 100 = 102$.
-- At t=4, population = $2(2) + 100 = 104$.
+#### Step 2: Interpret the General Solution
 
-Population grows slowly over time, following a square-root curve.
+The constant $C$ represents the initial population level when the time origin is $t=0$.
 
-### Why the Derivative Alone Isn’t Enough
+The general solution represents a family of possible population paths.
 
-Someone may ask: why not just use the derivative equation  $\frac{dH}{dt} = t^{-1/2}$  as the solution?
+For example:
 
-Because that only tells us the **rate of change**, not the actual values of population.
+$$
+H_1(t)=2\sqrt{t}+50
+$$
 
-👉 Knowing that "the population grows at 2 people per year" is different from knowing "the population is 100 in year 0, 102 in year 1, etc."
+$$
+H_2(t)=2\sqrt{t}+100
+$$
 
-Dynamic economics requires the **full path of the variable**, not just its slope. That’s why we solve for H(t).
+$$
+H_3(t)=2\sqrt{t}+200
+$$
+
+All three functions have the same rate of change:
+
+$$
+\frac{dH}{dt}=t^{-1/2}
+$$
+
+However, they represent different initial population levels.
+
+#### Step 3: Apply the Initial Condition
+
+Suppose the initial population is 100:
+
+$$
+H(0)=100
+$$
+
+Substituting into the general solution:
+
+$$
+100=2\sqrt{0}+C
+$$
+
+Therefore:
+
+$$
+C=100
+$$
+
+The particular solution becomes:
+
+$$
+\boxed{H(t)=2\sqrt{t}+100}
+$$
+
+#### Step 4: Calculate Population at Different Times
+
+At $t=0$:
+
+$$
+H(0)=2\sqrt{0}+100=100
+$$
+
+At $t=1$:
+
+$$
+H(1)=2\sqrt{1}+100=102
+$$
+
+At $t=4$:
+
+$$
+H(4)=2\sqrt{4}+100=104
+$$
+
+| Time $t$ | Population $H(t)$ |
+|---:|---:|
+| 0 | 100 |
+| 1 | 102 |
+| 4 | 104 |
+
+:::note
+The population increases over time, but its growth rate decreases because $t^{-1/2}$ becomes smaller as $t$ increases.
+:::
+
+### Why the Derivative Alone Isn't Enough
+
+A derivative describes the rate of change of a variable, not its actual value.
+
+For example, knowing that a population increases at a particular rate does not tell us the total population unless we also know its initial value.
+
+Consider:
+
+$$
+\frac{dH}{dt}=t^{-1/2}
+$$
+
+This equation tells us how rapidly the population changes over time. However, it does not independently identify the population level.
+
+To determine the actual population path, we must integrate:
+
+$$
+H(t)=2\sqrt{t}+C
+$$
+
+We then use an initial condition to determine $C$.
+
+::::comparison
+:::compare{title="Derivative"}
+
+$$
+\frac{dH}{dt}
+$$
+
+Describes the rate at which population changes.
+:::
+:::compare{title="Integral"}
+
+$$
+H(t)=\int\frac{dH}{dt}\,dt
+$$
+
+Recovers the population function and its time path.
+:::
+::::
+
+:::important
+Dynamic economic analysis generally requires the complete path of a variable rather than merely its rate of change. Initial or boundary conditions are therefore essential for identifying a unique solution.
+:::
 
 ### Another Example: Investment Dynamics
 
-Suppose the change in capital stock is given by: $\frac{dK}{dt} = I - \delta K$
+Capital accumulation is an important application of dynamic analysis in economics.
 
-where
+The change in capital stock depends on investment and depreciation.
 
-- I = investment per year,
-- $\delta K$ = depreciation.
+The general capital accumulation equation is:
 
-If I=50 and δ=0.1, the equation is:  $\frac{dK}{dt} = 50 - 0.1K$
+$$
+\frac{dK}{dt}=I-\delta K
+$$
 
-This is a **differential equation**. Solving it (by integration methods), we find:
+Where:
 
-$K(t) = 500 + (K(0) - 500)e^{-0.1t}$
+- $K$ = Capital stock.
+- $I$ = Investment per unit of time.
+- $\delta$ = Depreciation rate.
+- $\delta K$ = Depreciation of existing capital.
 
-👉 Interpretation:
+Suppose:
 
-- In the long run, capital stock approaches 500.
-- The speed of adjustment depends on depreciation rate (0.1).
+$$
+I=50,\qquad \delta=0.1
+$$
 
-This is a **dynamic path toward equilibrium**.
+The equation becomes:
 
-<aside>
-💡
+$$
+\frac{dK}{dt}=50-0.1K
+$$
 
-- **Statics** = equilibrium values.
-- **Dynamics** = full time paths of variables.
-- Dynamics uses **differentiation** (to find rates of change) and **integration** (to find time paths).
-- Arbitrary constants appear after integration → fixed by **initial/boundary conditions**.
-- Simple cases solved by **integral calculus**; complex cases by **differential equations**.
-</aside>
+Rearranging:
 
-### The Nature of Integration
+$$
+\frac{dK}{50-0.1K}=dt
+$$
 
-#### 🔹 1. Integration as the Reverse of Differentiation
+Integrating both sides:
 
-- Differentiation takes a function F(x) and produces its derivative  $\frac{d}{dx}[F(x)] = f(x)$
-- Integration reverses this process: given f(x), we find $\int f(x)\, dx = F(x) + c$
+$$
+\int\frac{dK}{50-0.1K}=\int dt
+$$
 
-Here:
+Therefore:
 
-- f(x) = **integrand** (the function to be integrated).
-- dx = tells us that integration is with respect to x.
-- F(x) = **antiderivative** of f(x).
-- c = **constant of integration** (since infinitely many “parent” functions exist).
+$$
+-10\ln|50-0.1K|=t+C
+$$
 
-👉 Analogy:
+Rearranging and simplifying:
 
-- Differentiation → tracing descendants (child function).
-- Integration → tracing ancestors (many possible parents).
+$$
+50-0.1K=Ae^{-0.1t}
+$$
 
-#### Notation:  $\int f(x)\, dx$
+Hence:
 
-- The elongated **$∫$** symbol comes from the idea of “summation.”
-- It is a command: "reverse differentiation."
-- The result is always $F(x)+c$.
+$$
+K(t)=500+Be^{-0.1t}
+$$
+
+Applying the initial condition $K(0)=K_0$:
+
+$$
+K_0=500+B
+$$
+
+Thus:
+
+$$
+B=K_0-500
+$$
+
+The final solution is:
+
+$$
+\boxed{K(t)=500+(K_0-500)e^{-0.1t}}
+$$
+
+#### Economic Interpretation
+
+**1. Long-run Capital Stock**
+
+As time approaches infinity:
+
+$$
+\lim_{t\to\infty}e^{-0.1t}=0
+$$
+
+Therefore:
+
+$$
+\boxed{\lim_{t\to\infty}K(t)=500}
+$$
+
+The long-run equilibrium capital stock is 500.
+
+**2. Speed of Adjustment**
+
+The exponential term $e^{-0.1t}$ determines how quickly capital stock approaches its equilibrium.
+
+A higher depreciation rate, holding investment constant, produces faster adjustment toward the steady state.
+
+**3. Stability**
+
+If initial capital stock is above 500, it gradually decreases toward 500. If it is below 500, it increases toward 500.
+
+:::important
+The equilibrium capital stock is determined by setting the rate of change equal to zero:
+
+$$
+50-0.1K^*=0
+$$
+
+$$
+\boxed{K^*=500}
+$$
+
+This equilibrium is stable because deviations from it gradually disappear over time.
+:::
+
+#### Summary of Introduction to Dynamics
+
+| Concept | Main Idea |
+|---|---|
+| Statics | Studies equilibrium values |
+| Comparative statics | Compares equilibrium positions |
+| Dynamics | Studies changes over time |
+| Differentiation | Determines rates of change |
+| Integration | Recovers the original function |
+| Initial condition | Determines the integration constant |
+| Differential equation | Describes relationships involving rates of change |
+
+:::note
+**Central Idea:** Dynamic economics studies how economic variables evolve over time. Differentiation describes their rates of change, while integration helps recover their complete time paths.
+:::
+
+## The Nature and Rules of Integration
+
+### Integration as the Reverse of Differentiation
+
+Integration is a mathematical operation that reverses differentiation. It is used to recover an original function when its derivative is known.
+
+Suppose:
+
+$$
+F(x)=x^3+5
+$$
+
+Differentiating:
+
+$$
+\frac{dF(x)}{dx}=3x^2
+$$
+
+Integration reverses this operation:
+
+$$
+\int 3x^2\,dx=x^3+C
+$$
+
+Thus, integration allows us to recover a function from its derivative.
+
+:::definition
+**Integration:** Integration is the mathematical process of finding an antiderivative of a given function. It reverses differentiation and is used to recover the original function from its rate of change.
+:::
+
+#### Basic Terminology
+
+Consider the expression:
+
+$$
+\int f(x)\,dx=F(x)+C
+$$
+
+Each part has a specific meaning:
+
+| Symbol | Name | Meaning |
+|---|---|---|
+| $\int$ | Integral sign | Indicates integration |
+| $f(x)$ | Integrand | Function being integrated |
+| $dx$ | Differential | Indicates integration with respect to $x$ |
+| $F(x)$ | Antiderivative | Function whose derivative is $f(x)$ |
+| $C$ | Integration constant | Arbitrary constant added to the result |
+
+:::note
+An antiderivative is not necessarily unique. If the derivative of two functions is identical, their difference is a constant. This is why every indefinite integral includes an arbitrary constant of integration.
+:::
+
+#### Integration as the Reverse Process
+
+::::flowchart
+:::step
+**Original Function**
+
+$$
+F(x)
+$$
+:::
+:::step
+**Differentiation**
+
+$$
+\frac{dF(x)}{dx}=f(x)
+$$
+:::
+:::step
+**Integration**
+
+$$
+\int f(x)\,dx
+$$
+:::
+:::step
+**Recovered Function**
+
+$$
+F(x)+C
+$$
+:::
+::::
+
+### Notation: Indefinite Integration
+
+The standard mathematical notation for indefinite integration is:
+
+$$
+\boxed{\int f(x)\,dx=F(x)+C}
+$$
+
+The integral sign $\int$ is an elongated form of the letter S, representing the idea of summation.
+
+The notation indicates that we want to find an antiderivative of $f(x)$ with respect to $x$.
+
+For example:
+
+$$
+\int 4x^3\,dx=x^4+C
+$$
+
+The result is verified by differentiation:
+
+$$
+\frac{d}{dx}(x^4+C)=4x^3
+$$
+
+Therefore, the integration is correct.
 
 ### Indefinite vs. Definite Integrals
 
-- **Indefinite integral**: produces a function (F(x)+c), no fixed value.
-- **Definite integral**: (covered later) produces a number, representing the **area under the curve**.
+Integration is commonly divided into two main categories: indefinite integration and definite integration.
+
+::::comparison
+:::compare{title="Indefinite Integral"}
+
+An indefinite integral produces a general function containing an arbitrary constant.
+
+$$
+\int f(x)\,dx=F(x)+C
+$$
+
+**Example:**
+
+$$
+\int 2x\,dx=x^2+C
+$$
+:::
+:::compare{title="Definite Integral"}
+
+A definite integral produces a numerical value over a specified interval.
+
+$$
+\int_a^b f(x)\,dx
+$$
+
+**Example:**
+
+$$
+\int_0^2 2x\,dx=4
+$$
+:::
+::::
+
+The main differences are:
+
+| Feature | Indefinite Integral | Definite Integral |
+|---|---|---|
+| Output | Function | Numerical value |
+| Limits | No fixed limits | Upper and lower limits |
+| Constant $C$ | Included | Not included separately |
+| Interpretation | Antiderivative | Accumulated quantity |
+| Geometrical meaning | General antiderivative | Signed area under a curve |
+
+:::note
+Definite integration will be studied separately where the evaluation of accumulated quantities, areas, and economic applications will be considered.
+:::
 
 ### Basic Rules of Integration
 
-These rules are derived from the **rules of differentiation**.
+Integration rules are closely related to differentiation rules. They provide systematic methods for finding antiderivatives without repeatedly applying the definition of integration.
 
-#### Rule I: **The Power Rule**
+The following rules form the foundation of indefinite integration.
 
-$\int x^n \, dx = \frac{x^{n+1}}{n+1} + c \quad (n \neq -1)$
+#### Rule I: The Power Rule
 
-Examples:
+The power rule is one of the most frequently used integration rules. It is applied when the integrand contains a variable raised to a constant power.
 
-1. $\int x^3 dx = \frac{x^4}{4} + c$
-2. $\int x dx = \frac{x^2}{2} + c$
-3. $\int 1 dx = x + c \,(since \,\, x^0 = 1)$
-4. $\int \sqrt{x^3} dx = \int x^{3/2} dx = \frac{x^{5/2}}{5/2} + c = \frac{2}{5}x^{5/2} + c$
-5. $\int \frac{1}{x^4} dx = \int x^{-4} dx = \frac{x^{-3}}{-3} + c = -\frac{1}{3x^3} + c$
+:::definition
+**Power Rule of Integration:** To integrate a power of $x$, increase its exponent by one and divide the expression by the new exponent, provided the original exponent is not equal to $-1$.
+:::
 
-✅ Always check by differentiating back!
+The formula is:
 
-#### Rule II: **Exponential Rule**
+$$
+\boxed{
+\int x^n\,dx=
+\frac{x^{n+1}}{n+1}+C
+}
+$$
 
-Since $\frac{d}{dx}(e^x) = e^x,$ it follows that $\int e^x dx = e^x + c$
+Where:
 
-👉 Example:  $\int 5e^x dx = 5e^x + c$
+$$
+n\neq -1
+$$
 
-#### Rule IIa: **Exponential with a Function**
+##### Examples
 
-$\int f'(x)\, e^{f(x)} dx = e^{f(x)} + c$
+**Example 1:**
 
-👉 Example: $\int 2x \, e^{x^2} dx$
+Evaluate:
 
-Here $f(x) = x^2$, $f^′(x)=2x$.  $So \int 2x e^{x^2} dx = e^{x^2} + c.$
+$$
+\int x^3\,dx
+$$
 
-#### Rule III: **Logarithmic Rule**
+Applying the power rule:
 
-Since $\frac{d}{dx}(\ln|x|) = \frac{1}{x}, \quad (x \neq 0),$ we have  $\int \frac{1}{x} dx = \ln|x| + c$
+$$
+=\frac{x^{3+1}}{3+1}+C
+$$
 
-Examples:
+$$
+\boxed{=\frac{x^4}{4}+C}
+$$
 
-1. $\int \frac{2}{x} dx = 2\ln|x| + c$
-2. $\int \frac{1}{3x} dx = \frac{1}{3}\ln|x| + c$
+**Example 2:**
 
-⚠️ Note: This is the **special case** excluded from the power rule (when $n=−1$)
+Evaluate:
 
-#### Rule IIIa: **Logarithmic with a Function**
+$$
+\int x\,dx
+$$
 
-$\int \frac{f'(x)}{f(x)} dx = \ln|f(x)| + c$
+Since $x=x^1$:
 
-Example: $\int \frac{3x^2}{x^3 + 1} dx$
+$$
+=\frac{x^{1+1}}{1+1}+C
+$$
 
-- Let $f(x) = x^3 + 1$, so $f'(x) = 3x^2$.
-- Answer:  $\ln|x^3 + 1| + c$.
+$$
+\boxed{=\frac{x^2}{2}+C}
+$$
+
+**Example 3:**
+
+Evaluate:
+
+$$
+\int 1\,dx
+$$
+
+Since $1=x^0$:
+
+$$
+=\frac{x^{0+1}}{0+1}+C
+$$
+
+$$
+\boxed{=x+C}
+$$
+
+**Example 4:**
+
+Evaluate:
+
+$$
+\int\sqrt{x^3}\,dx
+$$
+
+First, express the radical as an exponent:
+
+$$
+=\int x^{3/2}\,dx
+$$
+
+Applying the power rule:
+
+$$
+=\frac{x^{3/2+1}}{3/2+1}+C
+$$
+
+$$
+=\frac{x^{5/2}}{5/2}+C
+$$
+
+Therefore:
+
+$$
+\boxed{=\frac{2}{5}x^{5/2}+C}
+$$
+
+**Example 5:**
+
+Evaluate:
+
+$$
+\int\frac{1}{x^4}\,dx
+$$
+
+Rewrite using a negative exponent:
+
+$$
+=\int x^{-4}\,dx
+$$
+
+Applying the power rule:
+
+$$
+=\frac{x^{-3}}{-3}+C
+$$
+
+Therefore:
+
+$$
+\boxed{=-\frac{1}{3x^3}+C}
+$$
+
+:::important
+The power rule cannot be applied when $n=-1$, because division by zero would occur. This special case is handled by the logarithmic integration rule.
+:::
+
+#### Rule II: Exponential Rule
+
+The exponential rule is used when the integrand contains the exponential function $e^x$.
+
+Since:
+
+$$
+\frac{d}{dx}(e^x)=e^x
+$$
+
+Its integral is:
+
+$$
+\boxed{\int e^x\,dx=e^x+C}
+$$
+
+##### Example
+
+Evaluate:
+
+$$
+\int 5e^x\,dx
+$$
+
+The constant multiple rule allows us to keep 5 outside the integral:
+
+$$
+=5\int e^x\,dx
+$$
+
+Therefore:
+
+$$
+\boxed{=5e^x+C}
+$$
+
+#### Rule IIa: Exponential with a Function
+
+When the exponent contains a function of $x$, the integral can be evaluated directly if the derivative of the exponent is also present in the integrand.
+
+The general formula is:
+
+$$
+\boxed{
+\int f'(x)e^{f(x)}\,dx=e^{f(x)}+C
+}
+$$
+
+##### Example
+
+Evaluate:
+
+$$
+\int 2xe^{x^2}\,dx
+$$
+
+Identify the inner function:
+
+$$
+f(x)=x^2
+$$
+
+Its derivative is:
+
+$$
+f'(x)=2x
+$$
+
+Since the derivative of the exponent is already present:
+
+$$
+\int 2xe^{x^2}\,dx=e^{x^2}+C
+$$
+
+Therefore:
+
+$$
+\boxed{e^{x^2}+C}
+$$
+
+#### Rule III: Logarithmic Rule
+
+The logarithmic rule is used when the integrand contains the reciprocal of the variable.
+
+Since:
+
+$$
+\frac{d}{dx}\ln|x|=\frac{1}{x},
+\qquad x\neq0
+$$
+
+The corresponding integration formula is:
+
+$$
+\boxed{
+\int\frac{1}{x}\,dx=\ln|x|+C
+}
+$$
+
+This rule is a special case excluded from the power rule when $n=-1$.
+
+##### Examples
+
+**Example 1:**
+
+Evaluate:
+
+$$
+\int\frac{2}{x}\,dx
+$$
+
+Taking the constant outside:
+
+$$
+=2\int\frac{1}{x}\,dx
+$$
+
+Therefore:
+
+$$
+\boxed{=2\ln|x|+C}
+$$
+
+**Example 2:**
+
+Evaluate:
+
+$$
+\int\frac{1}{3x}\,dx
+$$
+
+Taking the constant outside:
+
+$$
+=\frac{1}{3}\int\frac{1}{x}\,dx
+$$
+
+Therefore:
+
+$$
+\boxed{=\frac{1}{3}\ln|x|+C}
+$$
+
+#### Rule IIIa: Logarithmic with a Function
+
+When the numerator is the derivative of the denominator, the logarithmic rule can be applied directly.
+
+The general formula is:
+
+$$
+\boxed{
+\int\frac{f'(x)}{f(x)}\,dx
+=\ln|f(x)|+C
+}
+$$
+
+##### Example
+
+Evaluate:
+
+$$
+\int\frac{3x^2}{x^3+1}\,dx
+$$
+
+**Step 1: Identify the inner function.**
+
+$$
+f(x)=x^3+1
+$$
+
+**Step 2: Differentiate it.**
+
+$$
+f'(x)=3x^2
+$$
+
+**Step 3: Apply the logarithmic rule.**
+
+$$
+\int\frac{3x^2}{x^3+1}\,dx
+=\ln|x^3+1|+C
+$$
+
+Therefore:
+
+$$
+\boxed{\ln|x^3+1|+C}
+$$
 
 ### Rules of Operation
 
-#### Rule IV — Integral of a Sum
+In addition to the basic integration rules, several operational properties make integration easier. These properties allow us to separate expressions, extract constants, and transform complicated integrals into simpler forms.
 
-**What it says:** To integrate a sum, integrate each part separately and then add the results.
+#### Rule IV: Integral of a Sum
 
-$\int \big(f(x)+g(x)\big)\,dx \;=\; \int f(x)\,dx \;+\; \int g(x)\,dx$
+The integral of a sum is equal to the sum of the individual integrals.
 
-**Why it makes sense:**  Derivatives split over addition, so antiderivatives (integrals) combine over addition too.
+The formula is:
 
-#### Example 1
+$$
+\boxed{
+\int[f(x)+g(x)]\,dx
+=
+\int f(x)\,dx+\int g(x)\,dx
+}
+$$
 
-**Find:**  $\int (x^3 + x + 1)\,dx$
+Similarly, subtraction can also be separated:
 
-**Use Rule IV** (split into parts): $\int x^3\,dx \;+\; \int x\,dx \;+\; \int 1\,dx$
+$$
+\int[f(x)-g(x)]\,dx
+=
+\int f(x)\,dx-\int g(x)\,dx
+$$
 
-Now integrate each (Power Rule):
+:::note
+This property follows from the linearity of differentiation. Since differentiation distributes over addition and subtraction, integration also allows us to integrate each term separately.
+:::
 
-- $\int x^3 dx = \frac{x^4}{4}$
-- $\int x\,dx = \frac{x^2}{2}$
-- $\int 1\,dx = x$
+##### Example 1
 
-**Answer:**   $\boxed{\frac{x^4}{4} + \frac{x^2}{2} + x + c}$
+Evaluate:
 
-<aside>
-💡
+$$
+\int(x^3+x+1)\,dx
+$$
 
-### Note on “+ c”
+**Step 1: Separate the terms.**
 
-Every indefinite integral includes **“+ c”** (the constant of integration). If multiple constants appear during steps, you can combine them into one **single** ccc at the end.
+$$
+=\int x^3\,dx+\int x\,dx+\int1\,dx
+$$
 
-</aside>
+**Step 2: Apply the power rule.**
 
-#### Example 2
+$$
+=\frac{x^4}{4}+\frac{x^2}{2}+x+C
+$$
 
-**Find:** $\displaystyle \int \left(5e^{x} - \frac{1}{x^2} + \frac{3}{x}\right)\,dx$, $x\neq 0$
+Therefore:
 
-Split (Rule IV): $\int 5e^x dx \;-\; \int x^{-2} dx \;+\; \int \frac{3}{x} dx$
+$$
+\boxed{
+\frac{x^4}{4}+\frac{x^2}{2}+x+C
+}
+$$
 
-Now integrate each term:
+:::important
+Every indefinite integral requires one arbitrary constant. If several constants appear during intermediate steps, they can be combined into a single constant $C$ at the end.
+:::
 
-- $\displaystyle \int 5e^x dx = 5e^x$
-- $\displaystyle \int x^{-2} dx = \frac{x^{-1}}{-1} = -\frac{1}{x}$
-    
-    So with the minus sign outside: $-\int x^{-2}dx = -\left(-\frac{1}{x}\right)=+\frac{1}{x}$
-    
-- $\displaystyle \int \frac{3}{x} dx = 3\ln|x|$
+##### Example 2
 
-**Answer:**   $\boxed{5e^x + \frac{1}{x} + 3\ln|x| + c}$
+Evaluate:
 
----
+$$
+\int\left(5e^x-\frac{1}{x^2}+\frac{3}{x}\right)\,dx
+$$
 
-### Rule V — Constant Multiple Rule
+Where $x\neq0$.
 
-**What it says:** A constant can be pulled in front of the integral.
+**Step 1: Separate the terms.**
 
-$\int k\,f(x)\,dx \;=\; k \int f(x)\,dx \quad\text{(for constant }k)$
+$$
+=\int5e^x\,dx-\int x^{-2}\,dx
++\int\frac{3}{x}\,dx
+$$
 
-**Important:** You can pull out **constants** only (numbers like 2, −3, π). You **cannot** pull out terms that depend on x.
+**Step 2: Integrate each term.**
 
-#### Example 1
+First term:
 
-**Find:** $\displaystyle \int \left(2e^{2x} + \frac{14x}{7x^2+5}\right)\,dx$
+$$
+\int5e^x\,dx=5e^x
+$$
 
-Split (Rule IV): $\int 2e^{2x}\,dx \;+\; \int \frac{14x}{7x^2+5}\,dx$
+Second term:
 
-1. $\displaystyle \int 2e^{2x}\,dx$
-    
-    Pull out 2 (Rule V), and use $\int e^{ax}dx=\frac{1}{a}e^{ax}$:       ⇒        $2 \cdot \frac{1}{2} e^{2x} \;=\; e^{2x}$
-    
-2. $\displaystyle \int \frac{14x}{7x^2+5}\,dx$
-    
-    Let $f(x)=7x^2+5$   so $f'(x)=14x$. This is $\int \frac{f'(x)}{f(x)}dx = \ln|f(x)|+c$:    ⇒     $\ln(7x^2+5)$
-    
+$$
+\int x^{-2}\,dx
+=\frac{x^{-1}}{-1}
+=-\frac{1}{x}
+$$
 
-**Answer:**   $\boxed{e^{2x} + \ln(7x^2+5) + c}$
+Therefore:
 
----
+$$
+-\int x^{-2}\,dx=+\frac{1}{x}
+$$
 
-#### Example 2
+Third term:
 
-**Find:** $\displaystyle \int \big(-f(x)\big)\,dx$
+$$
+\int\frac{3}{x}\,dx=3\ln|x|
+$$
 
-Pull out the constant −1 (Rule V):   $\boxed{-\int f(x)\,dx + c}$
+**Step 3: Combine the results.**
 
----
+$$
+\boxed{
+5e^x+\frac{1}{x}+3\ln|x|+C
+}
+$$
 
-#### Example 3
+#### Rule V: Constant Multiple Rule
 
-**Find:** $\displaystyle \int 2x^2\,dx$
+The constant multiple rule states that a constant multiplier can be taken outside the integral.
 
-Pull out 2 (Rule V), then Power Rule:  $2\int x^2 dx = 2 \cdot \frac{x^3}{3} = \boxed{\frac{2}{3}x^3 + c}$
+The formula is:
 
----
+$$
+\boxed{
+\int kf(x)\,dx
+=
+k\int f(x)\,dx
+}
+$$
 
-### Rule VI — **Substitution (change of variable)**
+Where $k$ is a constant.
 
-If part of an integrand is the derivative of another part, replace that inner part with a new variable to make the integral easy. It is basically the **reverse of the Chain Rule** of differentiation.
+For example, numerical values such as 2, $-3$, and $\pi$ can be taken outside the integral.
 
-#### **The Idea (Why do we use it?)**
+However, an expression containing the variable $x$ cannot be treated as a constant.
 
-Sometimes you have an integral like:
+##### Example 1
 
-> **$∫ 2x · (x² + 1)⁵ dx$**
-> 
+Evaluate:
 
-If you expand this, it will take forever. But notice:
+$$
+\int\left(2e^{2x}+
+\frac{14x}{7x^2+5}\right)\,dx
+$$
 
-- The inner function is **$x² + 1$**
-- Its derivative is **$2x$**, which is already sitting outside!
+**Step 1: Separate the terms.**
 
-So we substitute:
+$$
+=\int2e^{2x}\,dx
++\int\frac{14x}{7x^2+5}\,dx
+$$
 
-Let **$u = x² + 1$**
+**Step 2: Integrate the first term.**
 
-Then **$\frac{du}{dx} = 2x → du = 2x dx$**
+Using the exponential integration formula:
 
-Now the integral becomes: **$∫ u⁵ du$**
+$$
+\int e^{ax}\,dx=\frac{1}{a}e^{ax}+C
+$$
 
-Which is super easy! That's the whole point.
+Therefore:
 
-#### Step-by-Step Process
+$$
+\int2e^{2x}\,dx
+=2\left(\frac{1}{2}e^{2x}\right)
+$$
 
-1. **Identify** an inner function $u$.
-2. **Differentiate** it to find $du = u'\,dx$.
-3. **Rewrite** the integral in terms of $u$ and $du$.
-4. **Integrate** with respect to $u$.
-5. **Substitute back** the original variable.
+$$
+=e^{2x}
+$$
 
+**Step 3: Integrate the second term.**
 
-#### Example 1: $\int 2x \cdot (x^2 + 1)^5 \, dx$
+Let:
 
-**Step 1:** Spot the inner function. Take $u = x^2 + 1$.
+$$
+f(x)=7x^2+5
+$$
 
-**Step 2:** Differentiate. $\frac {du} {dx} = 2x$      ⇒      $du = 2x \, dx$
+Then:
 
-**Step 3:** Rewrite integral.  $\int (x^2 + 1)^5 \cdot 2x \, dx = \int u^5 \,\cdot du$
+$$
+f'(x)=14x
+$$
 
-**Step 4:** Integrate. $\int u^5 \, du = \frac{u^6}{6} + C$
+Applying the logarithmic rule:
 
-**Step 5:** Substitute back.  $\frac{(x^2 + 1)^6}{6} + C$
+$$
+\int\frac{14x}{7x^2+5}\,dx
+=\ln|7x^2+5|
+$$
 
-Final Answer:   $\int 2x (x^2+1)^5 dx = \boxed {\frac{(x^2+1)^6}{6} + C}$
+Since $7x^2+5$ is always positive:
 
+$$
+=\ln(7x^2+5)
+$$
 
-#### Example 2: $\int \cos x \cdot \sin^4 x \, dx$
+**Final Answer:**
 
-**Step 1:** Inner function → $u = \sin x$.
+$$
+\boxed{
+e^{2x}+\ln(7x^2+5)+C
+}
+$$
 
-**Step 2:** $du = \cos x \, dx$.
+##### Example 2
 
-**Step 3:** Rewrite: $\int \sin^4 x \cdot \cos x \, dx = \int u^4 \, du$
+Evaluate:
 
-**Step 4:** Integrate: $\frac{u^5}{5} + C$
+$$
+\int[-f(x)]\,dx
+$$
 
-**Step 5:** Substitute back: $\frac{\sin^5 x}{5} + C$
+Taking the constant $-1$ outside:
 
-Final Answer:$\int \cos x \sin^4 x \, dx = \boxed {\frac{\sin^5 x}{5} + C}$
+$$
+=-\int f(x)\,dx
+$$
 
+Therefore:
 
-#### **Example 3 (With a fraction)**
+$$
+\boxed{-F(x)+C}
+$$
 
-Solve **$∫ \frac {(2x)}{(x² + 1)}dx$**
+Where $F'(x)=f(x)$.
 
-1. **Choose**: Let **$u = x² + 1$** (denominator)
-2. **Differentiate**: $\frac {du}{dx} = 2x → du = 2x dx$
-3. **Replace**: The integral becomes **$∫ \frac {1}{u} du$**
-4. **Integrate**: $= ln|u| + C$
-5. **Substitute back**: $= \boxed {ln|x² + 1| + C}$ 
-    
-    *(Since $x²+1$ is always positive, you can drop the absolute value: $ln(x²+1) + C$)*
-    
+##### Example 3
 
-#### **Example 4 (With a trig function)**
+Evaluate:
 
-Solve **$∫ sin x · cos² x dx$**
+$$
+\int2x^2\,dx
+$$
 
-1. **Choose**: Let **$u = cos x$** (because its derivative is -sin x)
-2. **Differentiate**: $\frac {du}{dx} = -sin x → –du = sin x dx$
-3. **Replace**:
-    
-    $sin x dx$ becomes **$–du$**
-    
-    $cos² x$ becomes **$u²$**
-    
-    So integral $= ∫ u² · (–du) = –∫ u² du$
-    
-4. **Integrate**: $= \frac {– u³}{3} + C$
-5. **Substitute back**: $= \boxed{\frac{-\cos^{3}x}{3}+C}$
+Taking the constant outside:
 
-### Rule VII — **Integration by parts**
+$$
+=2\int x^2\,dx
+$$
 
-If the integrand is a product of two functions and substitution doesn’t help, try integration by parts. It comes from the product rule of differentiation.
+Applying the power rule:
 
-**Formula:** $\int u\,dv = u v - \int v\,du$
+$$
+=2\left(\frac{x^3}{3}\right)+C
+$$
 
-**Meaning:**
+Therefore:
 
-- $u$ = first function (you will **differentiate** this)
-- $dv$ = second function (you will **integrate** this)
-- $du$ = derivative of $u$
-- $v$ = integral of $dv$
+$$
+\boxed{\frac{2}{3}x^3+C}
+$$
 
-#### **The Most Important Trick: How to Choose ‘u’? (*ILATE Rule*)**
+#### Rule VI: Substitution (Change of Variable)
 
-If you choose $u$ wrong, the integral becomes harder. Remember this priority order:
+Substitution is a technique used to simplify complicated integrals by replacing an expression inside the integrand with a new variable.
 
-**$I > L > A > T > E$**
+It is particularly useful when the derivative of an inner function appears elsewhere in the integrand.
 
-- **I** = Inverse trigonometric ($sin⁻¹x, tan⁻¹x$)
-- **L** = Logarithmic ($ln x$)
-- **A** = Algebraic ($x, x²$, polynomials)
-- **T** = Trigonometric ($sin x, cos x$)
-- **E** = Exponential ($eˣ$)
+:::definition
+**Substitution Method:** Substitution is an integration technique in which a complicated expression is replaced by a new variable to simplify the integral. It is essentially the reverse of the chain rule of differentiation.
+:::
 
-*Example:* In $∫ x · eˣ dx$, we have **$x$  (A)** and **$eˣ$ (E)**. Since A comes before E in *ILATE*, we choose **$u = x$** and **$dv = eˣ dx$**.
+##### The Idea Behind Substitution
 
-#### **Step-by-Step Example 1**
+Consider:
 
-Solve $∫ x · eˣ dx$:
+$$
+\int2x(x^2+1)^5\,dx
+$$
 
-1. **Choose**: $u = x$ (Algebraic) and $dv = eˣ dx$ (Exponential).
-2. **Differentiate u**: $du = 1 dx$
-3. **Integrate dv**: $v = ∫ eˣ dx = eˣ$
-4. **Plug into the formula**:
-    
-    $∫ x eˣ dx = x · eˣ – ∫ eˣ · 1 dx$
-    
-    $= x eˣ – ∫ eˣ dx$
-    
-    $= x eˣ – eˣ + C$
-    
-5. **Final Answer**: **$eˣ(x – 1) + C$**
+Expanding the expression would be lengthy. However, we can observe that:
 
-#### **Example 2 (When there's only one function)**
+- The inner function is $x^2+1$.
+- Its derivative is $2x$.
+- The derivative $2x$ is already present in the integral.
 
-Solve $∫ ln x dx$ (there's only $ln x$, but we treat **$dv = dx$**):
+Therefore, let:
 
-1. **Choose**: $u = ln x$ (L), $dv = 1 dx$ (A). (L comes before A, so correct)
-2. **$du = (\frac {1}{x}) dx$**, **$v = x$**
-3. **Formula**:
-    
-    $∫ ln x dx = (ln x)(x) – ∫ x · \frac {1}{x} dx$
-    
-    $= x ln x – ∫ 1 dx$
-    
-    $= x ln x – x + C$
+$$
+u=x^2+1
+$$
+
+Differentiating:
+
+$$
+\frac{du}{dx}=2x
+$$
+
+Thus:
+
+$$
+du=2x\,dx
+$$
+
+The original integral becomes:
+
+$$
+\int u^5\,du
+$$
+
+This is a simple power-rule integral.
+
+##### Step-by-Step Process
+
+::::flowchart
+:::step
+**Identify the Inner Function**
+
+Choose a suitable expression and assign it to $u$.
+:::
+:::step
+**Differentiate**
+
+Find its derivative and express it in differential form:
+
+$$
+du=u'(x)\,dx
+$$
+:::
+:::step
+**Rewrite the Integral**
+
+Replace the original expression with $u$ and $du$.
+:::
+:::step
+**Integrate**
+
+Apply the appropriate integration rule.
+:::
+:::step
+**Substitute Back**
+
+Replace $u$ with the original expression in terms of $x$.
+:::
+::::
+
+##### Example 1: Polynomial Expression
+
+Evaluate:
+
+$$
+\int2x(x^2+1)^5\,dx
+$$
+
+**Step 1: Choose the substitution.**
+
+$$
+u=x^2+1
+$$
+
+**Step 2: Differentiate.**
+
+$$
+\frac{du}{dx}=2x
+$$
+
+$$
+du=2x\,dx
+$$
+
+**Step 3: Rewrite the integral.**
+
+$$
+\int2x(x^2+1)^5\,dx
+=\int u^5\,du
+$$
+
+**Step 4: Integrate.**
+
+$$
+=\frac{u^6}{6}+C
+$$
+
+**Step 5: Substitute back.**
+
+$$
+=\frac{(x^2+1)^6}{6}+C
+$$
+
+**Final Answer:**
+
+$$
+\boxed{
+\frac{(x^2+1)^6}{6}+C
+}
+$$
+
+##### Example 2: Trigonometric Expression
+
+Evaluate:
+
+$$
+\int\cos x\sin^4x\,dx
+$$
+
+**Step 1: Choose the substitution.**
+
+$$
+u=\sin x
+$$
+
+**Step 2: Differentiate.**
+
+$$
+du=\cos x\,dx
+$$
+
+**Step 3: Rewrite the integral.**
+
+$$
+=\int u^4\,du
+$$
+
+**Step 4: Integrate.**
+
+$$
+=\frac{u^5}{5}+C
+$$
+
+**Step 5: Substitute back.**
+
+$$
+\boxed{
+\frac{\sin^5x}{5}+C
+}
+$$
+
+##### Example 3: Fraction
+
+Evaluate:
+
+$$
+\int\frac{2x}{x^2+1}\,dx
+$$
+
+**Step 1: Choose the substitution.**
+
+$$
+u=x^2+1
+$$
+
+**Step 2: Differentiate.**
+
+$$
+du=2x\,dx
+$$
+
+**Step 3: Rewrite the integral.**
+
+$$
+=\int\frac{1}{u}\,du
+$$
+
+**Step 4: Apply the logarithmic rule.**
+
+$$
+=\ln|u|+C
+$$
+
+**Step 5: Substitute back.**
+
+$$
+=\ln|x^2+1|+C
+$$
+
+Since $x^2+1>0$ for all real $x$:
+
+$$
+\boxed{\ln(x^2+1)+C}
+$$
+
+##### Example 4: Trigonometric Expression with a Negative Sign
+
+Evaluate:
+
+$$
+\int\sin x\cos^2x\,dx
+$$
+
+**Step 1: Choose the substitution.**
+
+$$
+u=\cos x
+$$
+
+**Step 2: Differentiate.**
+
+$$
+du=-\sin x\,dx
+$$
+
+Therefore:
+
+$$
+\sin x\,dx=-du
+$$
+
+**Step 3: Rewrite the integral.**
+
+$$
+=-\int u^2\,du
+$$
+
+**Step 4: Integrate.**
+
+$$
+=-\frac{u^3}{3}+C
+$$
+
+**Step 5: Substitute back.**
+
+$$
+\boxed{-\frac{\cos^3x}{3}+C}
+$$
+
+:::warning
+Always account for the negative sign when differentiating trigonometric functions. For example, the derivative of $\cos x$ is $-\sin x$, not $+\sin x$.
+:::
+
+#### Rule VII: Integration by Parts
+
+Integration by parts is a technique used to integrate the product of two functions. It is particularly useful when direct integration or substitution does not simplify the expression.
+
+The method is derived from the product rule of differentiation.
+
+The product rule states:
+
+$$
+\frac{d}{dx}(uv)
+=u\frac{dv}{dx}+v\frac{du}{dx}
+$$
+
+Rearranging and integrating:
+
+$$
+\boxed{
+\int u\,dv=uv-\int v\,du
+}
+$$
+
+Where:
+
+| Symbol | Meaning |
+|---|---|
+| $u$ | Function selected for differentiation |
+| $dv$ | Function selected for integration |
+| $du$ | Derivative of $u$ |
+| $v$ | Integral of $dv$ |
+
+##### Choosing $u$: The ILATE Rule
+
+Selecting the correct function as $u$ is important because a suitable choice makes the remaining integral easier to solve.
+
+The ILATE rule provides a general priority order for selecting $u$.
+
+$$
+\boxed{I>L>A>T>E}
+$$
+
+| Letter | Function Type | Examples |
+|---|---|---|
+| I | Inverse Trigonometric | $\sin^{-1}x,\tan^{-1}x$ |
+| L | Logarithmic | $\ln x,\log x$ |
+| A | Algebraic | $x,x^2,x^3$ |
+| T | Trigonometric | $\sin x,\cos x$ |
+| E | Exponential | $e^x,2^x$ |
+
+:::note
+ILATE is a useful selection guideline rather than an absolute mathematical law. The best choice of $u$ is the one that makes the remaining integral simpler.
+:::
+
+##### Example: Choosing $u$
+
+Consider:
+
+$$
+\int xe^x\,dx
+$$
+
+The integrand contains two functions:
+
+- $x$: Algebraic (A).
+- $e^x$: Exponential (E).
+
+According to ILATE:
+
+$$
+A>E
+$$
+
+Therefore, choose:
+
+$$
+u=x,\qquad dv=e^x\,dx
+$$
+
+##### Example 1: Algebraic and Exponential Functions
+
+Evaluate:
+
+$$
+\int xe^x\,dx
+$$
+
+**Step 1: Choose $u$ and $dv$.**
+
+$$
+u=x,\qquad dv=e^x\,dx
+$$
+
+**Step 2: Differentiate $u$.**
+
+$$
+du=dx
+$$
+
+**Step 3: Integrate $dv$.**
+
+$$
+v=\int e^x\,dx=e^x
+$$
+
+**Step 4: Apply the integration-by-parts formula.**
+
+$$
+\int u\,dv=uv-\int v\,du
+$$
+
+Substituting:
+
+$$
+=xe^x-\int e^x\,dx
+$$
+
+$$
+=xe^x-e^x+C
+$$
+
+**Final Answer:**
+
+$$
+\boxed{e^x(x-1)+C}
+$$
+
+##### Example 2: Logarithmic Function
+
+Evaluate:
+
+$$
+\int\ln x\,dx
+$$
+
+Although the integral contains only one function, it can be treated as the product:
+
+$$
+\int(\ln x)(1)\,dx
+$$
+
+**Step 1: Choose $u$ and $dv$.**
+
+$$
+u=\ln x,\qquad dv=dx
+$$
+
+**Step 2: Differentiate $u$.**
+
+$$
+du=\frac{1}{x}\,dx
+$$
+
+**Step 3: Integrate $dv$.**
+
+$$
+v=x
+$$
+
+**Step 4: Apply the formula.**
+
+$$
+\int\ln x\,dx
+=x\ln x-\int x\left(\frac{1}{x}\right)\,dx
+$$
+
+Simplifying:
+
+$$
+=x\ln x-\int1\,dx
+$$
+
+Therefore:
+
+$$
+\boxed{x\ln x-x+C}
+$$
+
+For real-valued integration, the formula is valid on intervals where $x>0$.
+
+### Verification of Integration Results
+
+One of the most effective ways to check an indefinite integral is to differentiate the answer.
+
+If:
+
+$$
+\int f(x)\,dx=F(x)+C
+$$
+
+Then the result must satisfy:
+
+$$
+\boxed{F'(x)=f(x)}
+$$
+
+For example, consider:
+
+$$
+\int xe^x\,dx=e^x(x-1)+C
+$$
+
+Differentiating the right-hand side:
+
+$$
+\frac{d}{dx}[e^x(x-1)]
+$$
+
+Applying the product rule:
+
+$$
+=e^x(x-1)+e^x
+$$
+
+Simplifying:
+
+$$
+=xe^x
+$$
+
+This matches the original integrand. Therefore, the result is correct.
+
+:::important
+Always verify integration results by differentiation whenever possible. This helps identify errors involving exponents, signs, coefficients, and constants.
+:::
+
+### Summary: Nature and Rules of Integration
+
+| Rule | Name | Main Formula |
+|---|---|---|
+| I | Power Rule | $\int x^n dx=\frac{x^{n+1}}{n+1}+C$ |
+| II | Exponential Rule | $\int e^x dx=e^x+C$ |
+| IIa | Exponential with a Function | $\int f'e^f dx=e^f+C$ |
+| III | Logarithmic Rule | $\int\frac{1}{x}dx=\ln|x|+C$ |
+| IIIa | Logarithmic with a Function | $\int\frac{f'}{f}dx=\ln|f|+C$ |
+| IV | Integral of a Sum | $\int(f+g)dx=\int fdx+\int gdx$ |
+| V | Constant Multiple Rule | $\int kf(x)dx=k\int f(x)dx$ |
+| VI | Substitution | Reverse of the chain rule |
+| VII | Integration by Parts | $\int u\,dv=uv-\int v\,du$ |
+
+:::note
+**Central Idea:** Integration is the reverse of differentiation. Its basic rules provide methods for recovering original functions, simplifying mathematical expressions, and solving problems involving economic variables and their rates of change.
+:::

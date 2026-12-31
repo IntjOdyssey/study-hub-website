@@ -894,9 +894,9 @@
 .chapter-flowchart {
   --flowchart-accent: #6578ed;
 
-  display: grid;
-  gap: 28px;
+  display: block;
   width: 100%;
+  min-width: 0;
   margin: 28px 0;
   padding: 22px;
 
@@ -905,6 +905,15 @@
 
   background: color-mix(in srgb, currentColor 3%, transparent);
   color: inherit;
+}
+
+/* The actual step layout lives inside this wrapper. */
+.chapter-flowchart-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  width: 100%;
+  min-width: 0;
 }
 
 /* Individual steps */
@@ -941,7 +950,7 @@
 }
 
 /* Vertical layout */
-.chapter-flowchart--vertical {
+.chapter-flowchart--vertical .chapter-flowchart-steps {
   grid-template-columns: minmax(0, 1fr);
   gap: 30px;
 }
@@ -959,7 +968,7 @@
 }
 
 /* Horizontal layout */
-.chapter-flowchart--horizontal {
+.chapter-flowchart--horizontal .chapter-flowchart-steps {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: 28px;
@@ -985,8 +994,7 @@
 
 
 /* Zigzag Flowchart Layout */
-.chapter-flowchart--zigzag {
-  display: grid;
+.chapter-flowchart--zigzag .chapter-flowchart-steps {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-flow: row dense;
   grid-auto-rows: minmax(125px, auto);

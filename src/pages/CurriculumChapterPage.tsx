@@ -1,6 +1,6 @@
 
-import { useEffect, useMemo, useState } from "react";
-import { Link, useParams, useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { Link, useParams, useLocation, useNavigationType } from "react-router-dom";
 
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
@@ -11,6 +11,8 @@ import remarkGfm from "remark-gfm";
 import "katex/dist/katex.min.css";
 
 import InteractiveChart from "../components/charts/InteractiveChart";
+import MermaidDiagram from "../components/academic/MermaidDiagram";
+import MathGraphRenderer from "../components/academic/MathGraphRenderer";
 import LearningActivityPanel from "../components/LearningActivityPanel";
 
 import SimulationRenderer from "../components/simulations/SimulationRenderer";
@@ -71,59 +73,6 @@ function getHeadingText(value: any): string {
   }
 
   return "";
-}
-
-/* Extract H2 and H3 headings, excluding fenced code blocks */
-function extractChapterHeadings(content: string) {
-  const usedIds = new Map<string, number>();
-  const lines = content.split("\n");
-
-  const filteredLines: string[] = [];
-  let insideCodeBlock = false;
-  let codeFence = "";
-
-  for (const line of lines) {
-    const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/);
-
-    if (fenceMatch) {
-      const currentFence = fenceMatch[1];
-
-      if (!insideCodeBlock) {
-        insideCodeBlock = true;
-        codeFence = currentFence[0];
-      } else if (currentFence[0] === codeFence) {
-        insideCodeBlock = false;
-        codeFence = "";
-      }
-
-      continue;
-    }
-
-    if (!insideCodeBlock) {
-      filteredLines.push(line);
-    }
-  }
-
-  return filteredLines
-    .filter((line) => /^#{2,3}\s+/.test(line))
-    .map((line) => {
-      const level = line.startsWith("###") ? 3 : 2;
-
-      const text = cleanHeadingText(
-        line.replace(/^#{2,3}\s+/, "").trim()
-      );
-
-      const baseId = createHeadingSlug(text);
-      const count = usedIds.get(baseId) ?? 0;
-
-      usedIds.set(baseId, count + 1);
-
-      return {
-        level,
-        text,
-        id: count === 0 ? baseId : `${baseId}-${count + 1}`,
-      };
-    });
 }
 
 /* Convert Markdown directives into renderable HTML divs */
@@ -457,6 +406,34 @@ function DirectiveRenderer({
         {children}
       </div>
     );
+  }
+
+  /* Interactive mathematical function graphs */
+  if (directive === "mathgraph") {
+    const rawConfig = extractChartConfig(children).trim();
+    try {
+      const config = JSON.parse(rawConfig);
+      const valid =
+        config &&
+        typeof config === "object" &&
+        typeof config.expression === "string" &&
+        config.expression.trim().length > 0 &&
+        (config.xMin === undefined || typeof config.xMin === "number") &&
+        (config.xMax === undefined || typeof config.xMax === "number") &&
+        (config.samples === undefined || typeof config.samples === "number");
+
+      if (!valid) throw new Error("Invalid graph configuration");
+      return <MathGraphRenderer config={config} />;
+    } catch {
+      return (
+        <div className="chapter-callout chapter-callout--warning">
+          <div className="chapter-callout-heading"><span>GRAPH ERROR</span></div>
+          <div className="chapter-callout-body">
+            Invalid mathematical graph configuration. Provide a JSON object with an expression and optional graph settings.
+          </div>
+        </div>
+      );
+    }
   }
 
   /* Reusable charts */
@@ -806,6 +783,7 @@ function extractTopicSection(content: string, topicTitle: string): string | null
 export default function CurriculumChapterPage() {
   const { subjectId, chapterNumber, topicSlug } = useParams();
   const location = useLocation();
+  const navigationType = useNavigationType();
 
   const currentNumber = Number(chapterNumber);
 
@@ -850,14 +828,10 @@ export default function CurriculumChapterPage() {
     setProgressRevision((revision) => revision + 1);
   };
 
-  /* Table of Contents headings */
-  const headings = useMemo(
-    () =>
-      displayedContent
-        ? extractChapterHeadings(displayedContent)
-        : [],
-    [displayedContent]
-  );
+  /* Table of Contents is derived from the actual rendered Markdown DOM. */
+  const [headings, setHeadings] = useState<
+    Array<{ level: 2 | 3; text: string; id: string }>
+  >([]);
 
   /* Reading progress */
   const [readingProgress, setReadingProgress] = useState(0);
@@ -931,8 +905,7 @@ export default function CurriculumChapterPage() {
     setShowMobileFontControls(false);
     setShowMobileToc(false);
     setReadingProgress(0);
-    setActiveHeading(headings[0]?.id ?? "");
-  }, [subjectId, currentNumber, headings]);
+  }, [subjectId, currentNumber]);
 
   /* Reading progress bar */
   useEffect(() => {
@@ -970,57 +943,104 @@ export default function CurriculumChapterPage() {
     };
   }, [chapterContent, focusMode]);
 
-  /* Active Table of Contents */
-  
-  /* Dynamic Active Table of Contents */
+  /* Reset scroll position for in-app forward navigation, while preserving POP history navigation. */
+  useLayoutEffect(() => {
+    if (navigationType !== "POP") {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+  }, [location.pathname, navigationType]);
+
+  /* Build the TOC from the exact heading elements rendered by ReactMarkdown. */
+  useLayoutEffect(() => {
+    const readingContent = document.querySelector<HTMLElement>(
+      ".chapter-reading-content"
+    );
+
+    if (!readingContent) {
+      setHeadings([]);
+      setActiveHeading("");
+      return;
+    }
+
+    const renderedHeadings = Array.from(
+      readingContent.querySelectorAll<HTMLElement>("h2[id], h3[id]")
+    );
+
+    const nextHeadings = renderedHeadings
+      .filter((element) => element.id)
+      .map((element) => ({
+        level: element.tagName.toLowerCase() === "h2" ? 2 as const : 3 as const,
+        text: cleanHeadingText(element.textContent ?? ""),
+        id: element.id,
+      }));
+
+    setHeadings((current) => {
+      const unchanged =
+        current.length === nextHeadings.length &&
+        current.every(
+          (heading, index) =>
+            heading.id === nextHeadings[index].id &&
+            heading.text === nextHeadings[index].text &&
+            heading.level === nextHeadings[index].level
+        );
+      return unchanged ? current : nextHeadings;
+    });
+
+    setActiveHeading(nextHeadings[0]?.id ?? "");
+  }, [displayedContent, topicSlug]);
+
+  /* Track active TOC heading from document position (single source of truth). */
   useEffect(() => {
     if (!headings.length) {
       setActiveHeading("");
       return;
     }
 
-    const normalizeText = (value: string) =>
-      value
-        .replace(/[`*_~]/g, "")
-        .replace(/\s+/g, " ")
-        .trim()
-        .toLowerCase();
-
-    const renderedHeadings = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        ".chapter-reading-content h2, .chapter-reading-content h3"
-      )
+    const readingContent = document.querySelector<HTMLElement>(
+      ".chapter-reading-content"
     );
 
-    const headingMap = renderedHeadings
-      .map((element) => {
-        const text = normalizeText(element.innerText);
+    if (!readingContent) return;
 
-        const matchingHeading = headings.find(
-          (heading) => normalizeText(heading.text) === text
-        );
+    // Resolve headings inside the reading article itself. Avoid document.getElementById,
+    // which can return a different element when an ID is duplicated elsewhere in the page.
+    const headingElements = Array.from(
+      readingContent.querySelectorAll<HTMLElement>("h2[id], h3[id]")
+    ).map((element) => ({ id: element.id, element }));
 
-        return matchingHeading
-          ? { element, id: matchingHeading.id }
-          : null;
-      })
-      .filter(
-        (
-          item
-        ): item is { element: HTMLElement; id: string } =>
-          item !== null
+    if (!headingElements.length) return;
+
+    let frame = 0;
+
+    // Track headings using document coordinates rather than viewport rectangles.
+    // This keeps the active TOC calculation stable while the page is scrolling.
+    const getDocumentTop = (element: HTMLElement) => {
+      let top = 0;
+      let current: HTMLElement | null = element;
+
+      while (current) {
+        top += current.offsetTop;
+        current = current.offsetParent as HTMLElement | null;
+      }
+
+      return top;
+    };
+
+    const headingPositions = headingElements.map((item) => ({
+      ...item,
+      documentTop: getDocumentTop(item.element),
+    }));
+
+    const syncFromPosition = () => {
+      const activationOffset = Math.min(
+        Math.max(40, Math.round(window.innerHeight * 0.2)),
+        140
       );
+      const activationPosition = window.scrollY + activationOffset;
 
-    if (!headingMap.length) return;
-
-    const updateActiveHeading = () => {
-      const activationPoint = 180;
-      let currentHeading = headingMap[0];
-
-      for (const item of headingMap) {
-        const top = item.element.getBoundingClientRect().top;
-
-        if (top <= activationPoint) {
+      let currentHeading = headingPositions[0];
+      for (const item of headingPositions) {
+        if (item.documentTop <= activationPosition) {
           currentHeading = item;
         } else {
           break;
@@ -1028,26 +1048,36 @@ export default function CurriculumChapterPage() {
       }
 
       setActiveHeading((current) =>
-        current === currentHeading.id
-          ? current
-          : currentHeading.id
+        current === currentHeading.id ? current : currentHeading.id
       );
     };
 
-    updateActiveHeading();
+    const scheduleSync = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        syncFromPosition();
+      });
+    };
 
-    window.addEventListener("scroll", updateActiveHeading, {
-      passive: true,
-    });
+    // Run after the DOM is committed, then keep the state in sync with page scroll.
+    syncFromPosition();
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync);
 
-    window.addEventListener("resize", updateActiveHeading);
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleSync)
+        : null;
+    resizeObserver?.observe(readingContent);
 
     return () => {
-      window.removeEventListener("scroll", updateActiveHeading);
-      window.removeEventListener("resize", updateActiveHeading);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
+      resizeObserver?.disconnect();
     };
-  }, [headings, chapterContent, focusMode]);
-
+  }, [headings, displayedContent, focusMode]);
 
   /* Font size controls */
   const decreaseFontSize = () => {
@@ -1088,7 +1118,7 @@ export default function CurriculumChapterPage() {
     ? `/subjects/${subjectId}/curriculum/chapters`
     : `/subjects/${subjectId}/chapters`;
 
-  /* Unique heading IDs */
+  /* Stable heading IDs shared by the rendered Markdown and the table of contents. */
   const headingIds = new Map<string, number>();
 
   return (
@@ -1323,41 +1353,15 @@ export default function CurriculumChapterPage() {
                       activeHeading === heading.id ? "location" : undefined
                     }
                     onClick={() => {
-                      const normalizeHeading = (value: string) =>
-                        value
-                          .replace(/[`*_~]/g, "")
-                          .replace(/\s+/g, " ")
-                          .trim()
-                          .toLowerCase();
-
-                      const targetText = normalizeHeading(heading.text);
-
-                      const renderedHeadings = Array.from(
-                        document.querySelectorAll<HTMLElement>(
-                          ".chapter-reading-content h2, .chapter-reading-content h3"
-                        )
-                      );
-
-                      const target = renderedHeadings.find(
-                        (element) =>
-                          normalizeHeading(element.innerText) === targetText
-                      );
-
-                      if (!target) {
-                        console.error("Matching TOC heading not found:", {
-                          requested: heading.text,
-                          available: renderedHeadings.map(
-                            (element) => element.innerText
-                          ),
-                        });
-                        return;
-                      }
+                      const target = document.getElementById(heading.id);
+                      if (!target) return;
 
                       setActiveHeading(heading.id);
                       setShowMobileToc(false);
-
                       target.scrollIntoView({
-                        behavior: "smooth",
+                        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                          ? "auto"
+                          : "smooth",
                         block: "start",
                       });
                     }}
@@ -1460,6 +1464,26 @@ export default function CurriculumChapterPage() {
                   },
 
                   div: DirectiveRenderer,
+
+                  pre: ({ children }) => {
+                    const childProps = (children as any)?.props;
+                    if (String(childProps?.className ?? "").includes("language-mermaid")) {
+                      return <>{children}</>;
+                    }
+                    return <pre>{children}</pre>;
+                  },
+
+                  code: ({ className, children, ...props }) => {
+                    const language = /language-(\w+)/.exec(className || "")?.[1];
+                    if (language === "mermaid") {
+                      return <MermaidDiagram chart={String(children).replace(/\n$/, "")} />;
+                    }
+                    return (
+                      <code className={className} {...props}>
+                        {children}
+                      </code>
+                    );
+                  },
 
                   img: ({ src, alt }) => (
                     <figure className="chapter-image">

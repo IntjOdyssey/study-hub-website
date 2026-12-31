@@ -23,7 +23,9 @@
     "remark-directive": "^4.0.0",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
-    "unist-util-visit": "^5.2.0"
+    "unist-util-visit": "^5.2.0",
+    "mathjs": "^14.8.1",
+    "mermaid": "^11.4.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",

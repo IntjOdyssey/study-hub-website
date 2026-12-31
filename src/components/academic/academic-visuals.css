@@ -1,0 +1,53 @@
+.chapter-mermaid,
+.chapter-mathgraph {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 24px 0;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-color, var(--border, #d7dee8));
+  border-radius: 14px;
+  background: var(--card-background, transparent);
+}
+.chapter-mermaid-canvas {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  text-align: center;
+}
+.chapter-mermaid-canvas svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.chapter-mathgraph-title {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+.chapter-mathgraph-expression {
+  margin: 8px 4px 0;
+  color: var(--text-secondary, #64748b);
+  font-size: .9em;
+}
+.chapter-visual-error {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color, #d7dee8);
+  border-radius: 10px;
+  color: var(--text-primary, #334155);
+  background: var(--card-background, transparent);
+}
+@media (max-width: 700px) {
+  .chapter-mermaid,
+  .chapter-mathgraph {
+    padding: 8px 5px;
+    margin: 18px 0;
+    border-radius: 11px;
+  }
+  .chapter-mermaid-canvas {
+    text-align: left;
+  }
+}

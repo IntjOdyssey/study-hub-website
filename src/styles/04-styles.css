@@ -41,10 +41,14 @@
 
 /* Mobile layout */
 @media (max-width: 700px) {
-  .chapter-flowchart--zigzag {
+  .chapter-flowchart--zigzag .chapter-flowchart-steps {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-flow: row;
     gap: 30px;
+  }
+
+  .chapter-flowchart-steps {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   .chapter-flowchart--zigzag .chapter-flowchart-step {
@@ -69,12 +73,16 @@
 
 /* Mobile responsive layout */
 @media (max-width: 700px) {
-  .chapter-flowchart,
-  .chapter-flowchart--horizontal,
-  .chapter-flowchart--zigzag {
+  .chapter-flowchart {
+    padding: 14px;
+  }
+
+  .chapter-flowchart-steps,
+  .chapter-flowchart--horizontal .chapter-flowchart-steps,
+  .chapter-flowchart--vertical .chapter-flowchart-steps,
+  .chapter-flowchart--zigzag .chapter-flowchart-steps {
     grid-template-columns: minmax(0, 1fr);
     gap: 30px;
-    padding: 14px;
   }
 
   .chapter-flowchart-step {
@@ -1013,4 +1021,10 @@
 .flexible-fx-result span {
   font-size: 0.8rem;
   opacity: 0.7;
+}
+
+/* Keep section headings clear of the sticky chapter toolbar after navigation. */
+.chapter-reading-content h2,
+.chapter-reading-content h3 {
+  scroll-margin-top: 104px;
 }
