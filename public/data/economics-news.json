@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2027-01-01T17:30:49.765654+00:00",
-  "latestArticleAt": "2027-01-01T16:56:38+00:00",
+  "fetchedAt": "2027-01-01T23:47:10.212371+00:00",
+  "latestArticleAt": "2027-01-01T17:39:01+00:00",
   "feedStatus": {
     "configured": 11,
     "successful": 10,
@@ -13,80 +13,90 @@
         "status": "ok",
         "articleCount": 30,
         "newestArticleAt": "2027-01-01T13:49:04+00:00",
-        "checkedAt": "2027-01-01T17:30:42.017123+00:00"
+        "checkedAt": "2027-01-01T23:47:03.464752+00:00"
       },
       {
         "name": "Dawn Pakistan",
         "status": "ok",
         "articleCount": 16,
         "newestArticleAt": "2027-01-01T14:17:29+00:00",
-        "checkedAt": "2027-01-01T17:30:42.170445+00:00"
+        "checkedAt": "2027-01-01T23:47:03.577900+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2027-01-01T16:56:38+00:00",
-        "checkedAt": "2027-01-01T17:30:42.283122+00:00"
+        "newestArticleAt": "2027-01-01T17:39:01+00:00",
+        "checkedAt": "2027-01-01T23:47:03.621853+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 25,
-        "newestArticleAt": "2027-01-01T08:06:25+00:00",
-        "checkedAt": "2027-01-01T17:30:42.441933+00:00"
+        "newestArticleAt": "2027-01-01T12:56:02+00:00",
+        "checkedAt": "2027-01-01T23:47:03.706049+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
         "articleCount": 6,
-        "newestArticleAt": "2026-12-29T09:10:51+00:00",
-        "checkedAt": "2027-01-01T17:30:42.555751+00:00"
+        "newestArticleAt": "2027-01-01T10:35:51+00:00",
+        "checkedAt": "2027-01-01T23:47:03.754597+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-30T19:00:00+00:00",
-        "checkedAt": "2027-01-01T17:30:42.684662+00:00"
+        "checkedAt": "2027-01-01T23:47:03.787182+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2027-01-01T17:30:42.782154+00:00"
+        "checkedAt": "2027-01-01T23:47:03.820959+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2027-01-01T17:30:43.553878+00:00"
+        "checkedAt": "2027-01-01T23:47:04.210507+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
         "articleCount": 32,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2027-01-01T17:30:43.972021+00:00"
+        "checkedAt": "2027-01-01T23:47:04.570238+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2027-01-01T17:30:44.340730+00:00"
+        "checkedAt": "2027-01-01T23:47:04.892343+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2027-01-01T17:30:49.579842+00:00"
+        "checkedAt": "2027-01-01T23:47:09.973801+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.brecorder.com/news/40456363/petrol-diesel-prices-to-remain-unchanged-for-next-three-days",
+      "title": "Petrol, diesel prices to remain unchanged for next three days",
+      "summary": "Petrol and diesel prices in Pakistan will remain unchanged from Saturday through Monday, as the Oil and Gas Regulatory Authority (OGRA) did not announce a revised price schedule on Friday. On Thursday, the government increased the price of petrol by Rs2 to Rs308 per litre and decreased the diesel rate by Rs2 to Rs309 per litre, effective for Friday, January 1, 2027. The same rates will remain effective from Saturday,",
+      "link": "https://www.brecorder.com/news/40456363/petrol-diesel-prices-to-remain-unchanged-for-next-three-days",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-01T17:39:01+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
     {
       "id": "https://www.brecorder.com/news/40456362/pakistan-says-islamabad-mou-can-never-be-dead",
       "title": "Pakistan says Islamabad MoU ‘can never be dead’",
@@ -238,6 +248,16 @@
       "region": "Pakistan"
     },
     {
+      "id": "https://tribune.com.pk/story/2648461/govt-keeps-petrol-diesel-prices-unchanged-until-jan-4",
+      "title": "Govt keeps petrol, diesel prices unchanged till Jan 4",
+      "summary": "Petrol would remain available at Rs308 per litre and diesel at Rs309 per litre until Monday",
+      "link": "https://tribune.com.pk/story/2648461/govt-keeps-petrol-diesel-prices-unchanged-until-jan-4",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T12:56:02+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
       "id": "https://www.dawn.com/news/2055227/govt-extends-petrol-pricing-arrangement-to-jan-7-refineries-burden-cut-to-rs1095",
       "title": "Govt extends petrol pricing arrangement to Jan 7, refineries' burden cut to Rs10.95",
       "summary": "ISLAMABAD: Due to a renewed spike in global oil prices , the government has extended until Jan 7 the special arrangement on petrol pricing under which it recovered a partial amount of the petroleum development levy (PDL) from refineries, it emerged on Friday. Last year on Oct 31, the government changed the petrol pricing mechanism by reducing the PDL on locally produced petrol from Rs80 per unit to Rs65.29 per litre.",
@@ -375,6 +395,16 @@
       "source": "Business Recorder",
       "publishedAt": "2027-01-01T10:36:11+00:00",
       "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648458/new-provinces-debate-should-be-about-better-governance-not-political-confrontation-tariq-fazal",
+      "title": "New provinces debate should be about better governance, not political confrontation: Tariq Fazal",
+      "summary": "Chaudhry says discussion should focus on improving security, boosting industry and addressing regional grievances",
+      "link": "https://tribune.com.pk/story/2648458/new-provinces-debate-should-be-about-better-governance-not-political-confrontation-tariq-fazal",
+      "source": "Express Tribune Pakistan",
+      "publishedAt": "2027-01-01T10:35:51+00:00",
+      "category": "Business & Corporate",
       "region": "Pakistan"
     },
     {
@@ -1554,36 +1584,6 @@
       "link": "https://www.brecorder.com/news/40456154/chinas-factory-slump-persists-in-december-as-demand-sags",
       "source": "Business Recorder",
       "publishedAt": "2026-12-31T05:57:13+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456153/palm-set-for-annual-gain-on-el-nino-risks-indonesia-biodiesel-mandate",
-      "title": "Palm set for annual gain on El Niño risks, Indonesia biodiesel mandate",
-      "summary": "KUALA LUMPUR: Malaysian palm oil futures rose slightly on Thursday and were set to end the year higher, rebounding from a decline in 2025, as heightened El Niño risks and Indonesia’s higher biodiesel blending mandate supported prices. The benchmark palm oil contract for March delivery on the Bursa Malaysia Derivatives Exchange gained 13 ringgit, or 0.27%, to 4,793 ringgit ($1,151.19) a metric ton in early trade. The ",
-      "link": "https://www.brecorder.com/news/40456153/palm-set-for-annual-gain-on-el-nino-risks-indonesia-biodiesel-mandate",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T05:52:17+00:00",
-      "category": "Energy & Commodities",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456152/chinas-yuan-poised-for-best-year-since-2020-as-exports-fx-inflows-fuel-gains",
-      "title": "China's yuan poised for best year since 2020 as exports, FX inflows fuel gains",
-      "summary": "SHANGHAI: China’s yuan slipped against the dollar on Thursday but was poised to post its second straight year of gains, marking its strongest yearly performance since 2020. The yuan’s strength this year has been underpinned by robust exports, a large trade surplus and continued conversion of foreign exchange receipts by exporters, despite a buoyant dollar driven by expectations of further US monetary tightening. Mean",
-      "link": "https://www.brecorder.com/news/40456152/chinas-yuan-poised-for-best-year-since-2020-as-exports-fx-inflows-fuel-gains",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T05:46:23+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456151/pakistan-seeks-stronger-trade-investment-links-with-belgium-eu",
-      "title": "Pakistan seeks stronger trade, investment links with Belgium, EU",
-      "summary": "Pakistan should deepen trade engagement with the European Union (EU) to improve market access and diversify exports, Commerce Minister Jam Kamal Khan told the country’s ambassador-designate to Belgium and the EU, Nabeel Munir, the commerce ministry said on Thursday. Congratulating Munir on his new diplomatic assignment, the minister underscored the strategic importance of Pakistan’s trade and economic relations with ",
-      "link": "https://www.brecorder.com/news/40456151/pakistan-seeks-stronger-trade-investment-links-with-belgium-eu",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T05:43:16+00:00",
       "category": "Trade & Exports",
       "region": "Pakistan"
     }
