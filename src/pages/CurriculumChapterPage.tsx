@@ -17,6 +17,7 @@ import LearningActivityPanel from "../components/LearningActivityPanel";
 
 import SimulationRenderer from "../components/simulations/SimulationRenderer";
 import PdfViewer from "../components/simulations/PdfViewer";
+import { DiagramRenderer, FlowchartRenderer } from "../components/InteractiveDiagram";
 
 import {
   getMonetaryChapter,
@@ -529,29 +530,44 @@ function DirectiveRenderer({
     );
   }
 
-  /* Flowchart */
+  /* Mind map — rendered by the shared diagram renderer registry */
+  if (directive === "mindmap") {
+    return (
+      <DiagramRenderer type="mindmap" title={title} subtitle={subtitle}>
+        {children}
+      </DiagramRenderer>
+    );
+  }
+
+  /* Mind map branch */
+  if (directive === "branch") {
+    return (
+      <article className="chapter-mindmap-branch">
+        {title && <h4 className="chapter-mindmap-branch-title">{title}</h4>}
+        <div className="chapter-mindmap-branch-content">{children}</div>
+      </article>
+    );
+  }
+
+  /* Mind map leaf item */
+  if (directive === "leaf") {
+    return <div className="chapter-mindmap-leaf">{title || children}</div>;
+  }
+
+  /* Flowchart — delegated to the Interactive Diagram renderer registry */
   if (directive === "flowchart") {
-    const flowLayout = ["vertical", "horizontal", "zigzag"].includes(
-      layout
-    )
+    const flowLayout = ["vertical", "horizontal", "zigzag", "radial"].includes(layout)
       ? layout
       : "vertical";
 
     return (
-      <section
-        className={`chapter-flowchart chapter-flowchart--${flowLayout}`}
+      <FlowchartRenderer
+        layout={flowLayout}
+        title={title}
+        subtitle={subtitle}
       >
-        {(title || subtitle) && (
-          <header className="chapter-component-header">
-            {title && <h3>{title}</h3>}
-            {subtitle && <p>{subtitle}</p>}
-          </header>
-        )}
-
-        <div className="chapter-flowchart-steps">
-          {children}
-        </div>
-      </section>
+        {children}
+      </FlowchartRenderer>
     );
   }
 

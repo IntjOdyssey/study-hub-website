@@ -79,7 +79,7 @@ Suppose an increase in consumer demand creates excess demand in a market.
 
 The resulting adjustment may occur through successive changes in market prices.
 
-::::flowchart
+::::flowchart{layout="zigzag" title="Market Equilibrium Adjustment"}
 :::step
 **Initial Equilibrium**
 
@@ -101,7 +101,6 @@ Sellers increase prices in response to excess demand.
 The market gradually approaches a new equilibrium position.
 :::
 ::::
-
 The dynamic approach explains the adjustment process between the initial and new equilibrium positions rather than simply comparing their values.
 
 ### Time in Dynamics: Continuous vs. Discrete

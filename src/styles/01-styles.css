@@ -1007,7 +1007,7 @@
 .chapter-callout {
   position: relative;
   margin: 24px 0;
-  padding: 22px 24px;
+  padding: 10px 24px;
   border-left: 4px solid;
   border-radius: 8px;
   background: var(--card-background, #f8fafc);

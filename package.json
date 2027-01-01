@@ -25,7 +25,8 @@
     "remark-math": "^6.0.0",
     "unist-util-visit": "^5.2.0",
     "mathjs": "^14.8.1",
-    "mermaid": "^11.4.1"
+    "mermaid": "^11.4.1",
+    "mind-elixir": "^6.0.3"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",

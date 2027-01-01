@@ -395,7 +395,7 @@
 }
 
 .chapter-reading-content p {
-  margin: 0 0 18px;
+  margin: 0 0 5px;
 }
 
 .chapter-reading-content strong {
@@ -429,27 +429,78 @@
   color: #c4d3f3;
 }
 
+/* Modern, theme-aware academic tables */
 .chapter-reading-content table {
   width: 100%;
-  margin: 22px 0;
-  border-collapse: collapse;
+  min-width: 100%;
+  margin: 18px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  border-spacing: 0;
+  border-collapse: separate;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
   font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+}
+
+.chapter-reading-content thead {
+  background: color-mix(in srgb, var(--primary) 11%, var(--surface-secondary));
 }
 
 .chapter-reading-content th,
 .chapter-reading-content td {
-  padding: 12px 14px;
-  border: 1px solid rgba(130, 165, 255, 0.17);
+  padding: 13px 15px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
   text-align: left;
+  vertical-align: middle;
 }
 
 .chapter-reading-content th {
-  background: rgba(100, 140, 255, 0.12);
-  color: #e5edff;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .045em;
+  line-height: 1.5;
 }
 
-.chapter-reading-content tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.025);
+.chapter-reading-content td {
+  color: var(--text-secondary);
+}
+
+.chapter-reading-content tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--primary) 3.5%, var(--surface));
+}
+
+.chapter-reading-content tbody tr {
+  transition: background-color .18s ease;
+}
+
+.chapter-reading-content tbody tr:hover {
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
+.chapter-reading-content tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.chapter-reading-content th:first-child,
+.chapter-reading-content td:first-child {
+  padding-left: 17px;
+}
+
+.chapter-reading-content th:last-child,
+.chapter-reading-content td:last-child {
+  padding-right: 17px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-reading-content tbody tr {
+    transition: none;
+  }
 }
 
 .chapter-reading-content code {
@@ -588,8 +639,12 @@
   text-align: right;
 }
 
-/* TABLET */
+/* =========================================
+   CHAPTER READING — CONSOLIDATED RESPONSIVE STYLES
+   All chapter reader breakpoints live in this file.
+========================================= */
 
+/* Tablet and smaller laptops */
 @media (max-width: 1100px) {
   .chapter-reading-layout {
     grid-template-columns: 190px minmax(0, 1fr);
@@ -608,67 +663,290 @@
   }
 }
 
-/* MOBILE */
-
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .chapter-reading-page {
-    width: min(100% - 28px, 600px);
-    padding-top: 22px;
+    width: calc(100% - 36px);
   }
 
   .chapter-reading-header {
-    padding: 25px 22px;
+    padding: 28px;
+  }
+
+  .chapter-reading-content,
+  .chapter-reading-sidebar {
+    min-width: 0;
+  }
+
+  .chapter-reading-content table {
+    width: 100%;
+    min-width: 100%;
+    table-layout: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .chapter-reading-page {
+    width: min(100% - 28px, 600px);
+    padding-top: 20px;
+    padding-bottom: 48px;
+  }
+
+  .chapter-reading-back {
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+
+  .chapter-reading-header {
+    padding: 23px 19px;
+    margin-bottom: 20px;
     border-radius: 15px;
   }
 
-  .chapter-reading-header h1 {
-    font-size: 27px;
+  .chapter-reading-header > span {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
   }
 
-  .chapter-reading-layout {
-    grid-template-columns: 1fr;
+  .chapter-reading-header h1 {
+    font-size: clamp(23px, 6vw, 29px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .chapter-reading-header p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .chapter-reading-layout,
+  .chapter-reading-layout.chapter-width-narrow,
+  .chapter-reading-layout.chapter-width-comfortable,
+  .chapter-reading-layout.chapter-width-wide {
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
   .chapter-reading-sidebar {
     position: static;
+    width: 100%;
     max-height: 260px;
+    padding: 17px 15px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
   }
 
-  .chapter-reading-right {
-    grid-column: auto;
+  .chapter-reading-sidebar h3 {
+    margin-bottom: 12px;
+  }
+
+  .chapter-toc {
+    gap: 3px;
+  }
+
+  .chapter-toc-link {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  .chapter-toc-link.nested {
+    padding-left: 19px;
+    font-size: 10px;
+  }
+
+  .chapter-reading-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 18px;
+    padding: 13px;
+  }
+
+  .chapter-toolbar-group {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chapter-toolbar-label {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .chapter-toolbar-divider {
+    display: none;
+  }
+
+  .chapter-focus-button {
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
   }
 
   .chapter-reading-content {
-    padding: 24px 19px;
+    width: 100%;
+    min-width: 0;
+    min-height: 300px;
+    padding: 22px 17px;
+    border-radius: 14px;
     font-size: 14px;
+    line-height: 1.8;
   }
 
   .chapter-reading-content h2 {
-    font-size: 22px;
+    margin-top: 30px;
+    font-size: 21px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
   .chapter-reading-content h3 {
+    margin-top: 23px;
     font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+
+  .chapter-reading-content p,
+  .chapter-reading-content li {
+    overflow-wrap: anywhere;
+  }
+
+  .chapter-reading-content table {
+    display: table;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 16px 0 20px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .chapter-reading-content th,
+  .chapter-reading-content td {
+    min-width: 105px;
+    padding: 10px 12px;
+  }
+
+  .chapter-reading-content .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 12px 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chapter-reading-content pre {
+    max-width: 100%;
+    padding: 13px;
+    font-size: 12px;
+  }
+
+  .chapter-reading-content blockquote {
+    margin: 19px 0;
+    padding: 13px 15px;
   }
 
   .chapter-key-topics {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .chapter-navigation {
     flex-direction: column;
+    gap: 11px;
   }
 
-  .chapter-nav-link {
+  .chapter-nav-link,
+  .chapter-nav-link.next {
+    width: 100%;
     max-width: 100%;
+    margin-left: 0;
+    padding: 15px;
+    text-align: left;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 420px) {
+  .chapter-reading-page {
+    width: calc(100% - 22px);
+  }
+
+  .chapter-reading-header {
+    padding: 20px 16px;
+  }
+
+  .chapter-reading-header h1 {
+    font-size: 23px;
+  }
+
+  .chapter-reading-content {
+    padding: 19px 14px;
+  }
+
+  .chapter-reading-content h2 {
+    font-size: 19px;
+  }
+
+  .chapter-reading-content h3 {
+    font-size: 16px;
+  }
+
+  .chapter-reading-toolbar {
+    align-items: stretch;
+    padding: 11px;
+  }
+
+  .chapter-toolbar-group {
+    gap: 6px;
+  }
+
+  .chapter-toolbar-label {
     width: 100%;
   }
 
-  .chapter-nav-link.next {
-    margin-left: 0;
+  .chapter-reading-sidebar {
+    max-height: 210px;
+  }
+
+  .chapter-reading-content table {
+    table-layout: auto;
   }
 }
+
+@media (max-width: 350px) {
+  .chapter-reading-page {
+    width: calc(100% - 18px);
+  }
+
+  .chapter-reading-header h1 {
+    font-size: 21px;
+  }
+
+  .chapter-reading-content {
+    padding: 17px 12px;
+  }
+
+  .chapter-reading-content h2 {
+    font-size: 18px;
+  }
+
+  .chapter-reading-content table {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-reading-content tbody tr {
+    transition: none;
+  }
+}
+
 /* =========================================
    CHAPTER READING PROGRESS BAR
 ========================================= */
@@ -914,69 +1192,6 @@
 .chapter-focus-mode .chapter-navigation {
   max-width: 100%;
 }
-
-/* Smooth heading navigation */
-.chapter-reading-content h2,
-.chapter-reading-content h3 {
-  scroll-margin-top: 28px;
-}
-
-/* Mobile toolbar */
-@media (max-width: 700px) {
-  .chapter-reading-toolbar {
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .chapter-toolbar-group {
-    flex-wrap: wrap;
-  }
-
-  .chapter-toolbar-divider {
-    display: none;
-  }
-
-  .chapter-focus-button {
-    margin-left: 0;
-  }
-
-  .chapter-reading-layout.chapter-width-narrow,
-  .chapter-reading-layout.chapter-width-comfortable,
-  .chapter-reading-layout.chapter-width-wide {
-    grid-template-columns: 1fr;
-  }
-
-  .chapter-width-narrow .chapter-reading-content,
-  .chapter-width-comfortable .chapter-reading-content,
-  .chapter-width-wide .chapter-reading-content {
-    max-width: 100%;
-  }
-
-  .chapter-reading-toolbar {
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 420px) {
-  .chapter-toolbar-label {
-    width: 100%;
-  }
-
-  .chapter-reading-toolbar {
-    align-items: stretch;
-  }
-
-  .chapter-toolbar-group {
-    width: 100%;
-  }
-
-  .chapter-focus-button {
-    width: 100%;
-  }
-}
-
-/* Desktop: mobile menu button hidden */
-
 
 /* =========================================
    PHASE 1 — CHAPTER LEARNING ROADMAP

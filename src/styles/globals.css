@@ -61,6 +61,90 @@
     0 8px 30px rgba(0, 0, 0, 0.20);
 }
 
+/* =========================================
+   FLOWCHART — SAME APPEARANCE IN BOTH THEMES
+========================================= */
+
+:root .chapter-flowchart {
+  --flowchart-card: #151f32;
+  --flowchart-text: #edf1fb;
+  --flowchart-accent: #7185f5;
+  --flowchart-accent-soft: #202c49;
+
+
+  border-color: #29364d;
+  color: #edf1fb;
+}
+
+:root .chapter-flowchart .chapter-flowchart-step {
+  background: #151f32;
+  color: #edf1fb;
+  border-color: #354461;
+  border-left-color: #7185f5;
+}
+
+:root .chapter-flowchart .chapter-flowchart-step-title,
+:root .chapter-flowchart .chapter-flowchart-step-content,
+:root .chapter-flowchart .chapter-flowchart-step-content p {
+  color: #edf1fb !important;
+  opacity: 1;
+}
+
+:root .chapter-flowchart .chapter-component-header h3,
+:root .chapter-flowchart .chapter-component-header p {
+  color: #edf1fb;
+}
+
+
+/* =========================================
+   ACADEMIC TABLE — SAME IN BOTH THEMES
+========================================= */
+
+:root {
+  --academic-table-bg: #111c31;
+  --academic-table-header: #202e4b;
+  --academic-table-row-alt: #17243a;
+  --academic-table-text: #dce5f5;
+  --academic-table-heading: #f1f5ff;
+  --academic-table-border: #293956;
+}
+
+.chapter-reading-content table {
+  background: var(--academic-table-bg) !important;
+  color: var(--academic-table-text) !important;
+  border-color: var(--academic-table-border) !important;
+}
+
+.chapter-reading-content th {
+  background: var(--academic-table-header) !important;
+  color: var(--academic-table-heading) !important;
+  border-color: var(--academic-table-border) !important;
+}
+
+.chapter-reading-content td {
+  background: var(--academic-table-bg) !important;
+  color: var(--academic-table-text) !important;
+  border-color: var(--academic-table-border) !important;
+}
+
+.chapter-reading-content tbody tr:nth-child(even) td {
+  background: var(--academic-table-row-alt) !important;
+}
+
+/* Academic table — restore row hover effect */
+
+.chapter-reading-content tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.chapter-reading-content tbody tr:hover td {
+  background: #293956 !important;
+  color: #ffffff !important;
+  cursor: pointer;
+}
+
+
+
 /* RESET */
 
 * {

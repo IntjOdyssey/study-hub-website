@@ -1,117 +1,4 @@
-.chapter-flowchart--zigzag
-.chapter-flowchart-step:nth-child(4n + 1)::after {
-  content: "→";
-  right: -23px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-/* Down arrow after second step */
-.chapter-flowchart--zigzag
-.chapter-flowchart-step:nth-child(4n + 2)::after {
-  content: "↓";
-  left: 50%;
-  bottom: -27px;
-  transform: translateX(-50%);
-}
-
-/* Left arrow */
-.chapter-flowchart--zigzag
-.chapter-flowchart-step:nth-child(4n + 3)::after {
-  content: "←";
-  left: -23px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-/* Down arrow after fourth step */
-.chapter-flowchart--zigzag
-.chapter-flowchart-step:nth-child(4n + 4)::after {
-  content: "↓";
-  left: 50%;
-  bottom: -27px;
-  transform: translateX(-50%);
-}
-
-/* Never show an arrow after the final step */
-.chapter-flowchart--zigzag
-.chapter-flowchart-step:last-child::after {
-  content: none !important;
-}
-
-/* Mobile layout */
-@media (max-width: 700px) {
-  .chapter-flowchart--zigzag .chapter-flowchart-steps {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-flow: row;
-    gap: 30px;
-  }
-
-  .chapter-flowchart-steps {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  .chapter-flowchart--zigzag .chapter-flowchart-step {
-    grid-column: 1 !important;
-  }
-
-  .chapter-flowchart--zigzag
-  .chapter-flowchart-step:not(:last-child)::after {
-    content: "↓";
-    left: 50%;
-    right: auto;
-    top: auto;
-    bottom: -27px;
-    transform: translateX(-50%);
-  }
-
-  .chapter-flowchart--zigzag
-  .chapter-flowchart-step:last-child::after {
-    content: none !important;
-  }
-}
-
-/* Mobile responsive layout */
-@media (max-width: 700px) {
-  .chapter-flowchart {
-    padding: 14px;
-  }
-
-  .chapter-flowchart-steps,
-  .chapter-flowchart--horizontal .chapter-flowchart-steps,
-  .chapter-flowchart--vertical .chapter-flowchart-steps,
-  .chapter-flowchart--zigzag .chapter-flowchart-steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-  }
-
-  .chapter-flowchart-step {
-    grid-column: 1 !important;
-  }
-
-  .chapter-flowchart-step:not(:last-child)::after {
-    content: "↓" !important;
-    left: 50% !important;
-    right: auto !important;
-    top: auto !important;
-    bottom: -27px !important;
-    transform: translateX(-50%) !important;
-  }
-}
-
-.chapter-flowchart-step {
-  position: relative;
-  z-index: 1;
-}
-
-.chapter-flowchart-step-content {
-  line-height: 1.65;
-}
-
-.chapter-flowchart-step-title {
-  display: block;
-}
-
+/* Flowchart layout and arrow rules are centralized in 03-styles.css. */
 
 /* =========================================
    MODERN COMPARISON COMPONENT
@@ -152,7 +39,7 @@
   margin: 0;
   font-size: clamp(1.3rem, 2.5vw, 1.8rem);
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1;
   color: inherit;
 }
 
@@ -160,7 +47,7 @@
   margin: 9px 0 0;
   color: var(--text-secondary, #9299aa);
   font-size: 0.94rem;
-  line-height: 1.6;
+  line-height: 1;
 }
 
 /* Two-card grid */
@@ -183,8 +70,6 @@
   border: 1px solid var(--comparison-border);
   border-top: 3px solid var(--card-accent);
   border-radius: 15px;
-
-  background: var(--surface, transparent);
   color: inherit;
 
   transition:
@@ -247,7 +132,7 @@
 .chapter-comparison-card-content {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 1px;
 }
 
 .chapter-comparison-card-content p {
