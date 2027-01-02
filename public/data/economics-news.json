@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2027-01-01T23:47:10.212371+00:00",
-  "latestArticleAt": "2027-01-01T17:39:01+00:00",
+  "fetchedAt": "2027-01-02T06:34:07.650559+00:00",
+  "latestArticleAt": "2027-01-02T06:08:56+00:00",
   "feedStatus": {
     "configured": 11,
     "successful": 10,
@@ -12,81 +12,531 @@
         "name": "Dawn Business",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2027-01-01T13:49:04+00:00",
-        "checkedAt": "2027-01-01T23:47:03.464752+00:00"
+        "newestArticleAt": "2027-01-02T04:23:04+00:00",
+        "checkedAt": "2027-01-02T06:33:56.232945+00:00"
       },
       {
         "name": "Dawn Pakistan",
         "status": "ok",
-        "articleCount": 16,
-        "newestArticleAt": "2027-01-01T14:17:29+00:00",
-        "checkedAt": "2027-01-01T23:47:03.577900+00:00"
+        "articleCount": 11,
+        "newestArticleAt": "2027-01-02T06:08:56+00:00",
+        "checkedAt": "2027-01-02T06:33:56.344765+00:00"
       },
       {
         "name": "Business Recorder",
         "status": "ok",
         "articleCount": 30,
-        "newestArticleAt": "2027-01-01T17:39:01+00:00",
-        "checkedAt": "2027-01-01T23:47:03.621853+00:00"
+        "newestArticleAt": "2027-01-02T05:49:01+00:00",
+        "checkedAt": "2027-01-02T06:33:56.389984+00:00"
       },
       {
         "name": "Express Tribune Business",
         "status": "ok",
         "articleCount": 25,
-        "newestArticleAt": "2027-01-01T12:56:02+00:00",
-        "checkedAt": "2027-01-01T23:47:03.706049+00:00"
+        "newestArticleAt": "2027-01-01T16:24:38+00:00",
+        "checkedAt": "2027-01-02T06:33:56.461428+00:00"
       },
       {
         "name": "Express Tribune Pakistan",
         "status": "ok",
         "articleCount": 6,
-        "newestArticleAt": "2027-01-01T10:35:51+00:00",
-        "checkedAt": "2027-01-01T23:47:03.754597+00:00"
+        "newestArticleAt": "2027-01-01T16:56:50+00:00",
+        "checkedAt": "2027-01-02T06:33:56.676199+00:00"
       },
       {
         "name": "Federal Reserve",
         "status": "ok",
         "articleCount": 14,
         "newestArticleAt": "2026-12-30T19:00:00+00:00",
-        "checkedAt": "2027-01-01T23:47:03.787182+00:00"
+        "checkedAt": "2027-01-02T06:33:56.710831+00:00"
       },
       {
         "name": "European Central Bank",
         "status": "ok",
         "articleCount": 8,
         "newestArticleAt": "2026-12-21T11:00:00+00:00",
-        "checkedAt": "2027-01-01T23:47:03.820959+00:00"
+        "checkedAt": "2027-01-02T06:33:56.752210+00:00"
       },
       {
         "name": "Bank for International Settlements",
         "status": "ok",
         "articleCount": 6,
         "newestArticleAt": "2026-12-18T00:00:00+00:00",
-        "checkedAt": "2027-01-01T23:47:04.210507+00:00"
+        "checkedAt": "2027-01-02T06:33:57.130455+00:00"
       },
       {
         "name": "Bank of Japan",
         "status": "ok",
-        "articleCount": 32,
+        "articleCount": 31,
         "newestArticleAt": "2026-12-27T23:50:00+00:00",
-        "checkedAt": "2027-01-01T23:47:04.570238+00:00"
+        "checkedAt": "2027-01-02T06:33:57.505838+00:00"
       },
       {
         "name": "International Monetary Fund",
         "status": "failed",
         "error": "HTTP Error 404: Not Found",
-        "checkedAt": "2027-01-01T23:47:04.892343+00:00"
+        "checkedAt": "2027-01-02T06:33:57.826029+00:00"
       },
       {
         "name": "NBER Working Papers",
         "status": "ok",
         "articleCount": 12,
         "newestArticleAt": null,
-        "checkedAt": "2027-01-01T23:47:09.973801+00:00"
+        "checkedAt": "2027-01-02T06:34:07.476339+00:00"
       }
     ]
   },
   "articles": [
+    {
+      "id": "https://www.dawn.com/news/2055284/food-department-foils-bid-to-smuggle-36-tonnes-of-flour-from-punjab-to-kp",
+      "title": "Food department foils bid to smuggle 36 tonnes of flour from Punjab to KP",
+      "summary": "TAXILA: The food department in Attock intensified its crackdown on the illegal transportation of subsidised flour from Punjab to Khyber Pakhtunkhwa (KP), intercepting two flour-laden vehicles carrying 36 metric tonnes of wheat flour and initiating strict punitive action against the mills involved. District Food Controller Attock Shams Abbas, while briefing newsmen at Burhan interchange on Friday, said that two consig",
+      "link": "https://www.dawn.com/news/2055284/food-department-foils-bid-to-smuggle-36-tonnes-of-flour-from-punjab-to-kp",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2027-01-02T06:08:56+00:00",
+      "category": "Agriculture & Food",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456447/us-restricts-chinas-access-to-ai-chips-following-nvidia-scandal",
+      "title": "US restricts China's access to AI chips following Nvidia scandal",
+      "summary": "US President Donald Trump allowed sweeping legislation tightening curbs on Chinese access to advanced US chip technology to become law on Saturday without his signature, risking renewed trade tensions between the world’s two biggest economies. Trump neither signed nor vetoed the legislation before the January 1 deadline, allowing it to become law. Congress unanimously passed the bill in December, following the scanda",
+      "link": "https://www.brecorder.com/news/40456447/us-restricts-chinas-access-to-ai-chips-following-nvidia-scandal",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T05:49:01+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055293/amid-rising-flour-prices-kp-punjab-to-reactivate-digital-permit-tracking-system",
+      "title": "Amid rising flour prices, KP, Punjab to reactivate digital permit tracking system",
+      "summary": "PESHAWAR: The Khyber Pakhtunkhwa and Punjab food departments have agreed to reactivate a QR code-based permit tracking system to give KP real-time visibility of flour movement amid skyrocketing flour prices across the province. The decision, according to official sources, was made at a Zoom meeting on Dec 30. The meeting was attended by officials, including KP food secretary Sharif Hussain, Punjab food security secre",
+      "link": "https://www.dawn.com/news/2055293/amid-rising-flour-prices-kp-punjab-to-reactivate-digital-permit-tracking-system",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2027-01-02T05:45:51+00:00",
+      "category": "Agriculture & Food",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456446/renewed-attacks-on-iran-put-fresh-upward-pressure-on-oil-prices",
+      "title": "Renewed attacks on Iran put fresh upward pressure on oil prices",
+      "summary": "SINGAPORE: US and Israeli airstrikes on Iran mark a major escalation in the 10-month-old war, putting fresh upward pressure on oil prices after their surge in 2026, with markets closely watching for any Iranian attacks on regional energy infrastructure. West Texas Intermediate crude futures jumped nearly 8% in weekend trading on brokerage IG’s platform, data on its website showed. “The strike on Iran broke the state ",
+      "link": "https://www.brecorder.com/news/40456446/renewed-attacks-on-iran-put-fresh-upward-pressure-on-oil-prices",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T05:40:34+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055304/provincial-development-working-party-okays-over-rs167bn-uplift-schemes-in-punjab",
+      "title": "Provincial Development Working Party okays over Rs167bn uplift schemes in Punjab",
+      "summary": "LAHORE: The Provincial Development Working Party (PDWP) on Friday approved seven development schemes with an estimated cost of Rs167.332 billion and three position papers from different sectors. The PDWP’s 18th meeting, held at Planning and Development (P&D) Board, approved development of the Mass Transit System in Gujranwala (ongoing/revised) with an estimated cost of Rs62.738bn; establishment of a shrimp estate wit",
+      "link": "https://www.dawn.com/news/2055304/provincial-development-working-party-okays-over-rs167bn-uplift-schemes-in-punjab",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2027-01-02T05:36:32+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456445/at-least-10-killed-in-strikes-on-iraqs-popular-mobilisation-forces",
+      "title": "At least 10 killed in strikes on Iraq's Popular Mobilisation Forces",
+      "summary": "At least 10 people were killed and another 10 wounded in strikes on Iraq’s Popular Mobilisation Forces early on Saturday, the PMF said, after the US and Israel launched fresh attacks on Iran. The PMF, an umbrella grouping of armed factions that forms part of Iraq’s state security apparatus, said earlier on Saturday that one of the attacks targeted the Chief of Staff headquarters of the PMF in Baghdad’s Green Zone. It",
+      "link": "https://www.brecorder.com/news/40456445/at-least-10-killed-in-strikes-on-iraqs-popular-mobilisation-forces",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T05:34:57+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055308/development-work-accelerated-in-lahores-walled-city-areas-before-basant",
+      "title": "Development work accelerated in Lahore's Walled City areas before Basant",
+      "summary": "LAHORE: The government has accelerated work on the construction of parking plazas, shops, facade improvements and removal of encroachments at Mochi, Texali and Sheranwala gates and bazaars ahead of Basant . The government agencies, including the Walled City of Lahore Authority, communication and works, Lesco and others, have been asked to finish all works especially at the Mochi Gate and Bazaar within shortest possib",
+      "link": "https://www.dawn.com/news/2055308/development-work-accelerated-in-lahores-walled-city-areas-before-basant",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2027-01-02T05:29:56+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456444/irans-effort-to-weaponize-fentanyl-started-after-february-us-israeli-attacks-sources-say",
+      "title": "Iran's effort to weaponize fentanyl started after February US-Israeli attacks, sources say",
+      "summary": "US President Donald Trump sought to justify a major new round of airstrikes against Iran on Friday, alleging a range of threats from the country, including an effort to weaponize the powerful synthetic opioid fentanyl. That effort, which aims to find a way to disperse the drug from the air, started after the US and Israel launched the war on Iran in February, two people familiar with US intelligence reporting told Re",
+      "link": "https://www.brecorder.com/news/40456444/irans-effort-to-weaponize-fentanyl-started-after-february-us-israeli-attacks-sources-say",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T05:28:45+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055314/pilot-project-launched-in-lahore-tandoors-to-get-subsidised-flour-to-sell-affordable-roti",
+      "title": "Pilot project launched in Lahore: Tandoors to get subsidised flour to sell affordable roti",
+      "summary": "LAHORE: The Punjab Food Department has launched a pilot project in the provincial metropolis to ensure the availability of affordable roti and naan for the public by providing subsidised wheat flour and maida (fine flour) to registered tandoor owners. Food Department Director General Saif Anwar Jappa says that 50,000 wheat flour bags, each weighing 10kg, will be supplied per day to the registered tandoor owners under",
+      "link": "https://www.dawn.com/news/2055314/pilot-project-launched-in-lahore-tandoors-to-get-subsidised-flour-to-sell-affordable-roti",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2027-01-02T05:23:18+00:00",
+      "category": "Agriculture & Food",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456443/dubai-airport-says-some-flights-are-delayed-or-cancelled",
+      "title": "Dubai airport says some flights are delayed or cancelled",
+      "summary": "CAIRO: Dubai International Airport said early on Saturday that some flights had been delayed or cancelled following the temporary partial closure of the United Arab Emirates’ airspace“amid evolving regional developments“. The US and Israel launched airstrikes on Iran on Friday, marking a major resumption of military hostilities in the 10-month-old war after months of deadlocked talks over Iran’s nuclear program and t",
+      "link": "https://www.brecorder.com/news/40456443/dubai-airport-says-some-flights-are-delayed-or-cancelled",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T05:19:45+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456442/saudi-arabia-says-it-intercepts-five-missiles-launched-from-iran-reserves-right-to-respond",
+      "title": "Saudi Arabia says it intercepts five missiles launched from Iran, reserves right to respond",
+      "summary": "Saudi Arabia’s defence ministry said on Saturday it intercepted and ​destroyed five ballistic missiles launched from Iran ‌toward the Al Kharj governorate, southeast of the capital Riyadh, as hostilities between the United States ​and Israel and Iran spilled across the ​region . The ministry’s spokesperson said in a ⁠separate statement that the Iranian attack was ​a flagrant violation of international law, adding ​th",
+      "link": "https://www.brecorder.com/news/40456442/saudi-arabia-says-it-intercepts-five-missiles-launched-from-iran-reserves-right-to-respond",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T05:11:42+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055454/chinese-firm-warns-it-may-close-donkey-meat-processing-plant-in-gwadar-due-to-export-restrictions",
+      "title": "Chinese firm warns it may close donkey-meat processing plant in Gwadar due to export restrictions",
+      "summary": "File photo.",
+      "link": "https://www.dawn.com/news/2055454/chinese-firm-warns-it-may-close-donkey-meat-processing-plant-in-gwadar-due-to-export-restrictions",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2027-01-02T05:06:55+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456440/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-in-fighting",
+      "title": "US, Israel launch new airstrikes against Iran after months-long lull in fighting",
+      "summary": "The US and Israel struck targets in Iran on Friday, a major resumption of military hostilities after months of deadlocked talks over the Strait of Hormuz and Tehran’s nuclear program. “This evening, the United States struck the Islamic Republic of Iran in a missile, aerial, and drone attack, the likes of which has rarely been seen in the Modern Day Military Era,” US President Donald Trump announced in a social media ",
+      "link": "https://www.brecorder.com/news/40456440/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-in-fighting",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T05:04:33+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055271/power-shutdown-at-hub-station-to-affect-karachis-water-supply-tomorrow",
+      "title": "Power shutdown at Hub station to affect Karachi's water supply tomorrow",
+      "summary": "KARACHI: Water supply to Orangi and Metroville will be partially affected on Sunday (tomorrow) due to a 10-hour power suspension at the Hub Pumping Station for K-Electric’s annual maintenance work. A spokesperson for the Karachi Water and Sewerage Corporation (KWSC) said electricity supply to the pumping station would remain suspended from 10am to 8pm, resulting in an estimated shortfall of 50 million gallons per day",
+      "link": "https://www.dawn.com/news/2055271/power-shutdown-at-hub-station-to-affect-karachis-water-supply-tomorrow",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2027-01-02T04:34:00+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055328/record-rs1069tr-dividends-despite-market-fall",
+      "title": "Record Rs1.069tr dividends despite market fall",
+      "summary": "KARACHI: Companies listed on the Pakistan Stock Exchange (PSX) distributed a record Rs1.069 trillion in cash dividends to their shareholders in calendar year 2026, the highest annual payout in at least a decade, according to data compiled by Zakheera.com . Replying to a query from Dawn about record cash dividends despite the PSX witnessing a 3.3pc contraction in the outgoing calendar year, which ended its three-year ",
+      "link": "https://www.dawn.com/news/2055328/record-rs1069tr-dividends-despite-market-fall",
+      "source": "Dawn Business",
+      "publishedAt": "2027-01-02T04:23:04+00:00",
+      "category": "Financial Markets",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055444/fpcci-plans-rs500m-think-tank-to-promote-economic-research-formulate-policy-recommendations",
+      "title": "FPCCI plans Rs500m think tank to promote economic research, formulate policy recommendations",
+      "summary": "Industrial structures stand as the sun rises amid smog and air pollution in the early morning in Karachi on November 19, 2026. — Reuters",
+      "link": "https://www.dawn.com/news/2055444/fpcci-plans-rs500m-think-tank-to-promote-economic-research-formulate-policy-recommendations",
+      "source": "Dawn Business",
+      "publishedAt": "2027-01-02T04:18:30+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055319/hamza-shehbazs-courtesy-call-on-chaudhry-shujaat-spurs-speculations",
+      "title": "Hamza Shehbaz's courtesy call on Chaudhry Shujaat spurs speculations",
+      "summary": "PML-N’s Hamza Shahbaz meets PML-Q President Chaudhry Shujaat and his sons, including Salik Hussain (not in the picture). Shujaat’s support for Hamza had made his short stint as the chief minister possible in 2022. LAHORE: Prime Minister Shehbaz Sharif’s son Hamza Shahbaz has reached out to PML-Q head Chaudhry Shujaat Hussain, meeting him and his two sons at a time when his cousin, Chief Minister Maryam Nawaz, is embr",
+      "link": "https://www.dawn.com/news/2055319/hamza-shehbazs-courtesy-call-on-chaudhry-shujaat-spurs-speculations",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2027-01-02T04:13:36+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456359/pakistans-inflation-in-2026-when-cost-of-living-refused-to-come-down",
+      "title": "Pakistan’s inflation in 2026: when cost of living refused to come down",
+      "summary": "As Pakistan enters 2027, the economy finds itself at a crossroads between signs of stabilisation and the persistent burden of high living costs. While inflation has eased from its previous peaks, the slowdown in price increases has yet to translate into meaningful relief for millions of households, for whom everyday essentials remain expensive and household budgets continue to feel the squeeze. For millions of Pakist",
+      "link": "https://www.brecorder.com/news/40456359/pakistans-inflation-in-2026-when-cost-of-living-refused-to-come-down",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T03:48:39+00:00",
+      "category": "Inflation & Prices",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055333/nepra-okays-11-paisa-hike-in-base-tariff",
+      "title": "Nepra okays 11-paisa hike in base tariff",
+      "summary": "ISLAMABAD: The National Electric Power Regulatory Authority (Nepra) on Friday approved a slightly higher consumer-end base tariff of about Rs33.49 per unit to help 11 distribution companies (Discos) meet their Rs3.349 trillion revenue requirement for calendar year 2027. Effective from Jan 1 to Dec 31, following the government’s formal consent, the average base tariff of Rs33.49 per unit for CY27 is about 11 paise hig",
+      "link": "https://www.dawn.com/news/2055333/nepra-okays-11-paisa-hike-in-base-tariff",
+      "source": "Dawn Business",
+      "publishedAt": "2027-01-02T03:03:07+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055330/trade-gap-widens-1827pc",
+      "title": "Trade gap widens 18.27pc",
+      "summary": "ISLAMABAD: Pakistan’s trade deficit widened 18.27 per cent to $22.84 billion in the first half of the current fiscal year, compared to $19.32bn in the same period last year, driven by a sharp rise in imports that outpaced export growth. The trade gap has been steadily expanding in recent months due to rising import bills, data from the Pakistan Bureau of Statistics (PBS) showed on Friday. On a monthly basis, the trad",
+      "link": "https://www.dawn.com/news/2055330/trade-gap-widens-1827pc",
+      "source": "Dawn Business",
+      "publishedAt": "2027-01-02T03:03:07+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055329/sbp-warns-against-forex-netting",
+      "title": "SBP warns against forex netting",
+      "summary": "KARACHI: The State Bank of Pakistan (SBP) said that some domestic entities, in coordination with certain tie-ups or overseas correspondent entities (OCEs) of authorised dealers (ADs), have been attempting to bypass the legal channel for foreign exchange transactions. The SBP said these entities are facilitating residents receiving payments from, or making payments to, non-residents abroad without corresponding cross-",
+      "link": "https://www.dawn.com/news/2055329/sbp-warns-against-forex-netting",
+      "source": "Dawn Business",
+      "publishedAt": "2027-01-02T03:03:07+00:00",
+      "category": "Banking & Finance",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055347/fia-claims-success-as-illegal-entries-to-eu-drop-64pc",
+      "title": "FIA claims success as illegal entries to EU drop 64pc",
+      "summary": "ISLAMABAD: The Federal Investigation Agency (FIA) completed inquiries into 72,074 complaints in 2026, cleared years-old pendency, and arrested 12,508 suspects, as illegal entries into the European Union fell by 64 per cent, the agency claimed on Wednesday. In its year-end performance report, the FIA said 2026 was a year of reforms and restructuring of the investigation system with special focus on disposing of long-p",
+      "link": "https://www.dawn.com/news/2055347/fia-claims-success-as-illegal-entries-to-eu-drop-64pc",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2027-01-02T02:57:40+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.dawn.com/news/2055349/12-hour-night-lockdown-in-kalat",
+      "title": "12-hour night lockdown in Kalat",
+      "summary": "QUETTA: The district administration of Kalat on Friday announced a 12-hour night lockdown in Kalat district due to the prevailing security situation. According to orders of the deputy commissioner of Kalat, the 12 hours’ night lockdown will remain in force from 8pm to 8am until further orders. During these night hours of lockdown, all markets, bazaars, shops, hotels and other commercial establishments will stay close",
+      "link": "https://www.dawn.com/news/2055349/12-hour-night-lockdown-in-kalat",
+      "source": "Dawn Pakistan",
+      "publishedAt": "2027-01-02T02:57:40+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456441/us-israel-attacks-raise-question-over-fate-of-irans-new-supreme-leader",
+      "title": "US-Israel attacks raise question over fate of Iran’s new supreme leader",
+      "summary": "The fate and whereabouts of Iran’s new supreme leader Mojtaba Khamenei were in question on Saturday as three sources said renewed US and Israeli strikes had targeted senior leadership. Appointed 10 months ago when his father and predecessor Ali Khamenei was killed by a missile on the first day of the war, Khamenei has not appeared in public since, even in a photograph or audio recording. Severely wounded in the same ",
+      "link": "https://www.brecorder.com/news/40456441/us-israel-attacks-raise-question-over-fate-of-irans-new-supreme-leader",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T02:40:20+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456374/chinese-optical-equipment-maker-laser-x-seeks-usd307m-in-shanghai-ipo",
+      "title": "Chinese optical equipment maker Laser X seeks USD307m in Shanghai IPO",
+      "summary": "HONG KONG: Chinese optical equipment maker Laser X Technology (Shenzhen) Co has filed for a Shanghai STAR Market initial public offering to raise 2.05 billion yuan (USD307 million). The company plans to sell up to 10.5 million new shares, representing at least 25 percent of its enlarged share capital, according to a stock exchange filing dated December 30. Founded in 2017, Laser X makes equipment that helps assemble ",
+      "link": "https://www.brecorder.com/news/40456374/chinese-optical-equipment-maker-laser-x-seeks-usd307m-in-shanghai-ipo",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:48:10+00:00",
+      "category": "Financial Markets",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456372/pm-vows-promotion-of-quality-education",
+      "title": "PM vows promotion of quality education",
+      "summary": "LAHORE: Prime Minister Shehbaz Sharif has reaffirmed that promoting quality education across the country remains the government’s top priority. While talking to Principal Daanish School Dera Ghazi Khan Afsar Shah, who called on him here on Friday, the premier appreciated the efforts of the school principal, administration and teachers, noting that thirty-five out of fifty-four students selected in the entry test for ",
+      "link": "https://www.brecorder.com/news/40456372/pm-vows-promotion-of-quality-education",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456373/pti-demands-review-of-counterterrorism-strategy",
+      "title": "PTI demands review of counterterrorism strategy",
+      "summary": "ISLAMABAD: The Pakistan Tehreek-e-Insaf (PTI) on Friday called for a review of the government’s counterterrorism strategy following the martyrdom of 18 soldiers in Noshki and five in South Waziristan, expressing concern over the deteriorating security situation. In a statement, the party said the increase in terrorist attacks during 2026 and the latest incidents at the start of 2027 highlighted the need for a compreh",
+      "link": "https://www.brecorder.com/news/40456373/pti-demands-review-of-counterterrorism-strategy",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456375/business-leader-welcomes-national-cybersecurity-task-force",
+      "title": "Business leader welcomes national cybersecurity task force",
+      "summary": "KARACHI: Business leader Mian Zahid Hussain has welcomed the formation of a National Cybersecurity Task Force and urged the government and financial regulators to strengthen safeguards against cyber attacks and protect Pakistan’s rapidly expanding digital payment system. Prime Minister Muhammad Shehbaz Sharif formed the task force on December 30, led by IT Minister Shaza Fatima Khawaja, with representation from the S",
+      "link": "https://www.brecorder.com/news/40456375/business-leader-welcomes-national-cybersecurity-task-force",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456376/cm-meets-legislators",
+      "title": "CM meets legislators",
+      "summary": "LAHORE: Member of the National Assembly from Okara, Riaz-ul-Haq, and Member of the Provincial Assembly from Murree, Muhammad Bilal Yamin, called on Chief Minister Punjab Maryam Nawaz Sharif and discussed matters of public interest and ongoing development projects. The legislators appreciated Chief Minister Maryam Nawaz Sharif’s efforts to improve law and order in the province. They also paid tribute to her for provid",
+      "link": "https://www.brecorder.com/news/40456376/cm-meets-legislators",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456379/punjab-cm-declares-2027-the-year-of-ai",
+      "title": "Punjab CM declares 2027 the year of AI",
+      "summary": "LAHORE: Chief Minister Punjab Marya m Naw az Sharif has dedicated 2027 to the achievements of the sons and daughters of Punjab and declared the New Year as the Year of Artificial Intelligence (AI) in the province. In her special message marking the beginning of New Year 2027, the Chief Minister reaffirmed her commitment to public service and provincial development. She said that Punjab had made remarkable progress ac",
+      "link": "https://www.brecorder.com/news/40456379/punjab-cm-declares-2027-the-year-of-ai",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456380/benchmark-us-10-year-yield-closes-2026-above-5pc-for-the-first-time-in-25-years",
+      "title": "Benchmark US 10-year yield closes 2026 above 5pc for the first time in 25 years",
+      "summary": "NEW YORK: Yields on benchmark US 10-year Treasury notes were on pace to close out the year with a 104-basis-point rise, the largest yearly gain since 2022, as investors dealt with persistent inflation, higher oil prices and consequences of the conflict in the Middle East. The 10-year yields, which influence financing costs around the world, were poised to end 2026 above the 5 percent threshold for the first time sinc",
+      "link": "https://www.brecorder.com/news/40456380/benchmark-us-10-year-yield-closes-2026-above-5pc-for-the-first-time-in-25-years",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Inflation & Prices",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456383/drier-warmer-january-may-put-rabi-crops-at-risk-in-southern-parts-of-country",
+      "title": "Drier, warmer January may put Rabi crops at risk in southern parts of country",
+      "summary": "KARACHI: Lower rainfall with higher temperatures are likely to increase moisture stress and irrigation demand for Rabi crops in southern parts of the country, particularly in rain-fed areas, during January, according to the Pakistan Meteorological Department (PMD). In its monthly outlook for January 2027, the PMD has forecast slightly below-normal rainfall in Sindh, southern Punjab and Balochistan, while temperatures",
+      "link": "https://www.brecorder.com/news/40456383/drier-warmer-january-may-put-rabi-crops-at-risk-in-southern-parts-of-country",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Agriculture & Food",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456384/new-digital-tools-introduced-to-support-family-planning-drive",
+      "title": "New digital tools introduced to support family planning drive",
+      "summary": "KARACHI: SOC Films, helmed by two-time Academy Award-winning filmmaker Sharmeen Obaid-Chinoy, and the Population Welfare Department (PWD), Government of Sindh, have introduced new digital tools to support Faaslay ka Faisla, a two-year campaign bringing family planning information to married men and women across 13 districts of Sindh. The launch took place at the office of Hafeezullah Abbasi, Secretary, Population Wel",
+      "link": "https://www.brecorder.com/news/40456384/new-digital-tools-introduced-to-support-family-planning-drive",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456385/pta-proposes-sharing-of-in-building-mobile-coverage-systems",
+      "title": "PTA proposes sharing of in-building mobile coverage systems",
+      "summary": "ISLAMABAD: The Pakistan Telecommunication Authority (PTA) has proposed mandatory sharing of in-building mobile coverage systems among cellular operators to address poor indoor connectivity and improve network coverage in commercial and residential buildings across the country. Under the draft In-Building Solutions (IBS) Regulations, 2027, cellular mobile operators (CMOs) installing indoor coverage systems would be re",
+      "link": "https://www.brecorder.com/news/40456385/pta-proposes-sharing-of-in-building-mobile-coverage-systems",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456386/lhc-recognises-secps-role-in-addressing-corporate-irregularities",
+      "title": "LHC recognises SECP’s role in addressing corporate irregularities",
+      "summary": "ISLAMABAD: In a significant judgment reinforcing the regulatory role of the Securities and Exchange Commission of Pakistan (SECP), the Lahore High Court (LHC), Multan Bench, has reaffirmed the Commission’s powers to scrutinise corporate records, examine irregularities in share transfers and ensure compliance with the Companies Act, 2017. The Court emphasised the importance of availing statutory remedies available und",
+      "link": "https://www.brecorder.com/news/40456386/lhc-recognises-secps-role-in-addressing-corporate-irregularities",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456387/fo-dismisses-indian-criticism-over-psl",
+      "title": "FO dismisses Indian criticism over PSL",
+      "summary": "ISLAMABAD: Pakistan on Friday dismissed India’s criticism of the Pakistan Super League’s (PSL) ability to attract international cricketers by offering higher fees than the Indian Premier League (IPL), saying professional players were free to choose where they wished to play. Responding to a question during the weekly press briefing, Foreign Office Spokesperson Sajjad Haider Khan described the criticism as misplaced a",
+      "link": "https://www.brecorder.com/news/40456387/fo-dismisses-indian-criticism-over-psl",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456388/customs-values-of-several-imported-chocolates-revised",
+      "title": "Customs’ values of several imported chocolates revised",
+      "summary": "ISLAMABAD: The Directorate General of Customs Valuation, Karachi, has revised Customs values of 104 varieties of imported chocolates, including internationally recognised brands such as Mars, Snickers, Bounty, Twix, Cadbury, Galaxy, Ferrero Rocher, Lindt, Godiva and Toblerone, to align import valuations with prevailing international and domestic market prices. In this regard, the directorate issued a Valuation Ruling",
+      "link": "https://www.brecorder.com/news/40456388/customs-values-of-several-imported-chocolates-revised",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456390/cjp-emphasises-importance-of-bench-bar-collaboration",
+      "title": "CJP emphasises importance of bench-bar collaboration",
+      "summary": "ISLAMABAD: Chief Justice of Pakistan (CJP) Justice Yahya Afridi emphasised the importance of sustained collaboration between the Bench and the Bar, noting that the active participation of the legal fraternity was essential for effectively implementing judicial reforms and making the justice delivery system more accessible, efficient and responsive to litigants’ needs. As per details, a nine-member delegation of the K",
+      "link": "https://www.brecorder.com/news/40456390/cjp-emphasises-importance-of-bench-bar-collaboration",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456391/ecp-directs-437-lawmakers-to-submit-asset-statements",
+      "title": "ECP directs 437 lawmakers to submit asset statements",
+      "summary": "ISLAMABAD: The Election Commission of Pakistan (ECP) on Friday issued a list of 437 legislators who failed to submit to the electoral body their financial statements of the previous fiscal year, directing them to submit the required statements within a fortnight, warning to cancel their legislative memberships otherwise. The list includes dysfunctional Chief Minister Khyber Pakhtunkhwa Sohail Afridi, dysfunctional Sp",
+      "link": "https://www.brecorder.com/news/40456391/ecp-directs-437-lawmakers-to-submit-asset-statements",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456392/ktba-lauds-proposed-national-framework-for-input-output-ratios",
+      "title": "KTBA lauds proposed national framework for input-output ratios",
+      "summary": "KARACHI: The Federal Board of Revenue (FBR) has been asked to fix apparent drafting inconsistencies and test new electronic procedures before finalising proposed rules on input-output ratios and duty drawback. In a letter, addressed to the Member Customs Policy, FBR, Karachi Tax Bar Association (KTBA) welcomed the proposed national framework for input-output ratios. It also backed linking drawback computations with t",
+      "link": "https://www.brecorder.com/news/40456392/ktba-lauds-proposed-national-framework-for-input-output-ratios",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Taxation & Fiscal Policy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456393/fto-unveils-ambitious-reform-agenda-for-2027",
+      "title": "FTO unveils ambitious reform agenda for 2027",
+      "summary": "ISLAMABAD: The Federal Tax Ombudsman (FTO) Zafar Hijazi has unveiled an ambitious reform agenda for 2027, focusing on expeditious disposal of complaints, improved implementation of decisions, digital transformation, greater institutional transparency and enhanced facilitation for taxpayers. The vision was presented by the Honourable Federal Tax Ombudsman during a briefing session held at the FTO Secretariat in Islama",
+      "link": "https://www.brecorder.com/news/40456393/fto-unveils-ambitious-reform-agenda-for-2027",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456394/the-anatomy-of-gas-circular-debt-crisis",
+      "title": "The anatomy of gas circular debt crisis",
+      "summary": "EDITORIAL: Pakistan’s gas-sector circular debt has acquired a life of its own. What was once largely a consequence of delayed tariff adjustments, mounting price differentials, and inadequate cost recovery has evolved into a much more complicated web of accumulated liabilities, inter-corporate claims and financing costs. The latest numbers are particularly revealing, not least because they suggest that the problem is ",
+      "link": "https://www.brecorder.com/news/40456394/the-anatomy-of-gas-circular-debt-crisis",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Energy & Commodities",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456399/cpec-20-will-transform-pakistan-into-productive-economy-ahsan",
+      "title": "CPEC 2.0 will transform Pakistan into ‘productive economy’: Ahsan",
+      "summary": "ISLAMABAD: Federal Minister for Planning, Development and Special Initiatives Ahsan Iqbal said CPEC Phase-II would transform Pakistan into a globally competitive, productive, export-oriented and technology-driven economy through industrial cooperation, technological advancement and human resource development. The minister expressed these views here on Friday while addressing the Annual CPEC Awards Ceremony and the la",
+      "link": "https://www.brecorder.com/news/40456399/cpec-20-will-transform-pakistan-into-productive-economy-ahsan",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456400/industrial-park-in-karachi-to-boost-job-opportunities-nasir",
+      "title": "Industrial park in Karachi to boost job opportunities: Nasir",
+      "summary": "KARACHI: Sindh Local Government Minister Syed Nasir Hussain Shah here on Friday said a 225-acre industrial park under development in Surjani Town will help attract investment, expand industrial activity and create thousands of jobs. During a visit to the China Industrial Park in Scheme 41, accompanied by Karachi Development Authority (KDA) Director General Zain-ul-Abideen Ansari, the Minister reviewed construction pr",
+      "link": "https://www.brecorder.com/news/40456400/industrial-park-in-karachi-to-boost-job-opportunities-nasir",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://www.brecorder.com/news/40456401/pfva-praises-successful-kinnow-shipment-to-indonesia",
+      "title": "PFVA praises successful kinnow shipment to Indonesia",
+      "summary": "KARACHI: Timely intervention by government institutions, coupled with coordinated efforts by the All Pakistan Fruit & Vegetable Exporters, Importers & Merchants Association (PFVA), terminal operators and shipping lines, has secured the timely export of 334 containers of Kinnow to Indonesia. The All Pakistan Fruit & Vegetable Exporters, Importers & Merchants Association (PFVA) has expressed its heartfelt gratitude to ",
+      "link": "https://www.brecorder.com/news/40456401/pfva-praises-successful-kinnow-shipment-to-indonesia",
+      "source": "Business Recorder",
+      "publishedAt": "2027-01-02T00:37:10+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
     {
       "id": "https://www.brecorder.com/news/40456363/petrol-diesel-prices-to-remain-unchanged-for-next-three-days",
       "title": "Petrol, diesel prices to remain unchanged for next three days",
@@ -98,6 +548,16 @@
       "region": "Pakistan"
     },
     {
+      "id": "https://tribune.com.pk/story/2648536/fuel-price-mechanism-extended-till-jan-7",
+      "title": "Fuel price mechanism extended till Jan 7",
+      "summary": "Association says frequent price adjustments were causing dealers unrecoverable financial losses",
+      "link": "https://tribune.com.pk/story/2648536/fuel-price-mechanism-extended-till-jan-7",
+      "source": "Express Tribune Pakistan",
+      "publishedAt": "2027-01-01T16:56:50+00:00",
+      "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
       "id": "https://www.brecorder.com/news/40456362/pakistan-says-islamabad-mou-can-never-be-dead",
       "title": "Pakistan says Islamabad MoU ‘can never be dead’",
       "summary": "Pakistan Foreign Ministry spokesperson Ambassador Sajjad Haider Khan said on Friday the Islamabad MoU remained the only document providing a future course for negotiations towards regional peace. The Islamabad Memorandum of Understanding (Islamabad MoU) is an interim agreement between the United States and Iran, facilitated by Pakistan, aimed at ending the 2026 Middle East conflict and establishing a framework for di",
@@ -105,6 +565,106 @@
       "source": "Business Recorder",
       "publishedAt": "2027-01-01T16:56:38+00:00",
       "category": "Pakistan Economy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648514/fbr-notifies-tax-jurisdiction-in-karachi",
+      "title": "FBR notifies tax jurisdiction in Karachi",
+      "summary": "51-page notification defines Corporate Tax Office-II powers and assigns textile zones",
+      "link": "https://tribune.com.pk/story/2648514/fbr-notifies-tax-jurisdiction-in-karachi",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T16:24:38+00:00",
+      "category": "Taxation & Fiscal Policy",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648511/govt-asked-to-protect-rs257tr-digital-payments",
+      "title": "Govt asked to protect Rs257tr digital payments",
+      "summary": "Sudden shutdowns of banking apps disrupt supply chains, trigger social media rumours",
+      "link": "https://tribune.com.pk/story/2648511/govt-asked-to-protect-rs257tr-digital-payments",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T16:24:38+00:00",
+      "category": "Technology & Startups",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648512/psx-investors-rise-but-index-falls-33-in-2026",
+      "title": "PSX investors rise but index falls 3.3% in 2026",
+      "summary": "Over 272,000 new accounts enter market, 14 IPOs raise Rs25b",
+      "link": "https://tribune.com.pk/story/2648512/psx-investors-rise-but-index-falls-33-in-2026",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T16:24:38+00:00",
+      "category": "Financial Markets",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648510/gold-rises-rs1600tola-on-the-first-day-of-2027",
+      "title": "Gold rises Rs1,600/tola on the first day of 2027",
+      "summary": "Silver gains Rs14 as international trading remains closed for New Year",
+      "link": "https://tribune.com.pk/story/2648510/gold-rises-rs1600tola-on-the-first-day-of-2027",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T16:24:38+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648513/bourse-gains-558-points-at-startof-new-year",
+      "title": "Bourse gains 558 points at startof new year",
+      "summary": "Investor sentiment remained cautiously positive despite heightened geopolitical concerns",
+      "link": "https://tribune.com.pk/story/2648513/bourse-gains-558-points-at-startof-new-year",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T16:24:38+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648504/inflation-rises-to-10-on-flour-shock",
+      "title": "Inflation rises to 10% on flour shock",
+      "summary": "Third straight monthly rise; wheat and flour prices up 55% year-on-year",
+      "link": "https://tribune.com.pk/story/2648504/inflation-rises-to-10-on-flour-shock",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T16:24:37+00:00",
+      "category": "Inflation & Prices",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648509/oil-industry-awaits-clearance-of-dues",
+      "title": "Oil industry awaits clearance of dues",
+      "summary": "Complains about exchange rate discrepancy; outstanding payments reach Rs150b",
+      "link": "https://tribune.com.pk/story/2648509/oil-industry-awaits-clearance-of-dues",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T16:24:37+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648507/trade-deficit-widens-18-to-228b",
+      "title": "Trade deficit widens 18% to $22.8b",
+      "summary": "IMF sees $25b external financing need as imports hit $40b in July-December",
+      "link": "https://tribune.com.pk/story/2648507/trade-deficit-widens-18-to-228b",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T16:24:37+00:00",
+      "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648508/relief-sought-for-commercial-consumers",
+      "title": "Relief sought for commercial consumers",
+      "summary": "Mukati noted that while industrial consumers have been granted cheaper electricity",
+      "link": "https://tribune.com.pk/story/2648508/relief-sought-for-commercial-consumers",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T16:24:37+00:00",
+      "category": "Business & Corporate",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648505/spi-reading-re-entersdouble-digits",
+      "title": "SPI reading re-entersdouble digits",
+      "summary": "Lower-income groups face heavier burden from costly food, energy",
+      "link": "https://tribune.com.pk/story/2648505/spi-reading-re-entersdouble-digits",
+      "source": "Express Tribune Business",
+      "publishedAt": "2027-01-01T16:24:37+00:00",
+      "category": "Energy & Commodities",
       "region": "Pakistan"
     },
     {
@@ -125,6 +685,16 @@
       "source": "Business Recorder",
       "publishedAt": "2027-01-01T16:04:17+00:00",
       "category": "Trade & Exports",
+      "region": "Pakistan"
+    },
+    {
+      "id": "https://tribune.com.pk/story/2648484/karachi-wakes-up-to-a-chilly-dawn",
+      "title": "Karachi wakes up to a chilly dawn",
+      "summary": "City sleeps off New Year revelry as residents pin hopes on water, roads and jobs in 2027",
+      "link": "https://tribune.com.pk/story/2648484/karachi-wakes-up-to-a-chilly-dawn",
+      "source": "Express Tribune Pakistan",
+      "publishedAt": "2027-01-01T16:00:08+00:00",
+      "category": "Pakistan Economy",
       "region": "Pakistan"
     },
     {
@@ -1015,576 +1585,6 @@
       "source": "Dawn Pakistan",
       "publishedAt": "2027-01-01T00:58:02+00:00",
       "category": "Pakistan Economy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2055069/five-more-passco-officials-booked-over-wheat-misappropriation",
-      "title": "Five more Passco officials booked over wheat ‘misappropriation’",
-      "summary": "OKARA: The Federal Investigation Agency (FIA) Sahiwal Composite Circle has booked five officials of the Pakistan Agricultural Storage Services Corporation (Passco) over a total shortage of 611 metric tons of wheat worth Rs91.65 million in the government stocks. The action was taken against the suspects on the complaint of Okara Passco Zonal Head Moazzam Ali. As per the FIR, purchase inspector (PI) Yaqoob Tariq, head ",
-      "link": "https://www.dawn.com/news/2055069/five-more-passco-officials-booked-over-wheat-misappropriation",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2027-01-01T00:57:51+00:00",
-      "category": "Agriculture & Food",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2055083/oil-surges-7pc-on-renewed-war-fears",
-      "title": "Oil surges 7pc on renewed war fears",
-      "summary": "HOUSTON: Oil prices rose nearly 7 per cent on Thursday after US President Donald Trump’s top security officials met to discuss next steps in the Iran war, adding to upward pressure on prices following Houthi strikes on Saudi Arabia. Brent crude futures rose $5.63, or 6.69pc, to $89.96 a barrel by 11:39am ET (1639 GMT), while US West Texas Intermediate futures gained $4.53, or 6pc, to $80.90. Both benchmarks were on t",
-      "link": "https://www.dawn.com/news/2055083/oil-surges-7pc-on-renewed-war-fears",
-      "source": "Dawn Business",
-      "publishedAt": "2027-01-01T00:57:41+00:00",
-      "category": "Energy & Commodities",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2055008/petrol-price-raised-by-rs2-per-litre-diesel-rate-cut-by-rs2",
-      "title": "Petrol price raised by Rs2 per litre, diesel rate cut by Rs2",
-      "summary": "Pakistan fuel prices, 2026 Official ex-depot prices (PKR/litre) — OGRA & Ministry of Energy notifications Petrol (MS-92) Diesel (HSD) Pre-crisis baseline Source: OGRA / Ministry of Energy (Petroleum Division); Dawn.com · .fpw-root { --fpw-navy: #0a2240; --fpw-red: #b5341a; --fpw-grey: #888888; --fpw-border: #e0e0e0; --fpw-bg: #ffffff; --fpw-text: #1a1a1a; --fpw-muted: #666666; --fpw-insight-bg: #f0f4f8; font-family: ",
-      "link": "https://www.dawn.com/news/2055008/petrol-price-raised-by-rs2-per-litre-diesel-rate-cut-by-rs2",
-      "source": "Dawn Business",
-      "publishedAt": "2026-12-31T21:39:36+00:00",
-      "category": "Energy & Commodities",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456269/petrol-up-diesel-down-rs2-pe-litre",
-      "title": "Petrol up, diesel down Rs2 pe litre",
-      "summary": "Pakistan government increased the price of petrol by Rs2 to Rs308 per litre and decreased the diesel rate by Rs2 to Rs309 per litre, effective for Friday, January 1, 2027. The Oil and Gas Regulatory Authority (OGRA) announced the prices in a press release on Thursday, saying they were determined under the petroleum products pricing mechanism approved by the federal government. The prices will remain effective for Fri",
-      "link": "https://www.brecorder.com/news/40456269/petrol-up-diesel-down-rs2-pe-litre",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T21:26:49+00:00",
-      "category": "Energy & Commodities",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2055013/fo-slams-indias-recurring-practice-of-implicating-pakistan-in-every-incident",
-      "title": "FO slams India's 'recurring practice of implicating Pakistan in every incident'",
-      "summary": "The Foreign Office (FO) on Thursday rejected “baseless allegations” made by India’s National Investigation Agency (NIA) in its year-end report, slamming its “recurring practice of implicating Pakistan in every incident”. In a press release , the NIA reiterated New Delhi’s allegations regarding the deadly April 2025 Pahalgam attack in occupied Kashmir, recalling it had filed a supplementary chargesheet in July against",
-      "link": "https://www.dawn.com/news/2055013/fo-slams-indias-recurring-practice-of-implicating-pakistan-in-every-incident",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-31T19:28:40+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456205/pakistan-rejects-indias-nia-year-end-report",
-      "title": "Pakistan rejects India’s NIA year-end report",
-      "summary": "Pakistan on Thursday categorically rejected the allegations contained in India’s National Investigation Agency (NIA) year-end report, describing them as baseless and politically motivated. In a statement, the Foreign Office (FO) rejected the findings of the report, dated December 31, 2026, including references to alleged Pakistani nationals. 🔊 PR No. 4️⃣0️⃣2️⃣/2️⃣0️⃣2️⃣6️⃣ Pakistan Rejects Baseless Allegations in Ind",
-      "link": "https://www.brecorder.com/news/40456205/pakistan-rejects-indias-nia-year-end-report",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T17:27:47+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648348/fbr-misses-tax-target-by-rs487b",
-      "title": "FBR misses tax target by Rs487b",
-      "summary": "Collects Rs6.535tr in July-December with December shortfall at Rs258b",
-      "link": "https://tribune.com.pk/story/2648348/fbr-misses-tax-target-by-rs487b",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T16:31:32+00:00",
-      "category": "Taxation & Fiscal Policy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648349/govt-plans-lpg-producer-price-differential-fund",
-      "title": "Govt plans LPG producer price differential fund",
-      "summary": "Will issue guidelines in a month, provide targeted subsidy to vulnerable consumers",
-      "link": "https://tribune.com.pk/story/2648349/govt-plans-lpg-producer-price-differential-fund",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T16:31:32+00:00",
-      "category": "Inflation & Prices",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648350/managed-rupee-rising-reserves-define-2026",
-      "title": "Managed rupee, rising reserves define 2026",
-      "summary": "Policy challenges free-float argument; gold posts worst annual fall since 2013 despite central bank buying",
-      "link": "https://tribune.com.pk/story/2648350/managed-rupee-rising-reserves-define-2026",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T16:31:32+00:00",
-      "category": "Monetary Policy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648351/exports-rise-smes-under-strain",
-      "title": "Exports rise, SMEs under strain",
-      "summary": "Repeated disruptions, high living costs dent ambitions of small textile units",
-      "link": "https://tribune.com.pk/story/2648351/exports-rise-smes-under-strain",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T16:31:32+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648352/nine-cents-reigniting-pakistans-industrial-engine",
-      "title": "Nine cents: reigniting Pakistan's industrial engine",
-      "summary": "Estimates suggest tariff cut could save industry Rs245b a year",
-      "link": "https://tribune.com.pk/story/2648352/nine-cents-reigniting-pakistans-industrial-engine",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T16:31:32+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648355/exporters-flag-rs11-gap-in-dollar-rates",
-      "title": "Exporters flag Rs11 gap in dollar rates",
-      "summary": "TMEA urges SBP to check bank margins and monitor exchange rates",
-      "link": "https://tribune.com.pk/story/2648355/exporters-flag-rs11-gap-in-dollar-rates",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T16:31:32+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648354/psx-closes-2026-at-168255-down-33",
-      "title": "PSX closes 2026 at 168,255, down 3.3%",
-      "summary": "KSE-100 index falls significantly despite reserves, IPO, rating gains",
-      "link": "https://tribune.com.pk/story/2648354/psx-closes-2026-at-168255-down-33",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T16:31:32+00:00",
-      "category": "Financial Markets",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648353/youth-business-gateway-opens-at-icci",
-      "title": "Youth business gateway opens at ICCI",
-      "summary": "Khan announces that after the Islamabad Chamber, the model would be expanded to chambers nationwide",
-      "link": "https://tribune.com.pk/story/2648353/youth-business-gateway-opens-at-icci",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T16:31:32+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2055009/drap-cancels-registrations-of-all-109-conventional-disposable-syringes-to-prevent-reuse",
-      "title": "Drap cancels registrations of all 109 conventional disposable syringes to prevent reuse",
-      "summary": "ISLAMABAD: The Drugs Regulatory Authority of Pakistan (Drap) on Thursday announced that the registrations for all 109 conventional disposable syringes (10cc and below, excluding insulin syringes) had been cancelled. Effective from Jan 1, 2027, only reuse-prevention (RUP) safety-engineered syringes would be manufactured, imported, distributed, sold, and used nationwide. The drug regulator had set Dec 31 as the deadlin",
-      "link": "https://www.dawn.com/news/2055009/drap-cancels-registrations-of-all-109-conventional-disposable-syringes-to-prevent-reuse",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-31T16:09:25+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456194/rupee-posts-marginal-gain-against-us-dollar",
-      "title": "Rupee posts marginal gain against US dollar",
-      "summary": "PKR vs USD Exchange Rate Chart @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'); #pkr-chart-embed { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; max-width: 1000px; width: 100%; margin: 24px auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 10px ",
-      "link": "https://www.brecorder.com/news/40456194/rupee-posts-marginal-gain-against-us-dollar",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T16:01:51+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456204/trump-removes-south-africa-rwanda-from-duty-free-trade-program",
-      "title": "Trump removes South Africa, Rwanda from duty-free trade program",
-      "summary": "US President Donald Trump has signed a proclamation removing South Africa and Rwanda from a flagship duty-free trade program for sub-Saharan Africa, the White House said late on Wednesday, a move expected to affect exports from both countries. The removal, which takes effect on January 1, 2027, cuts off the biggest beneficiary of the African Growth and Opportunity Act (AGOA), the centrepiece of US economic engagement",
-      "link": "https://www.brecorder.com/news/40456204/trump-removes-south-africa-rwanda-from-duty-free-trade-program",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T15:57:20+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456203/bitcoin-likely-to-remain-subdued-next-year-after-a-painful-2026",
-      "title": "Bitcoin likely to remain subdued next year after a painful 2026",
-      "summary": "After a bruising year for bitcoin, analysts and industry executives expect macroeconomic and cybersecurity risks to weigh on the world’s most widely held cryptocurrency in 2027. Bitcoin is down roughly 42% in 2026 and on track for its worst annual performance since 2022, hit by rising Federal Reserve interest rates, volatility in the AI trade and mounting fears over quantum computing’s threat to the industry. While s",
-      "link": "https://www.brecorder.com/news/40456203/bitcoin-likely-to-remain-subdued-next-year-after-a-painful-2026",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T15:52:03+00:00",
-      "category": "Monetary Policy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456201/from-solar-power-to-alleged-spying-trump-strikes-threaten-china-cuba-ties",
-      "title": "From solar power to alleged spying: Trump strikes threaten China-Cuba ties",
-      "summary": "BEIJING: China has long touted a partnership with Cuba based on a shared socialist ideology and opposition to the US, reinforced with preferential financing and debt relief for Havana and an alleged intelligence presence on the island for Beijing. But the political and financial limits of what one former Chinese military official called an “unbreakable friendship” could now be tested by President Donald Trump’s threa",
-      "link": "https://www.brecorder.com/news/40456201/from-solar-power-to-alleged-spying-trump-strikes-threaten-china-cuba-ties",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T15:45:04+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456200/sbp-held-forex-reserves-rise-144mn-to-2269bn",
-      "title": "SBP-held forex reserves rise $144mn to $22.69bn",
-      "summary": "Foreign exchange reserves held by the State Bank of Pakistan (SBP) increased by $144 million to $22.69 billion during the week ended December 24, 2026, the central bank said on Thursday. The country’s total liquid foreign reserves stood at $27.77 billion, up from $27.63 billion a week earlier. According to the SBP’s latest data, net foreign reserves held by commercial banks stood at $5.08 billion during the week unde",
-      "link": "https://www.brecorder.com/news/40456200/sbp-held-forex-reserves-rise-144mn-to-2269bn",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T15:37:43+00:00",
-      "category": "Banking & Finance",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456199/us-stocks-open-lower-on-higher-oil-prices-ai-fears",
-      "title": "US stocks open lower on higher oil prices, AI fears",
-      "summary": "NEW YORK: Wall Street stocks opened lower on Thursday, the last trading day of a turbulent year, with equities pushed lower by concerns about higher oil prices and the artificial intelligence boom. About 10 minutes into trading the Dow Jones Industrial Average was down 0.4 percent at 49,760.85 points. The broad-based S&P 500 lost 0.3 percent to 7,306.49 while the tech-heavy Nasdaq Composite Index dipped 0.5 percent t",
-      "link": "https://www.brecorder.com/news/40456199/us-stocks-open-lower-on-higher-oil-prices-ai-fears",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T15:18:33+00:00",
-      "category": "Financial Markets",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456198/rs50bn-merit-scholarship-fund-to-feature-in-next-federal-budget-says-pm",
-      "title": "Rs50bn merit scholarship fund to feature in next federal budget, says PM",
-      "summary": "Talented students across Pakistan are to get merit scholarships from a new Rs50 billion fund in the next financial year’s budget, Prime Minister Shehbaz Sharif said on Thursday, Radio Pakistan reported. Recipients could use the money at top universities at home, or at prestigious ones abroad if they win admission on merit. “I will establish an account of Rs50 billion,” he told the audience at a Bano Shaheen event in ",
-      "link": "https://www.brecorder.com/news/40456198/rs50bn-merit-scholarship-fund-to-feature-in-next-federal-budget-says-pm",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T14:52:43+00:00",
-      "category": "Taxation & Fiscal Policy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456197/most-gulf-bourses-shrug-off-jitters-as-oman-storms-ahead-in-2026",
-      "title": "Most Gulf bourses shrug off jitters as Oman storms ahead in 2026",
-      "summary": "Most Middle East markets signed off the year on a high, defying maritime security risks, stalled US-Iran diplomacy and escalating hostilities. The annual scorecard, however, told a tale of sharply divided fortunes. Tensions stayed high into the final session. Iranian state media cited Iran’s army as saying on Thursday that seven tankers had burst into flames after striking naval mines in the Strait of Hormuz since la",
-      "link": "https://www.brecorder.com/news/40456197/most-gulf-bourses-shrug-off-jitters-as-oman-storms-ahead-in-2026",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T14:45:22+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456196/european-shares-end-2026-with-fourth-straight-annual-gain",
-      "title": "European shares end 2026 with fourth straight annual gain",
-      "summary": "European shares closed the final trading day of 2026 lower, but notched their fourth straight annual gain in a year marked with bond market jitters, soaring energy prices and geopolitical tensions. The pan-European STOXX 600 gained 11.9% this year, outperforming Wall Street’s S&P 500 for a second consecutive year, only the fourth time in its 40-year history. On the day, the benchmark fell 0.05% to 662.73 points. In 2",
-      "link": "https://www.brecorder.com/news/40456196/european-shares-end-2026-with-fourth-straight-annual-gain",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T14:40:37+00:00",
-      "category": "Financial Markets",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054989/pm-shehbaz-says-rs50bn-to-be-allocated-for-merit-based-scholarships-in-next-fiscal-year",
-      "title": "PM Shehbaz says Rs50bn to be allocated for merit-based scholarships in next fiscal year",
-      "summary": "Prime Minister Shehbaz Sharif on Thursday announced the allocation of Rs50 billion for merit-based educational scholarships in the upcoming fiscal year under the ‘Ban. He made the remarks while speaking at the inauguration of ‘ Bano Shaheen ’, an initiative of the Ministry of Planning, Development and Special Initiatives (MoPDSI) that aims to “engage one million young people across Pakistan as agents of positive soci",
-      "link": "https://www.dawn.com/news/2054989/pm-shehbaz-says-rs50bn-to-be-allocated-for-merit-based-scholarships-in-next-fiscal-year",
-      "source": "Dawn Business",
-      "publishedAt": "2026-12-31T14:19:42+00:00",
-      "category": "Pakistan Economy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648331/chinese-company-writes-to-pm-shehbaz-about-bureaucratic-obstacles-to-gwadar-exports",
-      "title": "Chinese company writes to PM Shehbaz about bureaucratic obstacles to Gwadar exports",
-      "summary": "Says it is willing to address any shortcomings, calls for fairness, transparency and evidence-based regulation",
-      "link": "https://tribune.com.pk/story/2648331/chinese-company-writes-to-pm-shehbaz-about-bureaucratic-obstacles-to-gwadar-exports",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T14:06:51+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648327/sbp-governor-reiterates-bank-deposits-remain-safe-despite-cyberattacks",
-      "title": "SBP governor reiterates bank deposits remain safe despite cyberattacks",
-      "summary": "Says Pakistan does not need an advisory urging customers to keep cash at hand despite recent disruptions",
-      "link": "https://tribune.com.pk/story/2648327/sbp-governor-reiterates-bank-deposits-remain-safe-despite-cyberattacks",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T13:09:26+00:00",
-      "category": "Banking & Finance",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456193/financial-stocks-lift-sri-lankan-shares-in-2026s-last-session",
-      "title": "Financial stocks lift Sri Lankan shares in 2026's last session",
-      "summary": "Sri Lankan shares closed higher on Thursday in the last trading session of the year, boosted by financials stocks. The CSE All-Share index settled 0.47% higher at 20,776.71 points on the day, and fell around 8% lower this year. Hatton National Bank and Sampath Bank were among the biggest boosts to the index, up 2.3% and 0.8%, respectively, on the day. Trading volume on the exchange fell to 37.4 million shares from 63",
-      "link": "https://www.brecorder.com/news/40456193/financial-stocks-lift-sri-lankan-shares-in-2026s-last-session",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:57:28+00:00",
-      "category": "Financial Markets",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40455800/after-three-years-of-gains-psx-takes-a-breather-in-2026",
-      "title": "After three years of gains, PSX takes a breather in 2026",
-      "summary": "The Pakistan Stock Exchange (PSX) spent much of 2026 consolidating some of the extraordinary gains accumulated over the preceding three years, as geopolitical tensions, rising oil prices, and monetary tightening triggered a sharp correction in equities, while corporate earnings managed to grow. The benchmark KSE-100 Index closed its final trading session of the year at 168,254.75, marking a 3.3% decline from its open",
-      "link": "https://www.brecorder.com/news/40455800/after-three-years-of-gains-psx-takes-a-breather-in-2026",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:56:49+00:00",
-      "category": "Financial Markets",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456192/trump-signs-us-aviation-safety-bill-after-fatal-air-collision",
-      "title": "Trump signs US aviation safety bill after fatal air collision",
-      "summary": "WASHINGTON: US President Donald Trump signed aviation safety legislation that will require passenger airplanes to be equipped with technology showing nearby ‌aircraft, prompted by the deadliest US air crash in more than two decades, the White House said on Thursday. The legislation passed the US House of Representatives on December 16 on a 413-9 vote following months of intensive negotiations and lobbying by the rela",
-      "link": "https://www.brecorder.com/news/40456192/trump-signs-us-aviation-safety-bill-after-fatal-air-collision",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:54:46+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456191/copper-surges-on-trump-tariffs-as-more-metal-due-to-move-to-us",
-      "title": "Copper surges on Trump tariffs as more metal due to move to US",
-      "summary": "LONDON: Copper prices jumped on Thursday after US President Donald Trump imposed tariffs on refined copper imports, with the US market outperforming as traders are expected to continue to ship more metal there. A 15% tariff on refined copper imports will start on January 1, which will double to 30% in 2028. US Comex copper futures surged as much as 18.6% to $6.50 a lb and were up 9% at $5.98 by 1120 GMT. “The tariffs",
-      "link": "https://www.brecorder.com/news/40456191/copper-surges-on-trump-tariffs-as-more-metal-due-to-move-to-us",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:50:56+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456190/gucci-owner-kering-discarded-157000-bags-shoes-worth-tens-of-millions-in-2025",
-      "title": "Gucci-owner Kering discarded 157,000 bags, shoes worth tens of millions in 2025",
-      "summary": "LONDON: Gucci-owner Kering discarded more than 150,000 handbags, shoes and other luxury goods in 2025, according to its first public disclosure of the scale of its unsold stock waste, with an estimated retail value running into tens of millions of dollars. The French luxury group said it had sent 157,000 products for recycling, including 53,600 handbags, wallets and other leather goods, 67,500 shoes and 21,500 ready-",
-      "link": "https://www.brecorder.com/news/40456190/gucci-owner-kering-discarded-157000-bags-shoes-worth-tens-of-millions-in-2025",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:46:41+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456189/xi-says-historic-meeting-with-trump-putin-positive-for-global-stability",
-      "title": "Xi says 'historic' meeting with Trump, Putin positive for global stability",
-      "summary": "BEIJING: The “historic” trilateral summit in November between the leaders of China, the United States and Russia was positive for global stability and security, Chinese President Xi Jinping said Thursday. “The historic meeting between the leaders of China, Russia, and the United States, and the issuance of a peace declaration, have played a positive role in promoting global stability, security, and development,” Xi s",
-      "link": "https://www.brecorder.com/news/40456189/xi-says-historic-meeting-with-trump-putin-positive-for-global-stability",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:46:15+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456188/russia-ukraine-swap-350-pows-each-in-latest-exchange",
-      "title": "Russia, Ukraine swap 350 POWs each in latest exchange",
-      "summary": "KYIV: Russia and Ukraine on Thursday swapped 350 prisoners of war each, Moscow and Kyiv said, completing the latest stage of a US-brokered exchange. “350 Russian servicemen have been returned” from territory controlled by Ukraine, and “in exchange, 350 Ukrainian Armed Forces prisoners of war were handed over,” the Russian defence ministry said. Moscow and Kyiv also exchanged 350 people each on Wednesday. Ukrainian Pr",
-      "link": "https://www.brecorder.com/news/40456188/russia-ukraine-swap-350-pows-each-in-latest-exchange",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:40:12+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456187/turkiye-wants-us-to-end-sanctions-as-soon-as-possible",
-      "title": "Turkiye wants US to end sanctions 'as soon as possible'",
-      "summary": "ISTANBUL: After ditching a Russian missile defence system, Turkiye’s defence ministry on Thursday said it hoped the United States would lift sanctions and restore Ankara’s access to F-35 fighter jets. The remarks came a day after Turkiye confirmed it had relinquished possession of the S-400 system, saying it was no longer on Turkish soil – effectively fulfilling the conditions to resolve a longstanding dispute with W",
-      "link": "https://www.brecorder.com/news/40456187/turkiye-wants-us-to-end-sanctions-as-soon-as-possible",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:31:17+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456186/trump-mulling-new-attacks-on-iran-axios-and-nyt",
-      "title": "Trump mulling new attacks on Iran: Axios and NYT",
-      "summary": "WASHINGTON: US President Donald Trump is considering new military strikes against Iran, two US media outlets reported Wednesday, just days after he ordered the bombardment of a military facility in Cuba. Axios and The New York Times reported that Trump had convened a meeting on Iran with his national security team on Wednesday at Mar-a-Lago, his Florida home, a day after US officials led by Vice President JD Vance me",
-      "link": "https://www.brecorder.com/news/40456186/trump-mulling-new-attacks-on-iran-axios-and-nyt",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:09:25+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456185/saudis-say-intercepted-missile-after-blast-heard-houthi-threat",
-      "title": "Saudis say intercepted missile after blast heard, Houthi threat",
-      "summary": "RIYADH: The Saudi coalition fighting Yemen’s Houthis said it intercepted a missile on Thursday as a blast was heard in Riyadh following the group’s threat to target a landmark skyscraper. The coalition said it had shot down a ballistic missile fired by the Houthis towards the Riyadh region – the latest such incident in months of attacks. In the early hours of Thursday, an AFP journalist in central Riyadh heard an exp",
-      "link": "https://www.brecorder.com/news/40456185/saudis-say-intercepted-missile-after-blast-heard-houthi-threat",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:05:46+00:00",
-      "category": "Energy & Commodities",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456184/guterres-praises-un-force-in-lebanon-as-its-mandate-ends",
-      "title": "Guterres praises UN force in Lebanon as its mandate ends",
-      "summary": "UNITED NATIONS: UN Secretary-General Antonio Guterres praised the work of the United Nations Interim Force in Lebanon (UNIFIL) on Wednesday, saying the peacekeeping mission had “saved countless lives” ahead of its mandate expiration Thursday. The UN chief paid tribute to “the tens of thousands of women and men who have served… often under extremely dangerous conditions” as part of the force, which was deployed in 197",
-      "link": "https://www.brecorder.com/news/40456184/guterres-praises-un-force-in-lebanon-as-its-mandate-ends",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T12:02:41+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648324/pakistan-rejects-baseless-politically-motivated-accusations-made-in-indias-nia-report",
-      "title": "Pakistan rejects 'baseless, politically motivated' accusations made in India's NIA report",
-      "summary": "FO urges India to undertake 'introspection' of its own record, rather than indulging in incessant Pakistan-bashing",
-      "link": "https://tribune.com.pk/story/2648324/pakistan-rejects-baseless-politically-motivated-accusations-made-in-indias-nia-report",
-      "source": "Express Tribune Pakistan",
-      "publishedAt": "2026-12-31T11:42:45+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456183/rain-snowfall-expected-in-kp-gb-ajk-parts-of-punjab-pmd",
-      "title": "Rain, snowfall expected in KP, GB, AJK, parts of Punjab: PMD",
-      "summary": "The Pakistan Meteorological Department (PMD) has forecast rain and snowfall across several parts of the country on January 2 and 3 as a westerly weather system approaches Pakistan, with the possibility of landslides and road closures in vulnerable areas. In a press release issued on Thursday, the department said the weather system was currently located over Iran and was expected to enter the country’s western regions",
-      "link": "https://www.brecorder.com/news/40456183/rain-snowfall-expected-in-kp-gb-ajk-parts-of-punjab-pmd",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T11:35:34+00:00",
-      "category": "Pakistan Economy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456182/indias-april-november-fiscal-deficit-at-632-of-2026-27-target",
-      "title": "India's April-November fiscal deficit at 63.2% of 2026-27 target",
-      "summary": "NEW DELHI: India’s fiscal deficit for April to November was at 10.7 trillion rupees ($114.45 billion), or 63.2% of the target for the financial year ending March 2027, government data showed on Thursday. The deficit stood at 9.76 trillion rupees in the same period last year. India has set its fiscal deficit target for the financial year at 4.3% of GDP, or 16.96 trillion rupees. Net tax receipts for April to November ",
-      "link": "https://www.brecorder.com/news/40456182/indias-april-november-fiscal-deficit-at-632-of-2026-27-target",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T11:07:47+00:00",
-      "category": "Pakistan Economy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456181/neetu-kapoor-other-bollywood-personalities-face-backlash-over-dubai-party-with-pakistani-artistes",
-      "title": "Neetu Kapoor, other Bollywood personalities face backlash over Dubai party with Pakistani artistes",
-      "summary": "A video showing Indian actor Neetu Kapoor singing with Pakistani actor Humayun Saeed at a gathering in Dubai has triggered criticism in India, with the All Indian Cine Workers Association (AICWA) condemning the participation of Bollywood personalities and demanding a public apology. The event, held on December 29, also featured Pakistani singer Rahat Fateh Ali Khan, while several Indian film and entertainment persona",
-      "link": "https://www.brecorder.com/news/40456181/neetu-kapoor-other-bollywood-personalities-face-backlash-over-dubai-party-with-pakistani-artistes",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T11:03:45+00:00",
-      "category": "Pakistan Economy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456180/palm-posts-annual-gain-on-el-nino-risks-tighter-supply-outlook",
-      "title": "Palm posts annual gain on El Niño risks, tighter supply outlook",
-      "summary": "KUALA LUMPUR: Malaysian palm oil futures posted an annual gain on Thursday, rebounding from losses in 2025, as heightened El Niño risks and expectations of tighter supplies lifted prices. The benchmark palm oil contract for March delivery on the Bursa Malaysia Derivatives Exchange gained 55 ringgit, or 1.15%, to 4,835 ringgit ($1,157.25) a metric ton, the highest closing price since September 21. The contract rose 19",
-      "link": "https://www.brecorder.com/news/40456180/palm-posts-annual-gain-on-el-nino-risks-tighter-supply-outlook",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T11:03:32+00:00",
-      "category": "Business & Corporate",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456179/sri-lankas-key-inflation-index-up-9-on-year-in-december",
-      "title": "Sri Lanka's key inflation index up 9% on year in December",
-      "summary": "Sri Lanka’s Colombo Consumer Price Index rose 9% year-on-year in December, easing from November’s rise of 9.4%, the Statistics Department said on Thursday as food prices eased during the festive season. The index, a leading indicator for broader national prices, tracks inflation in Sri Lanka’s commercial capital Colombo. December inflation is in line with market expectations, with economists in a Reuters poll predict",
-      "link": "https://www.brecorder.com/news/40456179/sri-lankas-key-inflation-index-up-9-on-year-in-december",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T11:00:45+00:00",
-      "category": "Inflation & Prices",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456178/indian-rupee-falls-for-ninth-year-as-oil-outflows-test-rbi-defences",
-      "title": "Indian rupee falls for ninth year as oil, outflows test RBI defences",
-      "summary": "MUMBAI: The Indian rupee ended a turbulent 2026 with a loss of about 4% against the dollar, despite recovering from record lows, as an energy shock and foreign capital exodus prompted extraordinary currency-supportive measures by the central bank. The Indian rupee closed stronger at 93.46 per dollar on Thursday, having hit an all-time low of 96.96 in May and nearing that level again in October. The rupee’s annual per",
-      "link": "https://www.brecorder.com/news/40456178/indian-rupee-falls-for-ninth-year-as-oil-outflows-test-rbi-defences",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T10:57:19+00:00",
-      "category": "Monetary Policy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456177/indian-shares-rise-in-years-last-session-register-first-annual-loss-since-2015",
-      "title": "Indian shares rise in year's last session; register first annual loss since 2015",
-      "summary": "Indian equity benchmarks advanced on Thursday in the final trading session of 2026, as strength in metal and financial stocks countered concerns over higher oil prices and a hawkish Federal Reserve. The Nifty 50 rose 0.92% to 25,309.90 and the Sensex added 0.86% to 82,249.19. Both indexes fell about 3.1% and 3.5% in 2026, their first annual losses in 11 years, underperforming the 4.3% and 7.3% jumps in emerging . and",
-      "link": "https://www.brecorder.com/news/40456177/indian-shares-rise-in-years-last-session-register-first-annual-loss-since-2015",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T10:54:08+00:00",
-      "category": "Financial Markets",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456176/unity-foods-secp-calls-shareholders-meeting-to-elect-new-board",
-      "title": "Unity Foods: SECP calls shareholders’ meeting to elect new board",
-      "summary": "The Securities and Exchange Commission of Pakistan (SECP) has called an Extraordinary General Meeting (EOGM) of Unity Foods Limited to elect a new Board of Directors, the regulator said on Thursday. The regulatory action comes after the Pakistan Stock Exchange (PSX)-listed company remained without a fully constituted board for more than nine months, following the departure of five of its seven directors between Janua",
-      "link": "https://www.brecorder.com/news/40456176/unity-foods-secp-calls-shareholders-meeting-to-elect-new-board",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T10:37:08+00:00",
-      "category": "Financial Markets",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456175/govt-reviews-plans-for-direct-shipping-services-with-regional-countries",
-      "title": "Govt reviews plans for direct shipping services with regional countries",
-      "summary": "Federal Minister for Maritime Affairs Muhammad Junaid Anwar Chaudhry called for tapping emerging opportunities in regional trade by strengthening direct shipping links with Oman, Bangladesh, the Maldives and Central Asian countries. The minister was chairing a meeting on developing direct shipping services in collaboration with the private sector, which was attended by senior officials of the Ministry of Maritime Aff",
-      "link": "https://www.brecorder.com/news/40456175/govt-reviews-plans-for-direct-shipping-services-with-regional-countries",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T10:28:20+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648314/tarar-rules-out-formation-of-political-government-in-k-p",
-      "title": "Talal rules out formation of political government in K-P in 'near future', cites PTI's stance on terrorism",
-      "summary": "Says no major breach involving data of national security institutions reported, bank deposits remain secure",
-      "link": "https://tribune.com.pk/story/2648314/tarar-rules-out-formation-of-political-government-in-k-p",
-      "source": "Express Tribune Pakistan",
-      "publishedAt": "2026-12-31T09:09:47+00:00",
-      "category": "Banking & Finance",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054969/all-passport-nadra-visa-services-to-go-online-via-pakid-app-from-tomorrow",
-      "title": "All passport, Nadra, visa services to go online via PakID app from tomorrow",
-      "summary": "ISLAMABAD: All National Database and Registration Authority (Nadra), passport and visa services will be available online through Nadra’s PakID platform from January 1, Interior Minister Mohsin Naqvi said on Thursday. Chairing a high-level meeting at the Nadra headquarters, the minister said citizens across the country and overseas Pakistanis would be able to avail all services from their homes through PakID. Nadra de",
-      "link": "https://www.dawn.com/news/2054969/all-passport-nadra-visa-services-to-go-online-via-pakid-app-from-tomorrow",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-31T08:07:52+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648303/pm-shehbaz-announces-rs50b-education-fund-for-talented-students-in-next-budget",
-      "title": "PM Shehbaz announces Rs50b education fund for talented students in next budget",
-      "summary": "Says financial constraints should not prevent deserving children from accessing quality education",
-      "link": "https://tribune.com.pk/story/2648303/pm-shehbaz-announces-rs50b-education-fund-for-talented-students-in-next-budget",
-      "source": "Express Tribune Pakistan",
-      "publishedAt": "2026-12-31T07:38:57+00:00",
-      "category": "Pakistan Economy",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648301/china-backs-pakistans-counterterrorism-drive-eyes-deeper-cpec-cooperation",
-      "title": "China backs Pakistan’s counterterrorism drive, eyes deeper CPEC cooperation",
-      "summary": "Ambassador Jiang Zaidong says Beijing will support Islamabad's SCO presidency and boost AI, agriculture & mining ties",
-      "link": "https://tribune.com.pk/story/2648301/china-backs-pakistans-counterterrorism-drive-eyes-deeper-cpec-cooperation",
-      "source": "Express Tribune Pakistan",
-      "publishedAt": "2026-12-31T07:16:33+00:00",
-      "category": "Agriculture & Food",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://tribune.com.pk/story/2648300/psx-gains-1192-points-ends-2026-down-33",
-      "title": "PSX gains 1,192 points, ends 2026 down 3.3%",
-      "summary": "Late rally fails to rescue KSE-100 from annual loss",
-      "link": "https://tribune.com.pk/story/2648300/psx-gains-1192-points-ends-2026-down-33",
-      "source": "Express Tribune Business",
-      "publishedAt": "2026-12-31T07:02:29+00:00",
-      "category": "Financial Markets",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.dawn.com/news/2054964/security-forces-kill-11-terrorists-during-intelligence-based-operation-in-balochistans-khuzdar-state-media",
-      "title": "Security forces kill 11 terrorists during intelligence-based operation in Balochistan's Khuzdar: state media",
-      "summary": "Security forces killed 11 terrorists during an intelligence-based operation (IBO) in Goru area of Balochistan’s Khuzdar district as part of Operation Raddul Fasaad 3, state media reported on Thursday. According to PTV News , three abducted civilians were also rescued during the operation against India-sponsored terrorism in Balochistan. آپریشن ردالفتنہ 3 کے تحت سیکیورٹی فورسز کی بلوچستان میں فتنہ الہندوستان کیخلاف کا",
-      "link": "https://www.dawn.com/news/2054964/security-forces-kill-11-terrorists-during-intelligence-based-operation-in-balochistans-khuzdar-state-media",
-      "source": "Dawn Pakistan",
-      "publishedAt": "2026-12-31T06:27:04+00:00",
-      "category": "Trade & Exports",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456156/yemens-houthis-threaten-riyadh-commercial-tower-as-saudi-arabia-intercepts-missile",
-      "title": "Yemen's Houthis threaten Riyadh commercial tower as Saudi Arabia intercepts missile",
-      "summary": "The Saudi-led coalition fighting Yemen’s Houthis said on Thursday it had destroyed a ballistic missile launched by the Iran-aligned group, which targeted a commercial tower in the Saudi capital Riyadh in unrelenting pressure on the kingdom. There were no immediate reports of damage or casualties. The Houthis have been attacking commercial towers, symbols of the kingdom’s economic ambitions, as well as energy faciliti",
-      "link": "https://www.brecorder.com/news/40456156/yemens-houthis-threaten-riyadh-commercial-tower-as-saudi-arabia-intercepts-missile",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T06:21:08+00:00",
-      "category": "Energy & Commodities",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456155/chicago-soybeans-wheat-and-corn-set-for-annual-gains",
-      "title": "Chicago soybeans, wheat and corn set for annual gains",
-      "summary": "BEIJING: Chicago soybean futures edged higher on Thursday and were on track for a second straight annual gain, supported partly by China’s commitment to buy 25 million metric tons of US soybeans in the current marketing year. Wheat and corn futures were also set to post their first annual gains in four years. The most-traded soybean contract on the Chicago Board of Trade (CBOT) rose 0.3% to $12.64 a bushel by 0132 GM",
-      "link": "https://www.brecorder.com/news/40456155/chicago-soybeans-wheat-and-corn-set-for-annual-gains",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T06:14:30+00:00",
-      "category": "Agriculture & Food",
-      "region": "Pakistan"
-    },
-    {
-      "id": "https://www.brecorder.com/news/40456154/chinas-factory-slump-persists-in-december-as-demand-sags",
-      "title": "China's factory slump persists in December as demand sags",
-      "summary": "BEIJING: China’s factories reported worsening conditions for a third consecutive month in December, an official survey showed on Thursday, as sluggish demand weighed on orders, even as output picked up. The official manufacturing purchasing managers’ index (PMI) came in at 49.5, matching the median forecast in a Reuters poll. The November reading was 49.4. The 50-mark separates expansion from contraction. Sputtering ",
-      "link": "https://www.brecorder.com/news/40456154/chinas-factory-slump-persists-in-december-as-demand-sags",
-      "source": "Business Recorder",
-      "publishedAt": "2026-12-31T05:57:13+00:00",
-      "category": "Trade & Exports",
       "region": "Pakistan"
     }
   ]
